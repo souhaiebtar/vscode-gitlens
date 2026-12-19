@@ -4,7 +4,7 @@ const path = require('path');
 
 const pkgPath = path.join(__dirname, '..', 'package.json');
 const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
-pkg.version = '12.2.1';
+pkg.version = '12.2.2';
 
 const newCmds = [
 	{

@@ -1,8 +1,8 @@
 {
 	"name": "gitlens",
 	"displayName": "GitLens Fork — Git supercharged",
-	"description": "Unofficial fork of GitLens (gitkraken/vscode-gitlens) maintained at github.com/souhaiebtar/vscode-gitlens — Visualize code authorship at a glance via Git blame annotations and CodeLens, seamlessly navigate and explore Git repositories, gain valuable insights via rich visualizations and powerful comparison commands, and so much more",
-	"version": "12.2.1",
+	"description": "Unofficial fork of GitLens maintained at github.com/souhaiebtar/vscode-gitlens — Visualize code authorship at a glance via Git blame annotations and CodeLens, seamlessly navigate and explore Git repositories, gain valuable insights via rich visualizations and powerful comparison commands, and so much more",
+	"version": "12.2.2",
 	"engines": {
 		"vscode": "^1.64.0"
 	},
