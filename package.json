@@ -1,7 +1,7 @@
 {
 	"name": "gitlens",
-	"displayName": "%gitlens.displayName%",
-	"description": "%gitlens.description%",
+	"displayName": "GitLens — Git supercharged",
+	"description": "Supercharge Git within VS Code — Visualize code authorship at a glance via Git blame annotations and CodeLens, seamlessly navigate and explore Git repositories, gain valuable insights via rich visualizations and powerful comparison commands, and so much more",
 	"version": "12.2.0",
 	"engines": {
 		"vscode": "^1.64.0"
@@ -71,7 +71,7 @@
 					"gitlens.currentLine.enabled": {
 						"type": "boolean",
 						"default": true,
-						"markdownDescription": "%config.gitlens.currentLine.enabled%",
+						"markdownDescription": "Specifies whether to provide a blame annotation for the current line, by default. Use the `Toggle Line Blame Annotations` command (`gitlens.toggleLineBlame`) to toggle the annotations on and off for the current window",
 						"scope": "window",
 						"order": 10
 					},
@@ -116,7 +116,7 @@
 					"gitlens.codeLens.enabled": {
 						"type": "boolean",
 						"default": true,
-						"markdownDescription": "%config.gitlens.codeLens.enabled%",
+						"markdownDescription": "Specifies whether to provide any Git CodeLens, by default. Use the `Toggle Git CodeLens` command (`gitlens.toggleCodeLens`) to toggle the Git CodeLens on and off for the current window",
 						"scope": "window",
 						"order": 10
 					},
@@ -3471,141 +3471,141 @@
 		"commands": [
 			{
 				"command": "gitlens.plus.learn",
-				"title": "%command.plus.learn.title%",
+				"title": "Learn about GitLens+ Features",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.plus.loginOrSignUp",
-				"title": "%command.plus.loginOrSignUp.title%",
+				"title": "Sign In to GitLens+...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.plus.logout",
-				"title": "%command.plus.logout.title%",
+				"title": "Sign out of GitLens+",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.plus.startPreviewTrial",
-				"title": "%command.plus.startPreviewTrial.title%",
+				"title": "Try GitLens+ Features Now",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.plus.manage",
-				"title": "%command.plus.manage.title%",
+				"title": "Manage Your GitLens+ Account...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.plus.purchase",
-				"title": "%command.plus.purchase.title%",
+				"title": "Upgrade Your GitLens+ Account...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.plus.hide",
-				"title": "%command.plus.hide.title%",
+				"title": "Hide GitLens+ Features...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.plus.restore",
-				"title": "%command.plus.restore.title%",
+				"title": "Restore GitLens+ Features...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.plus.reset",
-				"title": "%command.plus.reset.title%",
+				"title": "Reset...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.getStarted",
-				"title": "%command.getStarted.title%",
+				"title": "Get Started",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.openSettings",
-				"title": "%command.openSettings.title%",
+				"title": "Open Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage",
-				"title": "打开设置",
+				"title": "Open Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#views",
-				"title": "打开设置",
+				"title": "Open Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#branches-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#commits-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#contributors-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#file-history-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#line-history-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#remotes-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#repositories-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#search-compare-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#stashes-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#tags-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showSettingsPage#worktrees-view",
-				"title": "打开视图设置",
+				"title": "Open View Settings",
 				"category": "GitLens",
 				"icon": "$(gear)"
 			},
 			{
 				"command": "gitlens.showGraphPage",
-				"title": "%command.showGraphPage.title%",
+				"title": "Open Commit Graph",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-history.svg",
@@ -3614,13 +3614,13 @@
 			},
 			{
 				"command": "gitlens.refreshGraphPage",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.showTimelinePage",
-				"title": "%command.showTimelinePage.title%",
+				"title": "Open Visual File History of Active File",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-history.svg",
@@ -3629,38 +3629,38 @@
 			},
 			{
 				"command": "gitlens.refreshTimelinePage",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.showWelcomePage",
-				"title": "%command.showWelcomePage.title%",
+				"title": "Welcome (Quick Setup)",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showBranchesView",
-				"title": "%command.showBranchesView.title%",
+				"title": "Show Branches View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showCommitsView",
-				"title": "%command.showCommitsView.title%",
+				"title": "Show Commits View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showContributorsView",
-				"title": "%command.showContributorsView.title%",
+				"title": "Show Contributors View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showFileHistoryView",
-				"title": "%command.showFileHistoryView.title%",
+				"title": "Show File History View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showGraphView",
-				"title": "%command.showGraphView.title%",
+				"title": "Show Commit Graph View",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-history.svg",
@@ -3669,86 +3669,86 @@
 			},
 			{
 				"command": "gitlens.showHomeView",
-				"title": "%command.showHomeView.title%",
+				"title": "Show Home View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showLineHistoryView",
-				"title": "%command.showLineHistoryView.title%",
+				"title": "Show Line History View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showRemotesView",
-				"title": "%command.showRemotesView.title%",
+				"title": "Show Remotes View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showRepositoriesView",
-				"title": "%command.showRepositoriesView.title%",
+				"title": "Show Repositories View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showSearchAndCompareView",
-				"title": "%command.showSearchAndCompareView.title%",
+				"title": "Show Search And Compare Commits View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showStashesView",
-				"title": "%command.showStashesView.title%",
+				"title": "Show Stashes View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showTagsView",
-				"title": "%command.showTagsView.title%",
+				"title": "Show Tags View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showTimelineView",
-				"title": "%command.showTimelineView.title%",
+				"title": "Show Visual File History View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showWorktreesView",
-				"title": "%command.showWorktreesView.title%",
+				"title": "Show Worktrees View",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showCommitDetailsPage",
-				"title": "显示提交详情",
+				"title": "Show Commit Details",
 				"category": "GitLens",
 				"icon": "$(preview)"
 			},
 			{
 				"command": "gitlens.compareWith",
-				"title": "比较引用...",
+				"title": "Compare References...",
 				"category": "GitLens",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.compareHeadWith",
-				"title": "比较 HEAD 与...",
+				"title": "Compare HEAD with...",
 				"category": "GitLens",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.compareWorkingWith",
-				"title": "比较工作区与...",
+				"title": "Compare Working Tree with...",
 				"category": "GitLens",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.diffDirectory",
-				"title": "用 difftool 比较目录...",
+				"title": "Open Directory Compare (difftool) with...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.diffDirectoryWithHead",
-				"title": "用 difftool 比较目录",
+				"title": "Open Directory Compare (difftool)",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.diffWithNext",
-				"title": "%command.diffWithNext.title%",
+				"title": "Open Changes with Next Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-next-commit.svg",
@@ -3758,7 +3758,7 @@
 			},
 			{
 				"command": "gitlens.diffWithNextInDiffLeft",
-				"title": "%command.diffWithNext.title%",
+				"title": "Open Changes with Next Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-next-commit.svg",
@@ -3768,7 +3768,7 @@
 			},
 			{
 				"command": "gitlens.diffWithNextInDiffRight",
-				"title": "%command.diffWithNext.title%",
+				"title": "Open Changes with Next Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-next-commit.svg",
@@ -3778,7 +3778,7 @@
 			},
 			{
 				"command": "gitlens.diffWithPrevious",
-				"title": "%command.diffWithPrevious.title%",
+				"title": "Open Changes with Previous Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-prev-commit.svg",
@@ -3787,7 +3787,7 @@
 			},
 			{
 				"command": "gitlens.diffWithPreviousInDiffLeft",
-				"title": "%command.diffWithPrevious.title%",
+				"title": "Open Changes with Previous Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-prev-commit.svg",
@@ -3796,7 +3796,7 @@
 			},
 			{
 				"command": "gitlens.diffWithPreviousInDiffRight",
-				"title": "%command.diffWithPrevious.title%",
+				"title": "Open Changes with Previous Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-prev-commit.svg",
@@ -3805,12 +3805,12 @@
 			},
 			{
 				"command": "gitlens.diffLineWithPrevious",
-				"title": "%command.diffLineWithPrevious.title%",
+				"title": "Open Line Changes with Previous Revision",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.diffWithRevision",
-				"title": "%command.diffWithRevision.title%",
+				"title": "Open Changes with Revision...",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-prev-commit-menu.svg",
@@ -3819,12 +3819,12 @@
 			},
 			{
 				"command": "gitlens.diffWithRevisionFrom",
-				"title": "%command.diffWithRevisionFrom.title%",
+				"title": "Open Changes with Branch or Tag...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.diffWithWorking",
-				"title": "%command.diffWithWorking.title%",
+				"title": "Open Changes with Working File",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-compare-ref-working.svg",
@@ -3833,7 +3833,7 @@
 			},
 			{
 				"command": "gitlens.diffWithWorkingInDiffLeft",
-				"title": "%command.diffWithWorking.title%",
+				"title": "Open Changes with Working File",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-compare-ref-working.svg",
@@ -3842,7 +3842,7 @@
 			},
 			{
 				"command": "gitlens.diffWithWorkingInDiffRight",
-				"title": "%command.diffWithWorking.title%",
+				"title": "Open Changes with Working File",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-compare-ref-working.svg",
@@ -3851,22 +3851,22 @@
 			},
 			{
 				"command": "gitlens.diffLineWithWorking",
-				"title": "%command.diffLineWithWorking.title%",
+				"title": "Open Line Changes with Working File",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.disableRebaseEditor",
-				"title": "禁用交互式变基编辑器",
+				"title": "Disable Interactive Rebase Editor",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.enableRebaseEditor",
-				"title": "启用交互式变基编辑器",
+				"title": "Enable Interactive Rebase Editor",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.toggleFileBlame",
-				"title": "%command.toggleFileBlame.title%",
+				"title": "Toggle File Blame",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
@@ -3875,7 +3875,7 @@
 			},
 			{
 				"command": "gitlens.toggleFileBlameInDiffLeft",
-				"title": "%command.toggleFileBlame.title%",
+				"title": "Toggle File Blame",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
@@ -3884,7 +3884,7 @@
 			},
 			{
 				"command": "gitlens.toggleFileBlameInDiffRight",
-				"title": "%command.toggleFileBlame.title%",
+				"title": "Toggle File Blame",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
@@ -3893,7 +3893,7 @@
 			},
 			{
 				"command": "gitlens.clearFileAnnotations",
-				"title": "%command.clearFileAnnotations.title%",
+				"title": "Clear File Annotations",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git-orange.svg",
@@ -3902,7 +3902,7 @@
 			},
 			{
 				"command": "gitlens.computingFileAnnotations",
-				"title": "正在计算文件注释...",
+				"title": "Computing File Annotations...",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git-progress.svg",
@@ -3911,7 +3911,7 @@
 			},
 			{
 				"command": "gitlens.toggleFileHeatmap",
-				"title": "%command.toggleFileHeatmap.title%",
+				"title": "Toggle File Heatmap",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
@@ -3920,7 +3920,7 @@
 			},
 			{
 				"command": "gitlens.toggleFileHeatmapInDiffLeft",
-				"title": "%command.toggleFileHeatmap.title%",
+				"title": "Toggle File Heatmap",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
@@ -3929,7 +3929,7 @@
 			},
 			{
 				"command": "gitlens.toggleFileHeatmapInDiffRight",
-				"title": "%command.toggleFileHeatmap.title%",
+				"title": "Toggle File Heatmap",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
@@ -3938,7 +3938,7 @@
 			},
 			{
 				"command": "gitlens.toggleFileChanges",
-				"title": "%command.toggleFileChanges.title%",
+				"title": "Toggle File Changes",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
@@ -3947,7 +3947,7 @@
 			},
 			{
 				"command": "gitlens.toggleFileChangesOnly",
-				"title": "%command.toggleFileChanges.title%",
+				"title": "Toggle File Changes",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
@@ -3956,133 +3956,133 @@
 			},
 			{
 				"command": "gitlens.toggleLineBlame",
-				"title": "%command.toggleLineBlame.title%",
+				"title": "Toggle Line Blame",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.toggleCodeLens",
-				"title": "%command.toggleCodeLens.title%",
+				"title": "Toggle Git CodeLens",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands",
-				"title": "%command.gitCommands.title%",
+				"title": "Git Command Palette",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.branch",
-				"title": "%command.gitCommands.branch.title%",
+				"title": "Git Branch...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.cherryPick",
-				"title": "%command.gitCommands.cherryPick.title%",
+				"title": "Git Cherry Pick...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.merge",
-				"title": "%command.gitCommands.merge.title%",
+				"title": "Git Merge...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.rebase",
-				"title": "%command.gitCommands.rebase.title%",
+				"title": "Git Rebase...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.reset",
-				"title": "%command.gitCommands.reset.title%",
+				"title": "Git Reset...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.revert",
-				"title": "%command.gitCommands.revert.title%",
+				"title": "Git Revert...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.switch",
-				"title": "%command.gitCommands.switch.title%",
+				"title": "Git Switch...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.tag",
-				"title": "%command.gitCommands.tag.title%",
+				"title": "Git Tag...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.gitCommands.worktree",
-				"title": "%command.gitCommands.worktree.title%",
+				"title": "Git Worktree...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.switchMode",
-				"title": "%command.switchMode.title%",
+				"title": "Switch Mode",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.toggleReviewMode",
-				"title": "切换审查模式",
+				"title": "Toggle Review Mode",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.toggleZenMode",
-				"title": "切换禅模式",
+				"title": "Toggle Zen Mode",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.setViewsLayout",
-				"title": "设置视图布局",
+				"title": "Set Views Layout",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showCommitSearch",
-				"title": "%command.showCommitSearch.title%",
+				"title": "Search Commits",
 				"category": "GitLens",
 				"icon": "$(search)"
 			},
 			{
 				"command": "gitlens.showLastQuickPick",
-				"title": "显示上次快捷选择",
+				"title": "Show Last Opened Quick Pick",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.revealCommitInView",
-				"title": "在侧栏显示提交",
+				"title": "Reveal Commit in Side Bar",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showCommitInView",
-				"title": "在侧栏搜索提交",
+				"title": "Search for Commit in Side Bar",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showCommitsInView",
-				"title": "搜索选区内的提交",
+				"title": "Search for Commits within Selection",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.openFileHistory",
-				"title": "%command.openFileHistory.title%",
+				"title": "Open File History",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.openFolderHistory",
-				"title": "%command.openFolderHistory.title%",
+				"title": "Open Folder History",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showQuickCommitDetails",
-				"title": "%command.showCommit.title%",
+				"title": "Show Commit",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showQuickCommitFileDetails",
-				"title": "显示行提交",
+				"title": "Show Line Commit",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showQuickRevisionDetails",
-				"title": "显示修订版本的提交",
+				"title": "Show Revision Commit",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-commit-horizontal.svg",
@@ -4092,7 +4092,7 @@
 			},
 			{
 				"command": "gitlens.showQuickRevisionDetailsInDiffLeft",
-				"title": "显示修订版本的提交",
+				"title": "Show Revision Commit",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-commit-horizontal.svg",
@@ -4102,7 +4102,7 @@
 			},
 			{
 				"command": "gitlens.showQuickRevisionDetailsInDiffRight",
-				"title": "显示修订版本的提交",
+				"title": "Show Revision Commit",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-commit-horizontal.svg",
@@ -4112,54 +4112,54 @@
 			},
 			{
 				"command": "gitlens.showQuickFileHistory",
-				"title": "%command.showQuickFileHistory.title%",
+				"title": "Show File History",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.quickOpenFileHistory",
-				"title": "快速打开文件历史",
+				"title": "Quick Open File History",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showQuickBranchHistory",
-				"title": "%command.showQuickBranchHistory.title%",
+				"title": "Show Branch History",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showQuickKeyboardShortcuts",
-				"title": "%command.keyboardShortcuts.title%",
+				"title": "Keyboard Shortcuts",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showQuickRepoHistory",
-				"title": "%command.showQuickRepoHistory.title%",
+				"title": "Show Current Branch History",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showQuickRepoStatus",
-				"title": "%command.showQuickRepoStatus.title%",
+				"title": "Show Repository Status",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showQuickStashList",
-				"title": "%command.showStashes.title%",
+				"title": "Show Stashes",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.addAuthors",
-				"title": "添加共同作者",
+				"title": "Add Co-authors",
 				"category": "GitLens",
 				"icon": "$(person-add)"
 			},
 			{
 				"command": "gitlens.connectRemoteProvider",
-				"title": "连接远程",
+				"title": "Connect to Remote",
 				"category": "GitLens",
 				"icon": "$(plug)"
 			},
 			{
 				"command": "gitlens.disconnectRemoteProvider",
-				"title": "断开远程",
+				"title": "Disconnect from Remote",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-unplug.svg",
@@ -4168,130 +4168,130 @@
 			},
 			{
 				"command": "gitlens.copyCurrentBranch",
-				"title": "%command.copyCurrentBranch.title%",
+				"title": "Copy Current Branch Name",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.copyCurrentBranchAndSha",
-				"title": "%command.copyCurrentBranchAndSha.title%",
+				"title": "Copy Current Branch + SHA",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.copyMessageToClipboard",
-				"title": "%command.copyMessageToClipboard.title%",
+				"title": "Copy Message",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.copyShaToClipboard",
-				"title": "%command.copyShaToClipboard.title%",
+				"title": "Copy SHA",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.closeUnchangedFiles",
-				"title": "关闭未更改的文件",
+				"title": "Close Unchanged Files",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.openChangedFiles",
-				"title": "%command.openChangedFiles.title%",
+				"title": "Open Changed Files",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.openBranchesOnRemote",
-				"title": "%command.openBranchesOnRemote.title%",
+				"title": "Open Branches on Remote",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemoteBranchesUrl",
-				"title": "%command.copyRemoteBranchesUrl.title%",
+				"title": "Copy Remote Branches Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openBranchOnRemote",
-				"title": "%command.openBranchOnRemote.title%",
+				"title": "Open Branch on Remote",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemoteBranchUrl",
-				"title": "%command.copyRemoteBranchUrl.title%",
+				"title": "Copy Remote Branch Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openCommitOnRemote",
-				"title": "%command.openCommitOnRemote.title%",
+				"title": "Open Commit on Remote",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemoteCommitUrl",
-				"title": "%command.copyRemoteCommitUrl.title%",
+				"title": "Copy Remote Commit Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openComparisonOnRemote",
-				"title": "%command.openComparisonOnRemote.title%",
+				"title": "Open Comparison on Remote",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemoteComparisonUrl",
-				"title": "%command.copyRemoteComparisonUrl.title%",
+				"title": "Copy Remote Comparison Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openFileFromRemote",
-				"title": "%command.openFileFromRemote.title%",
+				"title": "Open File from Remote",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.openFileOnRemote",
-				"title": "%command.openFileOnRemote.title%",
+				"title": "Open File on Remote",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemoteFileUrlToClipboard",
-				"title": "%command.copyRemoteFileUrl.title%",
+				"title": "Copy Remote File Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.copyRemoteFileUrlWithoutRange",
-				"title": "%command.copyRemoteFileUrl.title%",
+				"title": "Copy Remote File Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openFileOnRemoteFrom",
-				"title": "%command.openFileOnRemoteFrom.title%",
+				"title": "Open File on Remote From...",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemoteFileUrlFrom",
-				"title": "%command.copyRemoteFileUrlFrom.title%",
+				"title": "Copy Remote File Url From...",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openBlamePriorToChange",
-				"title": "%command.openBlamePriorToChange.title%",
+				"title": "Open Blame Prior to Change",
 				"icon": "$(versions)",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.openFileRevision",
-				"title": "%command.openFileRevision.title%",
+				"title": "Open File at Revision...",
 				"icon": {
 					"dark": "images/dark/icon-open-revision.svg",
 					"light": "images/light/icon-open-revision.svg"
@@ -4300,7 +4300,7 @@
 			},
 			{
 				"command": "gitlens.openFileRevisionFrom",
-				"title": "从修订版本打开文件...",
+				"title": "Open File at Revision from...",
 				"icon": {
 					"dark": "images/dark/icon-open-revision.svg",
 					"light": "images/light/icon-open-revision.svg"
@@ -4309,49 +4309,49 @@
 			},
 			{
 				"command": "gitlens.openIssueOnRemote",
-				"title": "在远程打开 Issue",
+				"title": "Open Issue on Remote",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemoteIssueUrl",
-				"title": "复制 Issue 链接",
+				"title": "Copy Issue Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openPullRequestOnRemote",
-				"title": "在远程打开拉取请求",
+				"title": "Open Pull Request on Remote",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemotePullRequestUrl",
-				"title": "复制拉取请求链接",
+				"title": "Copy Pull Request Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openAssociatedPullRequestOnRemote",
-				"title": "打开关联的拉取请求",
+				"title": "Open Associated Pull Request",
 				"category": "GitLens",
 				"icon": "$(git-pull-request)"
 			},
 			{
 				"command": "gitlens.openRepoOnRemote",
-				"title": "在远程打开仓库",
+				"title": "Open Repository on Remote",
 				"category": "GitLens",
 				"icon": "$(globe)"
 			},
 			{
 				"command": "gitlens.copyRemoteRepositoryUrl",
-				"title": "复制远程仓库链接",
+				"title": "Copy Remote Repository Url",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.openRevisionFile",
-				"title": "打开修订版本的文件",
+				"title": "Open File at Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-open-revision.svg",
@@ -4361,7 +4361,7 @@
 			},
 			{
 				"command": "gitlens.openRevisionFileInDiffLeft",
-				"title": "打开修订版本的文件",
+				"title": "Open File at Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-open-revision.svg",
@@ -4371,7 +4371,7 @@
 			},
 			{
 				"command": "gitlens.openRevisionFileInDiffRight",
-				"title": "打开修订版本的文件",
+				"title": "Open File at Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-open-revision.svg",
@@ -4381,25 +4381,25 @@
 			},
 			{
 				"command": "gitlens.openWorkingFile",
-				"title": "%command.openFile.title%",
+				"title": "Open File",
 				"category": "GitLens",
 				"icon": "$(go-to-file)"
 			},
 			{
 				"command": "gitlens.openWorkingFileInDiffLeft",
-				"title": "打开文件",
+				"title": "Open File",
 				"category": "GitLens",
 				"icon": "$(go-to-file)"
 			},
 			{
 				"command": "gitlens.openWorkingFileInDiffRight",
-				"title": "打开文件",
+				"title": "Open File",
 				"category": "GitLens",
 				"icon": "$(go-to-file)"
 			},
 			{
 				"command": "gitlens.applyStash",
-				"title": "%command.applyStash.title%",
+				"title": "Apply Stash",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-stash-pop.svg",
@@ -4408,13 +4408,13 @@
 			},
 			{
 				"command": "gitlens.views.deleteStash",
-				"title": "删除贮藏...",
+				"title": "Delete Stash...",
 				"category": "GitLens",
 				"icon": "$(trash)"
 			},
 			{
 				"command": "gitlens.stashSave",
-				"title": "贮藏全部更改",
+				"title": "Stash All Changes",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-stash-save.svg",
@@ -4423,7 +4423,7 @@
 			},
 			{
 				"command": "gitlens.stashChanges",
-				"title": "%command.stashChanges.title%",
+				"title": "Stash Changes",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-stash-save.svg",
@@ -4432,7 +4432,7 @@
 			},
 			{
 				"command": "gitlens.stashSaveFiles",
-				"title": "贮藏更改",
+				"title": "Stash Changes",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-stash-save.svg",
@@ -4441,125 +4441,125 @@
 			},
 			{
 				"command": "gitlens.externalDiff",
-				"title": "打开变更 (difftool)",
+				"title": "Open Changes (difftool)",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.externalDiffAll",
-				"title": "打开全部变更 (difftool)",
+				"title": "Open All Changes (difftool)",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.resetAvatarCache",
-				"title": "重置头像缓存",
+				"title": "Reset Avatar Cache",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.resetSuppressedWarnings",
-				"title": "重置已屏蔽的警告",
+				"title": "Reset Suppressed Warnings",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.inviteToLiveShare",
-				"title": "邀请加入 Live Share",
+				"title": "Invite to Live Share",
 				"category": "GitLens",
 				"icon": "$(live-share)"
 			},
 			{
 				"command": "gitlens.browseRepoAtRevision",
-				"title": "浏览该修订版本的仓库",
+				"title": "Browse Repository from Revision",
 				"category": "GitLens",
 				"icon": "$(folder-opened)",
 				"enablement": "gitlens:activeFileStatus =~ /revision/ && resourceScheme != git"
 			},
 			{
 				"command": "gitlens.browseRepoAtRevisionInNewWindow",
-				"title": "在新窗口浏览该修订版本",
+				"title": "Browse Repository from Revision in New Window",
 				"category": "GitLens",
 				"icon": "$(folder-opened)",
 				"enablement": "gitlens:activeFileStatus =~ /revision/ && resourceScheme != git"
 			},
 			{
 				"command": "gitlens.browseRepoBeforeRevision",
-				"title": "浏览该修订之前的仓库",
+				"title": "Browse Repository from Before Revision",
 				"category": "GitLens",
 				"icon": "$(folder-opened)",
 				"enablement": "gitlens:activeFileStatus =~ /revision/ && resourceScheme != git"
 			},
 			{
 				"command": "gitlens.browseRepoBeforeRevisionInNewWindow",
-				"title": "在新窗口浏览该修订之前的仓库",
+				"title": "Browse Repository from Before Revision in New Window",
 				"category": "GitLens",
 				"icon": "$(folder-opened)",
 				"enablement": "gitlens:activeFileStatus =~ /revision/ && resourceScheme != git"
 			},
 			{
 				"command": "gitlens.views.browseRepoAtRevision",
-				"title": "从这里浏览仓库",
+				"title": "Repository from Here",
 				"category": "GitLens",
 				"icon": "$(folder-opened)"
 			},
 			{
 				"command": "gitlens.views.browseRepoAtRevisionInNewWindow",
-				"title": "在新窗口从这里浏览仓库",
+				"title": "Repository from Here in New Window",
 				"category": "GitLens",
 				"icon": "$(folder-opened)"
 			},
 			{
 				"command": "gitlens.views.browseRepoBeforeRevision",
-				"title": "从这里之前浏览仓库",
+				"title": "Repository from Before Here",
 				"category": "GitLens",
 				"icon": "$(folder-opened)"
 			},
 			{
 				"command": "gitlens.views.browseRepoBeforeRevisionInNewWindow",
-				"title": "在新窗口从这里之前浏览仓库",
+				"title": "Repository from Before Here in New Window",
 				"category": "GitLens",
 				"icon": "$(folder-opened)"
 			},
 			{
 				"command": "gitlens.fetchRepositories",
-				"title": "获取 (Fetch)",
+				"title": "Fetch",
 				"category": "GitLens",
 				"icon": "$(sync)"
 			},
 			{
 				"command": "gitlens.pullRepositories",
-				"title": "拉取 (Pull)",
+				"title": "Pull",
 				"category": "GitLens",
 				"icon": "$(arrow-down)"
 			},
 			{
 				"command": "gitlens.pushRepositories",
-				"title": "推送 (Push)",
+				"title": "Push",
 				"category": "GitLens",
 				"icon": "$(arrow-up)"
 			},
 			{
 				"command": "gitlens.addRemote",
-				"title": "%command.addRemote.title%",
+				"title": "Add Remote",
 				"category": "GitLens",
 				"icon": "$(add)"
 			},
 			{
 				"command": "gitlens.views.addRemote",
-				"title": "添加远程",
+				"title": "Add Remote",
 				"category": "GitLens",
 				"icon": "$(add)"
 			},
 			{
 				"command": "gitlens.views.highlightChanges",
-				"title": "高亮此提交之前以来的所有更改",
+				"title": "Highlight All Changes Since Before this Commit",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.highlightRevisionChanges",
-				"title": "高亮此提交的更改",
+				"title": "Highlight Changes from this Commit",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.restore",
-				"title": "还原 (Checkout)",
+				"title": "Restore (Checkout)",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-checkout.svg",
@@ -4568,7 +4568,7 @@
 			},
 			{
 				"command": "gitlens.views.switchToAnotherBranch",
-				"title": "切换to Another Branch...",
+				"title": "Switch to Another Branch...",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-checkout.svg",
@@ -4577,7 +4577,7 @@
 			},
 			{
 				"command": "gitlens.views.switchToBranch",
-				"title": "切换到分支...",
+				"title": "Switch to Branch...",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-checkout.svg",
@@ -4586,7 +4586,7 @@
 			},
 			{
 				"command": "gitlens.views.switchToCommit",
-				"title": "切换到提交...",
+				"title": "Switch to Commit...",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-checkout.svg",
@@ -4595,7 +4595,7 @@
 			},
 			{
 				"command": "gitlens.views.switchToTag",
-				"title": "切换to 标签...",
+				"title": "Switch to Tag...",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-checkout.svg",
@@ -4604,60 +4604,60 @@
 			},
 			{
 				"command": "gitlens.views.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.views.pruneRemote",
-				"title": "清理 (Prune)",
+				"title": "Prune",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.fetch",
-				"title": "获取 (Fetch)",
+				"title": "Fetch",
 				"category": "GitLens",
 				"icon": "$(sync)"
 			},
 			{
 				"command": "gitlens.publishBranch",
-				"title": "%command.publishBranch.title%",
+				"title": "Publish Branch",
 				"category": "GitLens",
 				"icon": "$(cloud-upload)"
 			},
 			{
 				"command": "gitlens.views.publishBranch",
-				"title": "发布Branch",
+				"title": "Publish Branch",
 				"category": "GitLens",
 				"icon": "$(cloud-upload)"
 			},
 			{
 				"command": "gitlens.publishRepository",
-				"title": "%command.publishRepository.title%",
+				"title": "Publish Repository",
 				"category": "GitLens",
 				"icon": "$(cloud-upload)"
 			},
 			{
 				"command": "gitlens.views.publishRepository",
-				"title": "发布仓库",
+				"title": "Publish Repository",
 				"category": "GitLens",
 				"icon": "$(cloud-upload)"
 			},
 			{
 				"command": "gitlens.views.pull",
-				"title": "拉取 (Pull)",
+				"title": "Pull",
 				"category": "GitLens",
 				"icon": "$(arrow-down)"
 			},
 			{
 				"command": "gitlens.views.push",
-				"title": "推送 (Push)",
+				"title": "Push",
 				"category": "GitLens",
 				"icon": "$(arrow-up)"
 			},
 			{
 				"command": "gitlens.views.pushWithForce",
-				"title": "推送(force)",
+				"title": "Push (force)",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-push-force.svg",
@@ -4666,80 +4666,80 @@
 			},
 			{
 				"command": "gitlens.views.openInTerminal",
-				"title": "在终端中打开",
+				"title": "Open in Terminal",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.setAsDefault",
-				"title": "设置as Default",
+				"title": "Set as Default",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.unsetAsDefault",
-				"title": "取消默认",
+				"title": "Unset as Default",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.stageDirectory",
-				"title": "暂存全部更改",
+				"title": "Stage All Changes",
 				"category": "GitLens",
 				"icon": "$(add)"
 			},
 			{
 				"command": "gitlens.views.stageFile",
-				"title": "暂存更改",
+				"title": "Stage Changes",
 				"category": "GitLens",
 				"icon": "$(add)"
 			},
 			{
 				"command": "gitlens.views.unstageDirectory",
-				"title": "取消暂存全部更改",
+				"title": "Unstage All Changes",
 				"category": "GitLens",
 				"icon": "$(remove)"
 			},
 			{
 				"command": "gitlens.unstageChanges",
-				"title": "%command.unstageChanges.title%",
+				"title": "Unstage Changes",
 				"category": "GitLens",
 				"icon": "$(remove)"
 			},
 			{
 				"command": "gitlens.views.unstageFile",
-				"title": "取消暂存更改",
+				"title": "Unstage Changes",
 				"category": "GitLens",
 				"icon": "$(remove)"
 			},
 			{
 				"command": "gitlens.views.star",
-				"title": "添加到收藏",
+				"title": "Add to Favorites",
 				"category": "GitLens",
 				"icon": "$(star-empty)"
 			},
 			{
 				"command": "gitlens.views.unstar",
-				"title": "从收藏移除",
+				"title": "Remove from Favorites",
 				"category": "GitLens",
 				"icon": "$(star-full)"
 			},
 			{
 				"command": "gitlens.views.openDirectoryDiff",
-				"title": "打开Directory 比较",
+				"title": "Open Directory Compare",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.openDirectoryDiffWithWorking",
-				"title": "与工作区比较目录",
+				"title": "Open Directory Compare with Working Tree",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.openChanges",
-				"title": "%command.openChanges.title%",
+				"title": "Open Changes",
 				"category": "GitLens",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.views.openChangesWithWorking",
-				"title": "%command.diffWithWorking.title%",
+				"title": "Open Changes with Working File",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-compare-ref-working.svg",
@@ -4748,18 +4748,18 @@
 			},
 			{
 				"command": "gitlens.views.openPreviousChangesWithWorking",
-				"title": "打开Previous 更改 with 工作区文件",
+				"title": "Open Previous Changes with Working File",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.openFile",
-				"title": "打开文件",
+				"title": "Open File",
 				"category": "GitLens",
 				"icon": "$(go-to-file)"
 			},
 			{
 				"command": "gitlens.views.openFileRevision",
-				"title": "打开修订版本的文件",
+				"title": "Open File at Revision",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-open-revision.svg",
@@ -4768,93 +4768,93 @@
 			},
 			{
 				"command": "gitlens.views.openChangedFiles",
-				"title": "打开文件",
+				"title": "Open Files",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.openChangedFileDiffs",
-				"title": "打开全部变更",
+				"title": "Open All Changes",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.openChangedFileDiffsWithWorking",
-				"title": "打开全部更改 with 工作区",
+				"title": "Open All Changes with Working Tree",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.openChangedFileRevisions",
-				"title": "打开文件 at 修订版本",
+				"title": "Open Files at Revision",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showGutterBlame",
-				"title": "%command.gutterBlame.title%",
+				"title": "Gutter Blame",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showGutterHeatmap",
-				"title": "%command.gutterHeatmap.title%",
+				"title": "Gutter Heatmap",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.showGutterChanges",
-				"title": "%command.gutterChanges.title%",
+				"title": "Gutter Changes",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.applyChanges",
-				"title": "应用更改",
+				"title": "Apply Changes",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.closeRepository",
-				"title": "%command.closeRepository.title%",
+				"title": "Close Repository",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.closeRepository",
-				"title": "关闭仓库",
+				"title": "Close Repository",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.compareAncestryWithWorking",
-				"title": "比较Ancestry with 工作区",
+				"title": "Compare Ancestry with Working Tree",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.compareWithHead",
-				"title": "与 HEAD 比较",
+				"title": "Compare with HEAD",
 				"category": "GitLens",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.views.compareWithUpstream",
-				"title": "比较with Upstream",
+				"title": "Compare with Upstream",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.compareWithSelected",
-				"title": "与已选对象比较",
+				"title": "Compare with Selected",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.selectForCompare",
-				"title": "选中以比较",
+				"title": "Select for Compare",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.compareFileWithSelected",
-				"title": "与已选对象比较",
+				"title": "Compare with Selected",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.selectFileForCompare",
-				"title": "选中以比较",
+				"title": "Select for Compare",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.compareWithWorking",
-				"title": "与工作区比较",
+				"title": "Compare with Working Tree",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-compare-ref-working.svg",
@@ -4863,192 +4863,192 @@
 			},
 			{
 				"command": "gitlens.views.addAuthors",
-				"title": "添加共同作者",
+				"title": "Add Co-authors",
 				"category": "GitLens",
 				"icon": "$(person-add)"
 			},
 			{
 				"command": "gitlens.views.addAuthor",
-				"title": "添加为共同作者",
+				"title": "Add as Co-author",
 				"category": "GitLens",
 				"icon": "$(person-add)"
 			},
 			{
 				"command": "gitlens.views.createWorktree",
-				"title": "创建工作树...",
+				"title": "Create Worktree...",
 				"category": "GitLens",
 				"icon": "$(add)"
 			},
 			{
 				"command": "gitlens.views.deleteWorktree",
-				"title": "删除工作树...",
+				"title": "Delete Worktree...",
 				"category": "GitLens",
 				"icon": "$(trash)"
 			},
 			{
 				"command": "gitlens.views.openWorktree",
-				"title": "打开工作树",
+				"title": "Open Worktree",
 				"category": "GitLens",
 				"icon": "$(window)"
 			},
 			{
 				"command": "gitlens.views.openWorktreeInNewWindow",
-				"title": "打开工作树 在新窗口",
+				"title": "Open Worktree in New Window",
 				"category": "GitLens",
 				"icon": "$(empty-window)"
 			},
 			{
 				"command": "gitlens.views.revealWorktreeInExplorer",
-				"title": "显示工作树 in 文件 Explorer",
+				"title": "Reveal Worktree in File Explorer",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.cherryPick",
-				"title": "拣选提交...",
+				"title": "Cherry Pick Commit...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.createBranch",
-				"title": "创建分支...",
+				"title": "Create Branch...",
 				"category": "GitLens",
 				"icon": "$(add)"
 			},
 			{
 				"command": "gitlens.views.deleteBranch",
-				"title": "删除分支...",
+				"title": "Delete Branch...",
 				"category": "GitLens",
 				"icon": "$(trash)"
 			},
 			{
 				"command": "gitlens.views.renameBranch",
-				"title": "重命名分支...",
+				"title": "Rename Branch...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.createTag",
-				"title": "创建标签...",
+				"title": "Create Tag...",
 				"category": "GitLens",
 				"icon": "$(add)"
 			},
 			{
 				"command": "gitlens.views.deleteTag",
-				"title": "删除标签...",
+				"title": "Delete Tag...",
 				"category": "GitLens",
 				"icon": "$(trash)"
 			},
 			{
 				"command": "gitlens.views.mergeBranchInto",
-				"title": "合并分支到当前...",
+				"title": "Merge Branch into Current Branch...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.pushToCommit",
-				"title": "推送to 提交...",
+				"title": "Push to Commit...",
 				"category": "GitLens",
 				"icon": "$(arrow-up)"
 			},
 			{
 				"command": "gitlens.views.rebaseOntoBranch",
-				"title": "%command.rebaseOntoBranch.title%",
+				"title": "Rebase Current Branch onto Branch...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.rebaseOntoCommit",
-				"title": "变基当前分支到提交...",
+				"title": "Rebase Current Branch onto Commit...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.rebaseOntoUpstream",
-				"title": "变基Current Branch onto Upstream...",
+				"title": "Rebase Current Branch onto Upstream...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.resetCommit",
-				"title": "%command.resetCommit.title%",
+				"title": "Reset Current Branch to Previous Commit...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.resetToCommit",
-				"title": "重置当前分支到提交...",
+				"title": "Reset Current Branch to Commit...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.revert",
-				"title": "%command.revert.title%",
+				"title": "Revert Commit...",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.undoCommit",
-				"title": "%command.undoCommit.title%",
+				"title": "Undo Commit",
 				"category": "GitLens",
 				"icon": "$(discard)"
 			},
 			{
 				"command": "gitlens.views.terminalRemoveRemote",
-				"title": "Remove 远程 (via Terminal)",
+				"title": "Remove Remote (via Terminal)",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.setBranchComparisonToWorking",
-				"title": "切换比较 with: Branch",
+				"title": "Toggle Compare with: Branch",
 				"category": "GitLens",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.views.setBranchComparisonToBranch",
-				"title": "切换比较 with: 工作区",
+				"title": "Toggle Compare with: Working Tree",
 				"category": "GitLens",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.views.createPullRequest",
-				"title": "%command.createPullRequest.title%",
+				"title": "Create Pull Request...",
 				"category": "GitLens",
 				"icon": "$(git-pull-request-create)"
 			},
 			{
 				"command": "gitlens.views.openPullRequest",
-				"title": "%command.openPullRequest.title%",
+				"title": "Open Pull Request",
 				"category": "GitLens",
 				"icon": "$(git-pull-request)"
 			},
 			{
 				"command": "gitlens.views.clearNode",
-				"title": "清除",
+				"title": "Clear",
 				"category": "GitLens",
 				"icon": "$(close)"
 			},
 			{
 				"command": "gitlens.views.dismissNode",
-				"title": "关闭",
+				"title": "Dismiss",
 				"category": "GitLens",
 				"icon": "$(close)"
 			},
 			{
 				"command": "gitlens.views.editNode",
-				"title": "编辑...",
+				"title": "Edit...",
 				"category": "GitLens",
 				"icon": "$(edit)"
 			},
 			{
 				"command": "gitlens.views.expandNode",
-				"title": "展开",
+				"title": "Expand",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.refreshNode",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.loadMoreChildren",
-				"title": "加载更多",
+				"title": "Load More",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.loadAllChildren",
-				"title": "加载全部",
+				"title": "Load All",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-unfold.svg",
@@ -5057,46 +5057,46 @@
 			},
 			{
 				"command": "gitlens.views.setShowRelativeDateMarkersOn",
-				"title": "显示Date Markers",
+				"title": "Show Date Markers",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.setShowRelativeDateMarkersOff",
-				"title": "隐藏Date Markers",
+				"title": "Hide Date Markers",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.branches.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.branches.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.branches.setLayoutToList",
-				"title": "切换为树形视图",
+				"title": "Toggle View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.branches.setLayoutToTree",
-				"title": "切换为列表视图",
+				"title": "Toggle View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.branches.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.branches.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5105,60 +5105,60 @@
 			},
 			{
 				"command": "gitlens.views.branches.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.branches.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.branches.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.branches.setShowBranchComparisonOn",
-				"title": "显示分支比较",
+				"title": "Show Branch Comparisons",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.branches.setShowBranchComparisonOff",
-				"title": "隐藏分支比较",
+				"title": "Hide Branch Comparisons",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.branches.setShowBranchPullRequestOn",
-				"title": "显示分支的拉取请求",
+				"title": "Show Branch Pull Requests",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.branches.setShowBranchPullRequestOff",
-				"title": "隐藏分支的拉取请求",
+				"title": "Hide Branch Pull Requests",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.commits.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.commits.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.commits.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.commits.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5167,72 +5167,72 @@
 			},
 			{
 				"command": "gitlens.views.commits.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.commits.setMyCommitsOnlyOn",
-				"title": "切换Filter: All 提交",
+				"title": "Toggle Filter: All Commits",
 				"category": "GitLens",
 				"icon": "$(filter)"
 			},
 			{
 				"command": "gitlens.views.commits.setMyCommitsOnlyOff",
-				"title": "切换Filter: Only My 提交",
+				"title": "Toggle Filter: Only My Commits",
 				"category": "GitLens",
 				"icon": "$(filter-filled)"
 			},
 			{
 				"command": "gitlens.views.commits.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.commits.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.commits.setShowBranchComparisonOn",
-				"title": "显示分支比较",
+				"title": "Show Branch Comparison",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.commits.setShowBranchComparisonOff",
-				"title": "隐藏分支比较",
+				"title": "Hide Branch Comparison",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.commits.setShowBranchPullRequestOn",
-				"title": "显示Current Branch 拉取请求",
+				"title": "Show Current Branch Pull Request",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.commits.setShowBranchPullRequestOff",
-				"title": "隐藏Current Branch 拉取请求",
+				"title": "Hide Current Branch Pull Request",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.contributors.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.contributors.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.contributors.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.contributors.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5241,192 +5241,192 @@
 			},
 			{
 				"command": "gitlens.views.contributors.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.contributors.setShowAllBranchesOn",
-				"title": "筛选：仅当前分支",
+				"title": "Toggle Filter: Only Current Branch",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.contributors.setShowAllBranchesOff",
-				"title": "筛选：所有分支",
+				"title": "Toggle Filter: All Branches",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.contributors.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.contributors.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.contributors.setShowStatisticsOn",
-				"title": "显示Statistics",
+				"title": "Show Statistics",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.contributors.setShowStatisticsOff",
-				"title": "隐藏Statistics",
+				"title": "Hide Statistics",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.fileHistory.changeBase",
-				"title": "更改基准...",
+				"title": "Change Base...",
 				"category": "GitLens",
 				"icon": "$(history)"
 			},
 			{
 				"command": "gitlens.views.fileHistory.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.fileHistory.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setCursorFollowingOn",
-				"title": "切换历史 by: 文件",
+				"title": "Toggle History by: File",
 				"category": "GitLens",
 				"icon": "$(file)",
 				"enablement": "gitlens:views:fileHistory:editorFollowing"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setCursorFollowingOff",
-				"title": "切换历史 by: Selected Line(s)",
+				"title": "Toggle History by: Selected Line(s)",
 				"category": "GitLens",
 				"icon": "$(list-selection)",
 				"enablement": "gitlens:views:fileHistory:editorFollowing || gitlens:views:fileHistory:cursorFollowing"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setEditorFollowingOn",
-				"title": "取消固定当前历史",
+				"title": "Unpin the Current History",
 				"category": "GitLens",
 				"icon": "$(pinned)"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setEditorFollowingOff",
-				"title": "固定当前历史",
+				"title": "Pin the Current History",
 				"category": "GitLens",
 				"icon": "$(pin)"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setRenameFollowingOn",
-				"title": "切换Follow Re名称s: Off",
+				"title": "Toggle Follow Renames: Off",
 				"category": "GitLens",
 				"enablement": "!config.gitlens.advanced.fileHistoryShowAllBranches"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setRenameFollowingOff",
-				"title": "切换Follow Re名称s: On",
+				"title": "Toggle Follow Renames: On",
 				"category": "GitLens",
 				"enablement": "!config.gitlens.advanced.fileHistoryShowAllBranches"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setShowAllBranchesOn",
-				"title": "筛选：仅当前分支",
+				"title": "Toggle Filter: Only Current Branch",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setShowAllBranchesOff",
-				"title": "筛选：所有分支",
+				"title": "Toggle Filter: All Branches",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.fileHistory.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.home.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.lineHistory.changeBase",
-				"title": "更改基准...",
+				"title": "Change Base...",
 				"category": "GitLens",
 				"icon": "$(history)"
 			},
 			{
 				"command": "gitlens.views.lineHistory.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.lineHistory.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.lineHistory.setEditorFollowingOn",
-				"title": "取消固定当前历史",
+				"title": "Unpin the Current History",
 				"category": "GitLens",
 				"icon": "$(pinned)"
 			},
 			{
 				"command": "gitlens.views.lineHistory.setEditorFollowingOff",
-				"title": "固定当前历史",
+				"title": "Pin the Current History",
 				"category": "GitLens",
 				"icon": "$(pin)"
 			},
 			{
 				"command": "gitlens.views.lineHistory.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.lineHistory.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.remotes.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.remotes.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.remotes.setLayoutToList",
-				"title": "切换为树形视图",
+				"title": "Toggle View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.remotes.setLayoutToTree",
-				"title": "切换为列表视图",
+				"title": "Toggle View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.remotes.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.remotes.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5435,72 +5435,72 @@
 			},
 			{
 				"command": "gitlens.views.remotes.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.remotes.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.remotes.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.remotes.setShowBranchPullRequestOn",
-				"title": "显示分支的拉取请求",
+				"title": "Show Branch Pull Requests",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.remotes.setShowBranchPullRequestOff",
-				"title": "隐藏分支的拉取请求",
+				"title": "Hide Branch Pull Requests",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.repositories.setAutoRefreshToOn",
-				"title": "启用Automatic Refresh",
+				"title": "Enable Automatic Refresh",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setAutoRefreshToOff",
-				"title": "禁用Automatic Refresh",
+				"title": "Disable Automatic Refresh",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setBranchesLayoutToList",
-				"title": "切换分支 View: Tree",
+				"title": "Toggle Branches View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.repositories.setBranchesLayoutToTree",
-				"title": "切换分支 View: List",
+				"title": "Toggle Branches View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.repositories.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.repositories.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5509,175 +5509,175 @@
 			},
 			{
 				"command": "gitlens.views.repositories.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowBranchComparisonOn",
-				"title": "显示分支比较",
+				"title": "Show Branch Comparison",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowBranchComparisonOff",
-				"title": "隐藏分支比较",
+				"title": "Hide Branch Comparison",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setBranchesShowBranchComparisonOn",
-				"title": "显示分支比较",
+				"title": "Show Branch Comparisons",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setBranchesShowBranchComparisonOff",
-				"title": "隐藏分支比较",
+				"title": "Hide Branch Comparisons",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowBranchesOn",
-				"title": "显示分支",
+				"title": "Show Branches",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowBranchesOff",
-				"title": "隐藏分支",
+				"title": "Hide Branches",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowCommitsOn",
-				"title": "显示提交",
+				"title": "Show Commits",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowCommitsOff",
-				"title": "隐藏提交",
+				"title": "Hide Commits",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowContributorsOn",
-				"title": "显示贡献者",
+				"title": "Show Contributors",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowContributorsOff",
-				"title": "隐藏贡献者",
+				"title": "Hide Contributors",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowRemotesOn",
-				"title": "显示远程",
+				"title": "Show Remotes",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowRemotesOff",
-				"title": "隐藏远程",
+				"title": "Hide Remotes",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowStashesOn",
-				"title": "显示贮藏",
+				"title": "Show Stashes",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowStashesOff",
-				"title": "隐藏贮藏",
+				"title": "Hide Stashes",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowTagsOn",
-				"title": "显示标签",
+				"title": "Show Tags",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowTagsOff",
-				"title": "隐藏标签",
+				"title": "Hide Tags",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowWorktreesOn",
-				"title": "显示工作树",
+				"title": "Show Worktrees",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowWorktreesOff",
-				"title": "隐藏工作树",
+				"title": "Hide Worktrees",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowUpstreamStatusOn",
-				"title": "显示Current Branch Status",
+				"title": "Show Current Branch Status",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowUpstreamStatusOff",
-				"title": "隐藏Current Branch Status",
+				"title": "Hide Current Branch Status",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.repositories.setShowSectionOff",
-				"title": "隐藏",
+				"title": "Hide",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.clear",
-				"title": "清除结果",
+				"title": "Clear Results",
 				"category": "GitLens",
 				"icon": "$(clear-all)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.pin",
-				"title": "固定",
+				"title": "Pin",
 				"category": "GitLens",
 				"icon": "$(pin)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.unpin",
-				"title": "取消固定",
+				"title": "Unpin",
 				"category": "GitLens",
 				"icon": "$(pinned)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.searchCommits",
-				"title": "%command.searchCommits.title%",
+				"title": "Search Commits...",
 				"category": "GitLens",
 				"icon": "$(search)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.selectForCompare",
-				"title": "%command.compareReferences.title%",
+				"title": "Compare References...",
 				"category": "GitLens",
 				"icon": "$(compare-changes)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5686,75 +5686,75 @@
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setKeepResultsToOn",
-				"title": "保留结果",
+				"title": "Keep Results",
 				"category": "GitLens",
 				"icon": "$(unlock)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setKeepResultsToOff",
-				"title": "保留结果",
+				"title": "Keep Results",
 				"category": "GitLens",
 				"icon": "$(lock)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.swapComparison",
-				"title": "交换比较方向",
+				"title": "Swap Comparison",
 				"category": "GitLens",
 				"icon": "$(arrow-swap)"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setFilesFilterOnLeft",
-				"title": "显示Left-side 文件 Only",
+				"title": "Show Left-side Files Only",
 				"category": "GitLens",
 				"enablement": "viewItem =~ /gitlens:results:files\\b(?!.*?\\b\\+filtered~left\\b)/"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setFilesFilterOnRight",
-				"title": "显示Right-side 文件 Only",
+				"title": "Show Right-side Files Only",
 				"category": "GitLens",
 				"enablement": "viewItem =~ /gitlens:results:files\\b(?!.*?\\b\\+filtered~right\\b)/"
 			},
 			{
 				"command": "gitlens.views.searchAndCompare.setFilesFilterOff",
-				"title": "清除筛选",
+				"title": "Clear Filter",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.stashes.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.stashes.refresh",
-				"title": "%command.refresh.title%",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.stashes.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.stashes.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5763,42 +5763,42 @@
 			},
 			{
 				"command": "gitlens.views.stashes.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.tags.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.tags.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.tags.setLayoutToList",
-				"title": "切换为树形视图",
+				"title": "Toggle View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.tags.setLayoutToTree",
-				"title": "切换为列表视图",
+				"title": "Toggle View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.tags.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.tags.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5807,64 +5807,64 @@
 			},
 			{
 				"command": "gitlens.views.tags.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.tags.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.tags.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.graph.openInTab",
-				"title": "在编辑器区域打开",
+				"title": "Open in Editor Area",
 				"category": "GitLens",
 				"icon": "$(link-external)"
 			},
 			{
 				"command": "gitlens.views.graph.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.timeline.openInTab",
-				"title": "在编辑器区域打开",
+				"title": "Open in Editor Area",
 				"category": "GitLens",
 				"icon": "$(link-external)"
 			},
 			{
 				"command": "gitlens.views.timeline.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.worktrees.copy",
-				"title": "复制",
+				"title": "Copy",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.worktrees.refresh",
-				"title": "刷新",
+				"title": "Refresh",
 				"category": "GitLens",
 				"icon": "$(refresh)"
 			},
 			{
 				"command": "gitlens.views.worktrees.setFilesLayoutToAuto",
-				"title": "文件列表：树形",
+				"title": "Toggle Files View: Tree",
 				"category": "GitLens",
 				"icon": "$(list-tree)"
 			},
 			{
 				"command": "gitlens.views.worktrees.setFilesLayoutToList",
-				"title": "文件列表：自动",
+				"title": "Toggle Files View: Auto",
 				"category": "GitLens",
 				"icon": {
 					"dark": "images/dark/icon-view-auto.svg",
@@ -5873,65 +5873,65 @@
 			},
 			{
 				"command": "gitlens.views.worktrees.setFilesLayoutToTree",
-				"title": "文件列表：列表",
+				"title": "Toggle Files View: List",
 				"category": "GitLens",
 				"icon": "$(list-flat)"
 			},
 			{
 				"command": "gitlens.views.worktrees.setShowAvatarsOn",
-				"title": "显示头像",
+				"title": "Show Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.worktrees.setShowAvatarsOff",
-				"title": "隐藏头像",
+				"title": "Hide Avatars",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.worktrees.setShowBranchComparisonOn",
-				"title": "显示分支比较",
+				"title": "Show Branch Comparison",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.worktrees.setShowBranchComparisonOff",
-				"title": "隐藏分支比较",
+				"title": "Hide Branch Comparison",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.worktrees.setShowBranchPullRequestOn",
-				"title": "显示分支的拉取请求",
+				"title": "Show Branch Pull Requests",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.views.worktrees.setShowBranchPullRequestOff",
-				"title": "隐藏分支的拉取请求",
+				"title": "Hide Branch Pull Requests",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.enableDebugLogging",
-				"title": "启用调试日志",
+				"title": "Enable Debug Logging",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.disableDebugLogging",
-				"title": "禁用调试日志",
+				"title": "Disable Debug Logging",
 				"category": "GitLens"
 			},
 			{
 				"command": "gitlens.copyPatchToClipboard",
-				"title": "复制提交补丁",
+				"title": "Copy Commit Patch",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.copyWorkingTreePatchToClipboard",
-				"title": "复制工作区变更补丁",
+				"title": "Copy Working Tree Patch",
 				"category": "GitLens",
 				"icon": "$(copy)"
 			},
 			{
 				"command": "gitlens.softUndoLastCommit",
-				"title": "软撤销最近提交",
+				"title": "Soft Undo Last Commit",
 				"category": "GitLens",
 				"icon": "$(discard)"
 			}
@@ -10333,15 +10333,15 @@
 		"submenus": [
 			{
 				"id": "gitlens/commit/browse",
-				"label": "%menus.browse.label%"
+				"label": "Browse"
 			},
 			{
 				"id": "gitlens/commit/copy",
-				"label": "%menus.copyAs.label%"
+				"label": "Copy As"
 			},
 			{
 				"id": "gitlens/commit/changes",
-				"label": "%menus.openChanges.label%"
+				"label": "Open Changes"
 			},
 			{
 				"id": "gitlens/commit/file/copy",
@@ -10349,7 +10349,7 @@
 			},
 			{
 				"id": "gitlens/commit/file/commit",
-				"label": "%menus.commit.label%"
+				"label": "Commit"
 			},
 			{
 				"id": "gitlens/commit/file/changes",
@@ -10357,7 +10357,7 @@
 			},
 			{
 				"id": "gitlens/editor/annotations",
-				"label": "%menus.fileAnnotations.label%",
+				"label": "File Annotations",
 				"icon": {
 					"dark": "images/dark/icon-git.svg",
 					"light": "images/light/icon-git.svg"
@@ -10365,7 +10365,7 @@
 			},
 			{
 				"id": "gitlens/editor/context/changes",
-				"label": "%menus.commitChanges.label%"
+				"label": "Commit Changes"
 			},
 			{
 				"id": "gitlens/editor/changes",
@@ -10385,16 +10385,16 @@
 			},
 			{
 				"id": "gitlens/view/repositories/sections",
-				"label": "%menus.sections.label%"
+				"label": "Sections"
 			},
 			{
 				"id": "gitlens/view/searchAndCompare/new",
-				"label": "%menus.newSearchOrCompare.label%",
+				"label": "New Search or Compare",
 				"icon": "$(add)"
 			},
 			{
 				"id": "gitlens/view/searchAndCompare/comparison/filter",
-				"label": "%menus.filter.label%",
+				"label": "Filter",
 				"icon": "$(filter)"
 			}
 		],
@@ -10711,19 +10711,19 @@
 			"activitybar": [
 				{
 					"id": "gitlens",
-					"title": "%views.title%",
+					"title": "GitLens",
 					"icon": "images/gitlens-activitybar.svg"
 				},
 				{
 					"id": "gitlensInspect",
-					"title": "%views.inspect.title%",
+					"title": "Inspect",
 					"icon": "images/views/inspect.svg"
 				}
 			],
 			"panel": [
 				{
 					"id": "gitlensPanel",
-					"title": "%views.title%",
+					"title": "GitLens",
 					"icon": "images/views/history.svg"
 				}
 			]
@@ -10731,26 +10731,26 @@
 		"viewsWelcome": [
 			{
 				"view": "gitlens.views.searchAndCompare",
-				"contents": "%views.searchAndCompare.welcome.searchCommits%",
+				"contents": "Search for commits by [message](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22pattern%22%3A%22message%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), [author](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22pattern%22%3A%22author%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), [SHA](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22pattern%22%3A%22commit%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), [file](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22pattern%22%3A%22file%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), or [changes](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22pattern%22%3A%22change%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D)\n\n[Search Commits...](command:gitlens.views.searchAndCompare.searchCommits)",
 				"when": "!gitlens:hasVirtualFolders"
 			},
 			{
 				"view": "gitlens.views.searchAndCompare",
-				"contents": "%views.searchAndCompare.welcome.searchCommits.virtual%",
+				"contents": "Search for commits by [message](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22pattern%22%3A%22message%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), [author](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22pattern%22%3A%22author%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D), or [SHA](command:gitlens.views.searchAndCompare.searchCommits?%7B%22search%22%3A%7B%22pattern%22%3A%22commit%3A%22%7D%2C%22prefillOnly%22%3Atrue%7D)\n\n[Search Commits...](command:gitlens.views.searchAndCompare.searchCommits)",
 				"when": "gitlens:hasVirtualFolders"
 			},
 			{
 				"view": "gitlens.views.searchAndCompare",
-				"contents": "%views.searchAndCompare.welcome.compareReferences%",
+				"contents": "Compare a <branch, tag, or ref> with another <branch, tag, or ref>\n\n[Compare References...](command:gitlens.views.searchAndCompare.selectForCompare)",
 				"when": "!gitlens:hasVirtualFolders"
 			},
 			{
 				"view": "gitlens.views.worktrees",
-				"contents": "%views.worktrees.welcome.content%"
+				"contents": "Worktrees allow you to easily work on different branches of a repository simultaneously. You can create multiple working trees, each of which can be opened in individual windows or all together in a single workspace."
 			},
 			{
 				"view": "gitlens.views.worktrees",
-				"contents": "%views.worktrees.welcome.create%",
+				"contents": "[Create Worktree...](command:gitlens.views.createWorktree)",
 				"when": "gitlens:plus:allowed"
 			}
 		],
@@ -10759,9 +10759,9 @@
 				{
 					"type": "webview",
 					"id": "gitlens.views.home",
-					"name": "%views.home.title%",
+					"name": "Home",
 					"when": "!gitlens:disabled",
-					"contextualTitle": "%views.home.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/gitlens-activitybar.svg",
 					"visibility": "collapsed"
 				}
@@ -10770,9 +10770,9 @@
 				{
 					"type": "webview",
 					"id": "gitlens.views.timeline",
-					"name": "%views.timeline.title%",
+					"name": "Visual File History",
 					"when": "!gitlens:disabled && config.gitlens.views.timeline.enabled",
-					"contextualTitle": "%views.timeline.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/timeline.svg",
 					"visibility": "collapsed"
 				}
@@ -10780,17 +10780,17 @@
 			"scm": [
 				{
 					"id": "gitlens.views.fileHistory",
-					"name": "%views.fileHistory.title%",
+					"name": "File History",
 					"when": "!gitlens:disabled",
-					"contextualTitle": "%views.fileHistory.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/history.svg",
 					"visibility": "visible"
 				},
 				{
 					"id": "gitlens.views.lineHistory",
-					"name": "%views.lineHistory.title%",
+					"name": "Line History",
 					"when": "!gitlens:disabled && !gitlens:hasVirtualFolders",
-					"contextualTitle": "%views.lineHistory.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/history.svg",
 					"visibility": "hidden"
 				}
@@ -10798,70 +10798,250 @@
 			"gitlensInspect": [
 				{
 					"id": "gitlens.views.commits",
-					"name": "%views.commits.title%",
+					"name": "Commits",
 					"when": "!gitlens:disabled",
-					"contextualTitle": "%views.commits.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/commits.svg",
 					"visibility": "visible"
 				},
 				{
 					"id": "gitlens.views.repositories",
-					"name": "%views.repositories.title%",
+					"name": "Repositories",
 					"when": "!gitlens:disabled && !gitlens:hasVirtualFolders",
-					"contextualTitle": "%views.repositories.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/repositories.svg",
 					"visibility": "hidden"
 				},
 				{
 					"id": "gitlens.views.branches",
-					"name": "%views.branches.title%",
+					"name": "Branches",
 					"when": "!gitlens:disabled",
-					"contextualTitle": "%views.branches.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/branches.svg",
 					"visibility": "collapsed"
 				},
 				{
 					"id": "gitlens.views.remotes",
-					"name": "%views.remotes.title%",
+					"name": "Remotes",
 					"when": "!gitlens:disabled",
-					"contextualTitle": "%views.remotes.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/remotes.svg",
 					"visibility": "hidden"
 				},
 				{
 					"id": "gitlens.views.stashes",
-					"name": "%views.stashes.title%",
+					"name": "Stashes",
 					"when": "!gitlens:disabled && !gitlens:hasVirtualFolders",
-					"contextualTitle": "%views.stashes.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/stashes.svg",
 					"visibility": "hidden"
 				},
 				{
 					"id": "gitlens.views.tags",
-					"name": "%views.tags.title%",
+					"name": "Tags",
 					"when": "!gitlens:disabled",
-					"contextualTitle": "%views.tags.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/tags.svg",
 					"visibility": "hidden"
 				},
 				{
 					"id": "gitlens.views.contributors",
-					"name": "%views.contributors.title%",
+					"name": "Contributors",
 					"when": "!gitlens:disabled",
-					"contextualTitle": "%views.contributors.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/contributors.svg",
 					"visibility": "collapsed"
 				},
 				{
 					"id": "gitlens.views.searchAndCompare",
-					"name": "%views.searchAndCompare.title%",
+					"name": "Search & Compare",
 					"when": "!gitlens:disabled",
-					"contextualTitle": "%views.searchAndCompare.title%",
+					"contextualTitle": "GitLens",
 					"icon": "images/views/search.svg",
 					"visibility": "hidden"
 				}
 			]
-		}
+		},
+		"walkthroughs": [
+			{
+				"id": "gitlens.welcome",
+				"title": "Get Started with GitLens",
+				"description": "Discover and personalize features that supercharge your Git experience",
+				"steps": [
+					{
+						"id": "gitlens.welcome.experience",
+						"title": "Get setup quickly",
+						"description": "Use the Quick Setup to easily configure frequently used GitLens features.\n\n[Open Quick Setup](command:gitlens.showWelcomePage?%22quick-setup%22 \"Opens the GitLens Quick Setup\")",
+						"media": {
+							"markdown": "walkthroughs/getting-started/1-setup.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.settings",
+						"title": "Easily customize every aspect of GitLens",
+						"description": "A rich, interactive settings editor enables seemingly endless customization possibilities.\n\n[Open Settings](command:gitlens.showSettingsPage \"Opens the GitLens Interactive Settings\")",
+						"media": {
+							"markdown": "walkthroughs/getting-started/2-customize.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.currentLineBlame",
+						"title": "See who made what changes at a glance",
+						"description": "Current line and status bar blame provide historical context about line changes.",
+						"media": {
+							"markdown": "walkthroughs/getting-started/3-current-line-blame.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.gitCodeLens",
+						"title": "View Git authorship via CodeLens",
+						"description": "CodeLens adds contextual authorship information and links at the top of each file and at the beginning of each block of code.",
+						"media": {
+							"markdown": "walkthroughs/getting-started/4-git-codelens.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.revisionHistory",
+						"title": "Easily navigate revision history",
+						"description": "",
+						"media": {
+							"markdown": "walkthroughs/getting-started/5-revision-history.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.fileAnnotations",
+						"title": "See more context with file annotations",
+						"description": "Whole file annotations place visual indicators in the gutter and scroll bar that provide additional context about changes.",
+						"media": {
+							"markdown": "walkthroughs/getting-started/6-file-annotations.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.gitSideBarViews",
+						"title": "Explore repositories from the side bar",
+						"description": "Rich views expose even more Git functionality in your side bar.\n\n[Set Views Layout](command:gitlens.setViewsLayout)",
+						"media": {
+							"markdown": "walkthroughs/getting-started/7-git-side-bar-views.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.hostingServiceIntegrations",
+						"title": "Integrate with Git hosting services",
+						"description": "Quickly gain insights from pull requests and issues without leaving your editor.",
+						"media": {
+							"markdown": "walkthroughs/getting-started/8-hosting-service-integrations.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.gitCommandPalette",
+						"title": "Work faster with Git Command Palette",
+						"description": "Now you don't have to remember all those Git commands.\n\n[Open Git Command Palette](command:gitlens.gitCommands)",
+						"media": {
+							"markdown": "walkthroughs/getting-started/9-git-command-palette.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.interactiveRebaseEditor",
+						"title": "Visualize interactive rebase operations",
+						"description": "A user-friendly interactive rebase editor to easily configure an interactive rebase session",
+						"media": {
+							"markdown": "walkthroughs/getting-started/10-interactive-rebase-editor.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.terminal",
+						"title": "Jump to git details from the terminal",
+						"description": "Using ctrl/cmd+click on autolinks in the integrated terminal will quickly jump to more details for commits, branches, tags, and more.",
+						"media": {
+							"markdown": "walkthroughs/getting-started/11-terminal.md"
+						}
+					},
+					{
+						"id": "gitlens.welcome.plus",
+						"title": "Introducing GitLens+",
+						"description": "Check out the all-new, completely optional, GitLens+ features.\n\n[Learn about GitLens+ features](command:gitlens.plus.learn?false \"Open the GitLens+ features walkthrough\")",
+						"media": {
+							"markdown": "walkthroughs/getting-started/12-plus.md"
+						}
+					}
+				]
+			},
+			{
+				"id": "gitlens.plus",
+				"title": "Introducing GitLens+",
+				"description": "Get even more out of GitLens in VS Code!",
+				"steps": [
+					{
+						"id": "gitlens.plus.intro.tryNow",
+						"title": "Introducing GitLens+",
+						"description": "Try GitLens+ features now, without an account, for 3 days.\n\n[Try GitLens+ features now](command:gitlens.plus.startPreviewTrial)",
+						"media": {
+							"markdown": "walkthroughs/plus/1-intro.md"
+						},
+						"when": "gitlens:plus:state == 0"
+					},
+					{
+						"id": "gitlens.plus.intro.signIn",
+						"title": "Introducing GitLens+",
+						"description": "Sign in for use on public repos and get an additional 7 day trial for private repos.\n\n[Sign in to GitLens+](command:gitlens.plus.loginOrSignUp)",
+						"media": {
+							"markdown": "walkthroughs/plus/1-intro.md"
+						},
+						"when": "gitlens:plus:state == 1 || gitlens:plus:state == 2"
+					},
+					{
+						"id": "gitlens.plus.intro",
+						"title": "Introducing GitLens+",
+						"media": {
+							"markdown": "walkthroughs/plus/1-intro.md"
+						},
+						"when": "gitlens:plus:state > 2"
+					},
+					{
+						"id": "gitlens.plus.visualFileHistory",
+						"title": "Visualize file history",
+						"description": "A more visual way to analyze and explore changes made to a file.\n\n[Open Visual File History view](command:gitlens.showTimelineView)",
+						"media": {
+							"markdown": "walkthroughs/plus/3-visual-file-history.md"
+						}
+					},
+					{
+						"id": "gitlens.plus.worktrees",
+						"title": "Do more with Worktrees",
+						"description": "Create worktrees to allow multiple branches to be checked-out at once on the same repository.\n\n[Open Worktrees view](command:gitlens.showWorktreesView)",
+						"media": {
+							"markdown": "walkthroughs/plus/2-worktrees.md"
+						}
+					},
+					{
+						"id": "gitlens.plus.comingSoon",
+						"title": "More coming soon",
+						"description": "Stay tuned!",
+						"media": {
+							"markdown": "walkthroughs/plus/4-coming-soon.md"
+						}
+					},
+					{
+						"id": "gitlens.plus.tryNow",
+						"title": "Try GitLens+ now",
+						"description": "Try GitLens+ features now, without an account, for 3 days.\n\n[Try GitLens+ features now](command:gitlens.plus.startPreviewTrial)",
+						"media": {
+							"markdown": "walkthroughs/plus/5-try-now.md"
+						},
+						"when": "gitlens:plus:state == 0"
+					},
+					{
+						"id": "gitlens.plus.signIn",
+						"title": "Get access to GitLens+ features on public repos",
+						"description": "Sign in for use on public repos and get an additional 7 day trial for private repos.\n\n[Sign in to GitLens+](command:gitlens.plus.loginOrSignUp)",
+						"media": {
+							"markdown": "walkthroughs/plus/5-try-now.md"
+						},
+						"when": "gitlens:plus:state == 1 || gitlens:plus:state == 2"
+					}
+				]
+			}
+		]
 	},
 	"scripts": {
 		"analyze:bundle": "webpack --mode production --env analyzeBundle",
