@@ -1,12 +1,11 @@
-[![](https://vsmarketplacebadge.apphb.com/version-short/eamodio.gitlens.svg)](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
-[![](https://vsmarketplacebadge.apphb.com/downloads-short/eamodio.gitlens.svg)](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
-[![](https://vsmarketplacebadge.apphb.com/rating-short/eamodio.gitlens.svg)](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
-[![](https://aka.ms/vsls-badge)](https://aka.ms/vsls-gitlens)
-[![](https://img.shields.io/badge/vscode--dev--community-gitlens-blue.svg?logo=slack&labelColor=555555)](https://vscode-slack.amod.io)
+> **This is an unofficial fork of [GitLens](https://github.com/gitkraken/vscode-gitlens)** by GitKraken/Microsoft, maintained at [souhaiebtar/vscode-gitlens](https://github.com/souhaiebtar/vscode-gitlens).
+> It is not affiliated with, endorsed by, or published by GitKraken. For the official extension and documentation, see [GitLens on the VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens) and [gitlens.amod.io](https://gitlens.amod.io).
+>
+> [![Fork of GitLens](https://img.shields.io/badge/fork-of%20GitLens-blue.svg)](https://github.com/souhaiebtar/vscode-gitlens)
 
 <p align="center">
   <br />
-  <a title="Learn more about GitLens" href="https://gitlens.amod.io"><img src="https://raw.githubusercontent.com/gitkraken/vscode-gitlens/main/images/docs/gitlens-logo-anybg.png" alt="GitLens Logo" /></a>
+  <a title="View this fork on GitHub" href="https://github.com/souhaiebtar/vscode-gitlens"><img src="https://raw.githubusercontent.com/souhaiebtar/vscode-gitlens/main/images/docs/gitlens-logo-anybg.png" alt="GitLens Fork Logo" /></a>
 </p>
 
 > GitLens **supercharges** Git inside VS Code. It helps you to **visualize code authorship** at a glance via Git blame annotations and CodeLens, **seamlessly navigate and explore** Git repositories, **gain valuable insights** via rich visualizations and powerful comparison commands, and so much more.
@@ -25,7 +24,7 @@
 
 # GitLens
 
-[GitLens](https://gitlens.amod.io 'Learn more about GitLens') is an [open-source](https://github.com/gitkraken/vscode-gitlens 'Open GitLens on GitHub') extension for [Visual Studio Code](https://code.visualstudio.com).
+[GitLens](https://gitlens.amod.io 'Learn more about GitLens') is an [open-source](https://github.com/gitkraken/vscode-gitlens 'Open GitLens on GitHub') extension for [Visual Studio Code](https://code.visualstudio.com). This repository is a fork of that project, published at [souhaiebtar/vscode-gitlens](https://github.com/souhaiebtar/vscode-gitlens).
 
 GitLens simply helps you **better understand code**. Quickly glimpse into whom, why, and when a line or code block was changed. Jump back through history to **gain further insights** as to how and why the code evolved. Effortlessly explore the history and evolution of a codebase.
 

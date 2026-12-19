@@ -1,7 +1,7 @@
 {
 	"name": "gitlens",
-	"displayName": "GitLens — Git supercharged",
-	"description": "Supercharge Git within VS Code — Visualize code authorship at a glance via Git blame annotations and CodeLens, seamlessly navigate and explore Git repositories, gain valuable insights via rich visualizations and powerful comparison commands, and so much more",
+	"displayName": "GitLens Fork — Git supercharged",
+	"description": "Unofficial fork of GitLens (gitkraken/vscode-gitlens) maintained at github.com/souhaiebtar/vscode-gitlens — Visualize code authorship at a glance via Git blame annotations and CodeLens, seamlessly navigate and explore Git repositories, gain valuable insights via rich visualizations and powerful comparison commands, and so much more",
 	"version": "12.2.0",
 	"engines": {
 		"vscode": "^1.64.0"
@@ -12,13 +12,13 @@
 		"name": "Eric Amodio",
 		"email": "eamodio@gmail.com"
 	},
-	"homepage": "https://gitlens.amod.io/",
+	"homepage": "https://github.com/souhaiebtar/vscode-gitlens",
 	"bugs": {
-		"url": "https://github.com/gitkraken/vscode-gitlens/issues"
+		"url": "https://github.com/souhaiebtar/vscode-gitlens/issues"
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/gitkraken/vscode-gitlens.git"
+		"url": "https://github.com/souhaiebtar/vscode-gitlens.git"
 	},
 	"main": "./dist/gitlens.js",
 	"icon": "images/gitlens-icon.png",
