@@ -1179,6 +1179,61 @@ Also special thanks to the people that have provided support, testing, brainstor
 
 And of course the awesome [vscode](https://github.com/Microsoft/vscode/graphs/contributors) team!
 
+# Building & Publishing
+
+## Local build
+
+Requires Node.js 20+ and npm.
+
+```bash
+npm ci                # install dependencies from package-lock.json
+npm run bundle        # build the extension and webviews (production mode)
+npm run package       # build + package into a .vsix
+```
+
+`npm run package` (which also runs the bundle step via `vscode:prepublish`) writes the VSIX to the repository root, named `<name>-<version>.vsix` from `package.json` — currently `gitlens-12.2.0.vsix`.
+
+To install it locally in VS Code:
+
+```bash
+code --install-extension ./gitlens-12.2.0.vsix
+```
+
+## Publish to Open VSX (open-vsx.org)
+
+This repository publishes to [Open VSX](https://open-vsx.org) under the publisher `souhaiebtar` (see `"publisher"` in `package.json`).
+
+### One-time setup
+
+1. Sign in at https://open-vsx.org and make sure the `souhaiebtar` namespace exists under your account (Open VSX → User Settings → Namespaces).
+2. Create an access token: Open VSX → User Settings → Access Tokens.
+3. In this GitHub repository, add the token as a repository secret named `OVSX_PAT` (Settings → Secrets and variables → Actions → New repository secret).
+
+### Option A — GitHub Actions (recommended)
+
+The workflow `.github/workflows/cd-openvsx.yml` builds the VSIX on a runner and publishes it with `ovsx` using `secrets.OVSX_PAT`.
+
+- **On release**: push a tag matching `v<version>` (for example `git tag v12.2.0 && git push origin v12.2.0`).
+- **Manually**: GitHub → Actions → *Publish to Open VSX* → *Run workflow*.
+
+The workflow also uploads the built VSIX as a workflow artifact (`gitlens-12.2.0.vsix`).
+
+### Option B — Publish from your machine
+
+```bash
+npm run bundle
+npm run package
+OVSX_PAT=<your-open-vsx-token> npm run publish:ovsx -- ./gitlens-12.2.0.vsix
+```
+
+or directly with the `ovsx` CLI:
+
+```bash
+npx ovsx publish ./gitlens-12.2.0.vsix -p <your-open-vsx-token>
+```
+
+Bump `"version"` in `package.json` before publishing a new release; Open VSX rejects a version that already exists.
+
 # License
 
 This repository contains both OSS-licensed and non-OSS-licensed files.
