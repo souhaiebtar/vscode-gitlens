@@ -9,19 +9,19 @@ pkg.version = '12.2.0';
 const newCmds = [
 	{
 		command: 'gitlens.copyPatchToClipboard',
-		title: '复制提交补丁',
+		title: 'Copy Commit Patch',
 		category: 'GitLens',
 		icon: '$(copy)',
 	},
 	{
 		command: 'gitlens.copyWorkingTreePatchToClipboard',
-		title: '复制工作区变更补丁',
+		title: 'Copy Working Tree Patch',
 		category: 'GitLens',
 		icon: '$(copy)',
 	},
 	{
 		command: 'gitlens.softUndoLastCommit',
-		title: '软撤销最近提交',
+		title: 'Soft Undo Last Commit',
 		category: 'GitLens',
 		icon: '$(discard)',
 	},
