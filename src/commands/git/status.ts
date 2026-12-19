@@ -36,7 +36,7 @@ type StatusStepState<T extends State = State> = ExcludeSome<StepState<T>, 'repo'
 export class StatusGitCommand extends QuickCommand<State> {
 	constructor(container: Container, args?: StatusGitCommandArgs) {
 		super(container, 'status', 'status', 'Status', {
-			description: '显示仓库的状态信息',
+			description: 'shows status information about a repository',
 		});
 
 		let counter = 0;

@@ -2,61 +2,52 @@
 	<section>
 		<div class="links">
 			<div class="links__group">
-				<h4>常用</h4>
+				<h4>Get Started</h4>
 				<ul>
 					<li>
-						<i class="codicon codicon-git-commit"></i>
-						<a href="command:gitlens.showCommitsView">提交历史</a>
+						<a href="command:gitlens.getStarted" appearance="secondary">Walkthrough</a>
 					</li>
 					<li>
-						<i class="codicon codicon-history"></i>
-						<a href="command:gitlens.showFileHistoryView">文件历史</a>
+						<a href="command:gitlens.showWelcomePage?%22quick-setup%22"
+							appearance="secondary">Quick setup</a>
 					</li>
 					<li>
-						<i class="codicon codicon-git-branch"></i>
-						<a href="command:gitlens.showBranchesView">分支</a>
+						<a href="command:gitlens.showSettingsPage"
+							appearance="secondary">Interactive settings editor</a>
 					</li>
 					<li>
-						<i class="codicon codicon-organization"></i>
-						<a href="command:gitlens.showContributorsView">贡献者</a>
-					</li>
-					<li>
-						<i class="codicon codicon-terminal-cmd"></i>
-						<a href="command:gitlens.gitCommands">Git 命令面板</a>
-					</li>
-					<li>
-						<i class="codicon codicon-graph-line"></i>
-						<a href="command:gitlens.showTimelinePage">当前文件可视化历史</a>
-					</li>
-					<li>
-						<i class="codicon codicon-search"></i>
-						<a href="command:gitlens.showSearchAndCompareView">搜索与比较</a>
-					</li>
-					<li>
-						<i class="codicon codicon-settings-gear"></i>
-						<a href="command:gitlens.showSettingsPage">设置</a>
-					</li>
-					<li>
-						<i class="codicon codicon-copy"></i>
-						<a href="command:gitlens.copyWorkingTreePatchToClipboard">复制工作区补丁</a>
-					</li>
-					<li>
-						<i class="codicon codicon-discard"></i>
-						<a href="command:gitlens.softUndoLastCommit">软撤销最近提交</a>
-					</li>
-					<li class="hidden">
-						<i class="codicon codicon-archive"></i>
-						<a href="command:gitlens.showStashesView">贮藏</a>
-						<span class="stash-badge" id="stash-indicator">0</span>
+						<a href="command:gitlens.home.toggleWelcome">Restore welcome</a>
 					</li>
 				</ul>
 			</div>
 			<div class="links__group">
-				<h4>小提示</h4>
+				<h4>Common Actions</h4>
 				<ul>
-					<li>行尾灰字 = 当前行追溯（悬停看详情）</li>
-					<li>单击提交 = 打开详情页看文件 diff</li>
-					<li>命令面板输入 <code>GitLens</code> 可搜全部命令</li>
+					<li>
+						<i class="codicon codicon-terminal-cmd"></i>
+						<a href="command:gitlens.gitCommands">Git Command Palette</a>
+					</li>
+					<li>
+						<i class="codicon codicon-history"></i>
+						<a href="command:gitlens.showFileHistoryView">Show File History View</a>
+					</li>
+					<li>
+						<i class="codicon codicon-graph-line"></i>
+						<a href="command:gitlens.showTimelinePage">Open Visual File History of Active File</a>
+					</li>
+					<li>
+						<i class="codicon codicon-search"></i>
+						<a href="command:gitlens.showSearchAndCompareView">Show Search And Compare Commits View</a>
+					</li>
+					<li>
+						<i class="codicon codicon-source-control"></i>
+						<a href="command:gitlens.showWorktreesView">Show Worktrees View</a>
+					</li>
+					<li class="hidden">
+						<i class="codicon codicon-archive"></i>
+						<a href="command:gitlens.showStashesView">Stashes</a>
+						<span class="stash-badge" id="stash-indicator">0</span>
+					</li>
 				</ul>
 			</div>
 		</div>

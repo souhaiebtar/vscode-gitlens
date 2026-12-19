@@ -48,7 +48,7 @@ type PushStepState<T extends State = State> = ExcludeSome<StepState<T>, 'repos',
 export class PushGitCommand extends QuickCommand<State> {
 	constructor(container: Container, args?: PushGitCommandArgs) {
 		super(container, 'push', 'push', 'Push', {
-			description: '将当前分支的更改推送到远程仓库',
+			description: 'pushes changes from the current branch to a remote',
 		});
 
 		let counter = 0;
@@ -160,14 +160,14 @@ export class PushGitCommand extends QuickCommand<State> {
 			step = this.createConfirmStep(appendReposToTitle(`Confirm ${context.title}`, state, context), [
 				FlagsQuickPickItem.create<Flags>(state.flags, [], {
 					label: this.title,
-					detail: `将推送 ${state.repos.length} 个仓库`,
+					detail: `Will push ${state.repos.length} repositories`,
 				}),
 				FlagsQuickPickItem.create<Flags>(state.flags, ['--force'], {
-					label: `强制${this.title}${useForceWithLease ? '（使用租约）' : ''}`,
+					label: `Force ${this.title}${useForceWithLease ? ' (with lease)' : ''}`,
 					description: `--force${useForceWithLease ? '-with-lease' : ''}`,
-					detail: `将强制推送${useForceWithLease ? '（使用租约）' : ''} ${
+					detail: `Will force push${useForceWithLease ? ' (with lease)' : ''} ${
 						state.repos.length
-					} 个仓库`,
+					} repositories`,
 				}),
 			]);
 		} else {
@@ -181,8 +181,8 @@ export class PushGitCommand extends QuickCommand<State> {
 						appendReposToTitle(`Confirm ${context.title}`, state, context),
 						[],
 						DirectiveQuickPickItem.create(Directive.Cancel, true, {
-							label: `取消${this.title}`,
-							detail: '无法推送远程分支',
+							label: `Cancel ${this.title}`,
+							detail: 'Cannot push remote branch',
 						}),
 					);
 				} else {
@@ -195,8 +195,8 @@ export class PushGitCommand extends QuickCommand<State> {
 									state.flags,
 									['--set-upstream', remote.name, branch.name],
 									{
-										label: `发布 ${branch.name} 到 ${remote.name}`,
-										detail: `将发布 ${GitReference.toString(branch)} 到 ${remote.name}`,
+										label: `Publish ${branch.name} to ${remote.name}`,
+										detail: `Will publish ${GitReference.toString(branch)} to ${remote.name}`,
 									},
 								),
 							);
@@ -204,20 +204,20 @@ export class PushGitCommand extends QuickCommand<State> {
 
 						if (items.length) {
 							step = this.createConfirmStep(
-								appendReposToTitle('确认发布', state, context),
+								appendReposToTitle('Confirm Publish', state, context),
 								items,
 								undefined,
-								{ placeholder: '确认发布' },
+								{ placeholder: 'Confirm Publish' },
 							);
 						} else {
 							step = this.createConfirmStep(
-								appendReposToTitle('确认发布', state, context),
+								appendReposToTitle('Confirm Publish', state, context),
 								[],
 								DirectiveQuickPickItem.create(Directive.Cancel, true, {
-									label: '取消发布',
-									detail: '无法发布；未找到远程仓库',
+									label: 'Cancel Publish',
+									detail: 'Cannot publish; No remotes found',
 								}),
-								{ placeholder: '确认发布' },
+								{ placeholder: 'Confirm Publish' },
 							);
 						}
 					} else if (branch != null && branch?.state.behind > 0) {
@@ -228,15 +228,15 @@ export class PushGitCommand extends QuickCommand<State> {
 							branch.id === currentBranch?.id
 								? [
 										FlagsQuickPickItem.create<Flags>(state.flags, ['--force'], {
-											label: `强制${this.title}${useForceWithLease ? '（使用租约）' : ''}`,
+											label: `Force ${this.title}${useForceWithLease ? ' (with lease)' : ''}`,
 											description: `--force${useForceWithLease ? '-with-lease' : ''}`,
-											detail: `将强制推送${useForceWithLease ? '（使用租约）' : ''} ${
+											detail: `Will force push${useForceWithLease ? ' (with lease)' : ''} ${
 												branch?.state.ahead ? ` ${pluralize('commit', branch.state.ahead)}` : ''
-											}${branch.getRemoteName() ? ` 到 ${branch.getRemoteName()}` : ''}${
+											}${branch.getRemoteName() ? ` to ${branch.getRemoteName()}` : ''}${
 												branch != null && branch.state.behind > 0
-													? `，覆盖 ${pluralize('commit', branch.state.behind)}${
+													? `, overwriting ${pluralize('commit', branch.state.behind)}${
 															branch?.getRemoteName()
-																? ` 在 ${branch.getRemoteName()}`
+																? ` on ${branch.getRemoteName()}`
 																: ''
 													  }`
 													: ''
@@ -245,20 +245,20 @@ export class PushGitCommand extends QuickCommand<State> {
 								  ]
 								: [],
 							DirectiveQuickPickItem.create(Directive.Cancel, true, {
-								label: `取消${this.title}`,
-								detail: `无法推送；${GitReference.toString(
+								label: `Cancel ${this.title}`,
+								detail: `Cannot push; ${GitReference.toString(
 									branch,
-								)} 落后于 ${branch.getRemoteName()} ${pluralize('commit', branch.state.behind)}`,
+								)} is behind ${branch.getRemoteName()} by ${pluralize('commit', branch.state.behind)}`,
 							}),
 						);
 					} else if (branch != null && branch?.state.ahead > 0) {
 						step = this.createConfirmStep(appendReposToTitle(`Confirm ${context.title}`, state, context), [
 							FlagsQuickPickItem.create<Flags>(state.flags, [branch.getRemoteName()!], {
 								label: this.title,
-								detail: `将推送 ${pluralize(
+								detail: `Will push ${pluralize(
 									'commit',
 									branch.state.ahead,
-								)} 从 ${GitReference.toString(branch)} 到 ${branch.getRemoteName()}`,
+								)} from ${GitReference.toString(branch)} to ${branch.getRemoteName()}`,
 							}),
 						]);
 					} else {
@@ -266,8 +266,8 @@ export class PushGitCommand extends QuickCommand<State> {
 							appendReposToTitle(`Confirm ${context.title}`, state, context),
 							[],
 							DirectiveQuickPickItem.create(Directive.Cancel, true, {
-								label: `取消${this.title}`,
-								detail: '没有找到可推送的提交',
+								label: `Cancel ${this.title}`,
+								detail: 'No commits found to push',
 							}),
 						);
 					}
@@ -293,8 +293,8 @@ export class PushGitCommand extends QuickCommand<State> {
 									state.flags,
 									['--set-upstream', remote.name, status.branch],
 									{
-										label: `发布 ${branch.name} 到 ${remote.name}`,
-										detail: `将发布 ${GitReference.toString(branch)} 到 ${remote.name}`,
+										label: `Publish ${branch.name} to ${remote.name}`,
+										detail: `Will publish ${GitReference.toString(branch)} to ${remote.name}`,
 									},
 								),
 							);
@@ -303,28 +303,28 @@ export class PushGitCommand extends QuickCommand<State> {
 
 					if (items.length) {
 						step = this.createConfirmStep(
-							appendReposToTitle('确认发布', state, context),
+							appendReposToTitle('Confirm Publish', state, context),
 							items,
 							undefined,
-							{ placeholder: '确认发布' },
+							{ placeholder: 'Confirm Publish' },
 						);
 					} else if (status.upstream == null) {
 						step = this.createConfirmStep(
-							appendReposToTitle('确认发布', state, context),
+							appendReposToTitle('Confirm Publish', state, context),
 							[],
 							DirectiveQuickPickItem.create(Directive.Cancel, true, {
-								label: '取消发布',
-								detail: '无法发布；未找到远程仓库',
+								label: 'Cancel Publish',
+								detail: 'Cannot publish; No remotes found',
 							}),
-							{ placeholder: '确认发布' },
+							{ placeholder: 'Confirm Publish' },
 						);
 					} else {
 						step = this.createConfirmStep(
-							appendReposToTitle('确认推送', state, context),
+							appendReposToTitle('Confirm Push', state, context),
 							[],
 							DirectiveQuickPickItem.create(Directive.Cancel, true, {
-								label: `取消${this.title}`,
-								detail: `无法推送；没有领先于 ${GitBranch.getRemote(status.upstream)} 的提交`,
+								label: `Cancel ${this.title}`,
+								detail: `Cannot push; No commits ahead of ${GitBranch.getRemote(status.upstream)}`,
 							}),
 						);
 					}
@@ -333,21 +333,21 @@ export class PushGitCommand extends QuickCommand<State> {
 
 					const lastFetched = await repo.getLastFetched();
 					if (lastFetched !== 0) {
-						lastFetchedOn = `${pad(GlyphChars.Dot, 2, 2)}上次拉取于 ${fromNow(new Date(lastFetched))}`;
+						lastFetchedOn = `${pad(GlyphChars.Dot, 2, 2)}Last fetched ${fromNow(new Date(lastFetched))}`;
 					}
 
 					let pushDetails;
 					if (state.reference != null) {
 						pushDetails = `${
 							status?.state.ahead
-								? ` 提交（截至并包括 ${GitReference.toString(state.reference, {
+								? ` commits up to and including ${GitReference.toString(state.reference, {
 										label: false,
-								  })}）`
+								  })}`
 								: ''
-						}${status?.upstream ? ` 到 ${GitBranch.getRemote(status.upstream)}` : ''}`;
+						}${status?.upstream ? ` to ${GitBranch.getRemote(status.upstream)}` : ''}`;
 					} else {
 						pushDetails = `${status?.state.ahead ? ` ${pluralize('commit', status.state.ahead)}` : ''}${
-							status?.upstream ? ` 到 ${GitBranch.getRemote(status.upstream)}` : ''
+							status?.upstream ? ` to ${GitBranch.getRemote(status.upstream)}` : ''
 						}`;
 					}
 
@@ -359,16 +359,16 @@ export class PushGitCommand extends QuickCommand<State> {
 								: [
 										FlagsQuickPickItem.create<Flags>(state.flags, [], {
 											label: this.title,
-											detail: `将推送${pushDetails}`,
+											detail: `Will push${pushDetails}`,
 										}),
 								  ]),
 							FlagsQuickPickItem.create<Flags>(state.flags, ['--force'], {
-								label: `强制${this.title}${useForceWithLease ? '（使用租约）' : ''}`,
+								label: `Force ${this.title}${useForceWithLease ? ' (with lease)' : ''}`,
 								description: `--force${useForceWithLease ? '-with-lease' : ''}`,
-								detail: `将强制推送${useForceWithLease ? '（使用租约）' : ''} ${pushDetails}${
+								detail: `Will force push${useForceWithLease ? ' (with lease)' : ''} ${pushDetails}${
 									status != null && status.state.behind > 0
-										? `，覆盖 ${pluralize('commit', status.state.behind)}${
-												status?.upstream ? ` 在 ${GitBranch.getRemote(status.upstream)}` : ''
+										? `, overwriting ${pluralize('commit', status.state.behind)}${
+												status?.upstream ? ` on ${GitBranch.getRemote(status.upstream)}` : ''
 										  }`
 										: ''
 								}`,
@@ -376,10 +376,10 @@ export class PushGitCommand extends QuickCommand<State> {
 						],
 						status?.state.behind
 							? DirectiveQuickPickItem.create(Directive.Cancel, true, {
-									label: `取消${this.title}`,
-									detail: `无法推送；${GitReference.toString(branch)} 落后于${
+									label: `Cancel ${this.title}`,
+									detail: `Cannot push; ${GitReference.toString(branch)} is behind${
 										status?.upstream ? ` ${GitBranch.getRemote(status.upstream)}` : ''
-									} ${pluralize('commit', status.state.behind)}`,
+									} by ${pluralize('commit', status.state.behind)}`,
 							  })
 							: undefined,
 					);
@@ -388,7 +388,7 @@ export class PushGitCommand extends QuickCommand<State> {
 					step.onDidClickButton = async (quickpick, button) => {
 						if (button !== QuickCommandButtons.Fetch || quickpick.busy) return false;
 
-						quickpick.title = `确认 ${context.title}${pad(GlyphChars.Dot, 2, 2)}正在获取${
+						quickpick.title = `Confirm ${context.title}${pad(GlyphChars.Dot, 2, 2)}Fetching${
 							GlyphChars.Ellipsis
 						}`;
 

@@ -1,29 +1,29 @@
 <!DOCTYPE html>
-<html lang="zh-cn">
+<html lang="en">
 	<head>
 		<meta charset="utf-8" />
 	</head>
 	<body class="preload">
 		<div id="app" class="commit-details">
 			<div id="toolbar" class="commit-details__toolbar hidden">
-				<button id="nav-prev" class="commit-details__btn" type="button" title="上一条（更新的）">← 上一条</button>
-				<button id="nav-next" class="commit-details__btn" type="button" title="下一条（更旧的）">下一条 →</button>
-				<button id="refresh" class="commit-details__btn" type="button" title="刷新">↻ 刷新</button>
+				<button id="nav-prev" class="commit-details__btn" type="button" title="Previous (newer)">← Previous</button>
+				<button id="nav-next" class="commit-details__btn" type="button" title="Next (older)">Next →</button>
+				<button id="refresh" class="commit-details__btn" type="button" title="Refresh">↻ Refresh</button>
 				<span class="commit-details__toolbar-spacer"></span>
-				<button id="copy-patch" class="commit-details__btn" type="button" title="复制完整补丁（官方同款）">
-					复制补丁
+				<button id="copy-patch" class="commit-details__btn" type="button" title="Copy full patch">
+					Copy Patch
 				</button>
-				<button id="copy-message" class="commit-details__btn" type="button" title="复制提交说明">
-					复制说明
+				<button id="copy-message" class="commit-details__btn" type="button" title="Copy commit message">
+					Copy Message
 				</button>
 			</div>
 			<div id="empty" class="commit-details__empty hidden">
 				<span class="commit-details__empty-icon codicon codicon-git-commit"></span>
-				<p class="commit-details__empty-title">未选择提交</p>
-				<p class="commit-details__empty-hint">在「提交」视图中单击一条提交，即可在此查看详情与 diff</p>
+				<p class="commit-details__empty-title">No commit selected</p>
+				<p class="commit-details__empty-hint">Click a commit in the Commits view to see its details and diff here</p>
 			</div>
 			<header id="header" class="commit-details__header hidden">
-				<img id="avatar" class="commit-details__avatar" src="" alt="头像" />
+				<img id="avatar" class="commit-details__avatar" src="" alt="Avatar" />
 				<div class="commit-details__header-info">
 					<h1 id="summary" class="commit-details__summary"></h1>
 					<div class="commit-details__meta">
@@ -33,15 +33,15 @@
 					</div>
 					<div class="commit-details__meta">
 						<code id="sha" class="commit-details__sha"></code>
-						<button id="copy-sha" class="commit-details__btn" type="button" title="复制完整 SHA">
-							复制 SHA
+						<button id="copy-sha" class="commit-details__btn" type="button" title="Copy full SHA">
+							Copy SHA
 						</button>
 						<a
 							id="remote-link"
 							class="commit-details__btn commit-details__btn--link hidden"
 							target="_blank"
 							rel="noopener"
-							>在远程打开 ↗</a
+							>Open on Remote ↗</a
 						>
 					</div>
 				</div>
@@ -56,7 +56,7 @@
 					<span id="files-count" class="commit-details__files-count"></span>
 					<span id="stats" class="commit-details__stats"></span>
 				</div>
-				<p class="commit-details__files-hint">单击文件打开 diff · 右键可打开工作区文件 / 在资源管理器中显示</p>
+				<p class="commit-details__files-hint">Click a file to open its diff · Use the buttons to open the working file / reveal in Explorer</p>
 				<ul id="files-list" class="commit-details__files-list"></ul>
 			</section>
 		</div>

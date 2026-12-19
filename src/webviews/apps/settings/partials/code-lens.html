@@ -2,19 +2,19 @@
 	<div class="section__header">
 		<div class="setting__input setting__input--big">
 			<input id="codeLens.enabled" name="codeLens.enabled" type="checkbox" data-setting />
-			<label for="codeLens.enabled">%{settings.codeLens.label}%</label>
+			<label for="codeLens.enabled">Git CodeLens</label>
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#git-codelens-">
 				<i class="icon icon__info"></i>
 			</a>
 		</div>
 
-		<p class="section__header-hint">%{settings.codeLens.hint}%</p>
+		<p class="section__header-hint">Adds authorship CodeLens to the top of files and on code blocks</p>
 		<div class="section__header-info">
 			<i class="icon icon__bulb"></i>
 			<div>
 				<p>
-					%{settings.codeLens.header.info}%
+					Use the <a class="command" title="Run command" href="command:gitlens.toggleCodeLens">GitLens: Toggle Git CodeLens</a> command to override this setting for the current window
 				</p>
 			</div>
 		</div>
@@ -29,7 +29,7 @@
 							<input id="codeLens.recentChange.enabled" name="codeLens.recentChange.enabled"
 								type="checkbox" data-setting disabled />
 							<label for="codeLens.recentChange.enabled">
-								%{settings.codeLens.recentChange.label}%
+								Add the author and date of the most recent change for the file or code block
 							</label>
 						</div>
 					</div>
@@ -40,53 +40,53 @@
 								<input id="codeLens.recentChange.command" name="codeLens.recentChange.command"
 									type="checkbox" value="gitlens.showQuickCommitFileDetails" data-setting disabled />
 								<label class="nowrap"
-									for="codeLens.recentChange.command">%{settings.codeLens.whenClicked}%</label>
+									for="codeLens.recentChange.command">When clicked</label>
 								<div class="select-container">
 									<select id="codeLens.recentChange.command" name="codeLens.recentChange.command"
 										data-setting
 										data-enablement="codeLens.enabled &amp; codeLens.recentChange.enabled &amp; codeLens.recentChange.command !false"
 										disabled>
-										<option value="gitlens.toggleFileBlame">%{settings.command.toggleFileBlame}%
+										<option value="gitlens.toggleFileBlame">toggles the file blame
 										</option>
-										<option value="gitlens.toggleFileHeatmap">%{settings.command.toggleFileHeatmap}%
+										<option value="gitlens.toggleFileHeatmap">toggles the file heatmap
 										</option>
 										<option value="gitlens.toggleFileChanges">
-											%{settings.command.toggleFileChanges}%
+											toggles the file changes since before the commit
 										</option>
 										<option value="gitlens.toggleFileChangesOnly">
-											%{settings.command.toggleFileChangesOnly}%
+											toggles the file changes from the commit
 										</option>
 										<option value="gitlens.diffWithPrevious">
-											%{settings.command.diffWithPrevious}%
+											opens line changes with the previous revision
 										</option>
 										<option value="gitlens.revealCommitInView">
-											%{settings.command.revealCommitInView}%
+											reveals the commit in the Side Bar
 										</option>
-										<option value="gitlens.showCommitsInView">%{settings.command.showCommitsInView}%
+										<option value="gitlens.showCommitsInView">searches for the commit
 										</option>
 										<option value="gitlens.showQuickCommitDetails">
-											%{settings.command.showQuickCommitDetails}%
+											shows details of the commit
 										</option>
 										<option value="gitlens.showQuickCommitFileDetails">
-											%{settings.command.showQuickCommitFileDetails}%
+											shows file details of the commit
 										</option>
 										<option value="gitlens.showQuickFileHistory">
-											%{settings.command.showQuickFileHistory}%
+											shows the current file history
 										</option>
 										<option value="gitlens.showQuickRepoHistory">
-											%{settings.command.showQuickRepoHistory}%
+											shows the current branch history
 										</option>
 										<option value="gitlens.openCommitOnRemote">
-											%{settings.command.openCommitOnRemote}%
+											opens the commit on the remote service (when available)
 										</option>
 										<option value="gitlens.copyRemoteCommitUrl">
-											%{settings.command.copyRemoteCommitUrl}%
+											copies the remote commit url to the clipboard (when available)
 										</option>
 										<option value="gitlens.openFileOnRemote">
-											%{settings.command.openFileOnRemote}%
+											opens the file revision on the remote service (when available)
 										</option>
 										<option value="gitlens.copyRemoteFileUrl">
-											%{settings.command.copyRemoteFileUrl}%
+											copies the remote file revision url to the clipboard (when available)
 										</option>
 									</select>
 								</div>
@@ -99,7 +99,7 @@
 							<input id="codeLens.authors.enabled" name="codeLens.authors.enabled" type="checkbox"
 								data-setting disabled />
 							<label for="codeLens.authors.enabled">
-								%{settings.codeLens.authors.label}%
+								Add the number of authors and the most prominent author of the file or code block
 							</label>
 						</div>
 					</div>
@@ -110,53 +110,53 @@
 								<input id="codeLens.authors.command" name="codeLens.authors.command" type="checkbox"
 									value="gitlens.toggleFileBlame" data-setting disabled />
 								<label class="nowrap"
-									for="codeLens.authors.command">%{settings.codeLens.whenClicked}%</label>
+									for="codeLens.authors.command">When clicked</label>
 								<div class="select-container">
 									<select id="codeLens.authors.command" name="codeLens.authors.command" data-setting
 										data-enablement="codeLens.enabled &amp; codeLens.authors.enabled &amp; codeLens.authors.command !false"
 										disabled>
-										<option value="gitlens.toggleFileBlame">%{settings.command.toggleFileBlame}%
+										<option value="gitlens.toggleFileBlame">toggles the file blame
 										</option>
-										<option value="gitlens.toggleFileHeatmap">%{settings.command.toggleFileHeatmap}%
+										<option value="gitlens.toggleFileHeatmap">toggles the file heatmap
 										</option>
 										<option value="gitlens.toggleFileChanges">
-											%{settings.command.toggleFileChanges}%
+											toggles the file changes since before the commit
 										</option>
 										<option value="gitlens.toggleFileChangesOnly">
-											%{settings.command.toggleFileChangesOnly}%
+											toggles the file changes from the commit
 										</option>
 										<option value="gitlens.diffWithPrevious">
-											%{settings.command.diffWithPrevious}%
+											opens line changes with the previous revision
 										</option>
 										<option value="gitlens.revealCommitInView">
-											%{settings.command.revealCommitInView}%
+											reveals the commit in the Side Bar
 										</option>
 										<option value="gitlens.showCommitsInView">
-											%{settings.command.showCommitsInView}%
+											searches for the commit
 										</option>
 										<option value="gitlens.showQuickCommitDetails">
-											%{settings.command.showQuickCommitDetails}%
+											shows details of the commit
 										</option>
 										<option value="gitlens.showQuickCommitFileDetails">
-											%{settings.command.showQuickCommitFileDetails}%
+											shows file details of the commit
 										</option>
 										<option value="gitlens.showQuickFileHistory">
-											%{settings.command.showQuickFileHistory}%
+											shows the current file history
 										</option>
 										<option value="gitlens.showQuickRepoHistory">
-											%{settings.command.showQuickRepoHistory}%
+											shows the current branch history
 										</option>
 										<option value="gitlens.openCommitOnRemote">
-											%{settings.command.openCommitOnRemote}%
+											opens the commit on the remote service (when available)
 										</option>
 										<option value="gitlens.copyRemoteCommitUrl">
-											%{settings.command.copyRemoteCommitUrl}%
+											copies the remote commit url to the clipboard (when available)
 										</option>
 										<option value="gitlens.copyRemoteFileUrl">
-											%{settings.command.copyRemoteFileUrl}%
+											copies the remote file revision url to the clipboard (when available)
 										</option>
 										<option value="gitlens.openFileOnRemote">
-											%{settings.command.openFileOnRemote}%
+											opens the file revision on the remote service (when available)
 										</option>
 									</select>
 								</div>
@@ -166,7 +166,7 @@
 
 					<div class="setting" data-enablement="codeLens.enabled">
 						<div class="setting__input">
-							<label class="non-interactive">%{settings.codeLens.scopes.label}%</label>
+							<label class="non-interactive">Add CodeLens to the following scopes</label>
 						</div>
 					</div>
 
@@ -175,27 +175,27 @@
 							<div class="setting__input">
 								<input id="codeLens.scopes" name="codeLens.scopes" type="checkbox" value="document"
 									data-setting data-setting-type="array" disabled />
-								<label for="codeLens.scopes">%{settings.codeLens.scopes.file.label}%</label>
+								<label for="codeLens.scopes">File scope</label>
 							</div>
-							<p class="setting__hint">%{settings.codeLens.scopes.file.hint}%</p>
+							<p class="setting__hint">At the top of the file</p>
 						</div>
 
 						<div class="setting" data-enablement="codeLens.enabled">
 							<div class="setting__input">
 								<input id="codeLens.scopes-1" name="codeLens.scopes" type="checkbox" value="containers"
 									data-setting data-setting-type="array" disabled />
-								<label for="codeLens.scopes-1">%{settings.codeLens.scopes.containers.label}%</label>
+								<label for="codeLens.scopes-1">Containers scope</label>
 							</div>
-							<p class="setting__hint">%{settings.codeLens.scopes.containers.hint}%</p>
+							<p class="setting__hint">At the start of modules, classes, interfaces, etc</p>
 						</div>
 
 						<div class="setting" data-enablement="codeLens.enabled">
 							<div class="setting__input">
 								<input id="codeLens.scopes-2" name="codeLens.scopes" type="checkbox" value="blocks"
 									data-setting data-setting-type="array" disabled />
-								<label for="codeLens.scopes-2">%{settings.codeLens.scopes.blocks.label}%</label>
+								<label for="codeLens.scopes-2">Block scope</label>
 							</div>
-							<p class="setting__hint">%{settings.codeLens.scopes.blocks.hint}%</p>
+							<p class="setting__hint">At the start of functions, methods, etc</p>
 						</div>
 					</div>
 				</div>
@@ -238,10 +238,10 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.codeLens%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.codeLens</i></b>
+					href="command:workbench.action.openSettings?%22gitlens.codeLens%22">Settings</a>
+				and search for <b><i>gitlens.codeLens</i></b>
 			</p>
 		</div>
 	</div>

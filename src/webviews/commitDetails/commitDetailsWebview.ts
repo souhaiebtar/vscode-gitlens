@@ -29,7 +29,7 @@ export class CommitDetailsWebview extends WebviewBase<State> {
 			'gitlens.commitDetails',
 			'commitDetails.html',
 			'images/gitlens-icon.png',
-			'提交详情',
+			'Commit Details',
 			Commands.ShowCommitDetailsPage,
 		);
 	}
@@ -47,7 +47,7 @@ export class CommitDetailsWebview extends WebviewBase<State> {
 		}
 		if (commit != null) {
 			this._pendingCommit = commit;
-			this.title = `提交 · ${commit.shortSha}`;
+			this.title = `Commit · ${commit.shortSha}`;
 		}
 		void this.show();
 	}
@@ -189,7 +189,7 @@ export class CommitDetailsWebview extends WebviewBase<State> {
 			case CopyHashCommandType.method:
 				onIpc(CopyHashCommandType, e, params => {
 					void env.clipboard.writeText(params.sha);
-					void window.setStatusBarMessage('已复制完整 SHA', 2000);
+					void window.setStatusBarMessage('Copied full SHA', 2000);
 				});
 				break;
 			case CopyPatchCommandType.method:
@@ -200,7 +200,7 @@ export class CommitDetailsWebview extends WebviewBase<State> {
 			case CopyMessageCommandType.method:
 				onIpc(CopyMessageCommandType, e, params => {
 					void env.clipboard.writeText(params.message);
-					void window.setStatusBarMessage('已复制提交说明', 2000);
+					void window.setStatusBarMessage('Copied commit message', 2000);
 				});
 				break;
 			case OpenWorkingFileCommandType.method:
@@ -230,14 +230,14 @@ export class CommitDetailsWebview extends WebviewBase<State> {
 		try {
 			const patch = await this.container.git.getCommitPatch(repoPath, sha);
 			if (patch == null || !patch.trim()) {
-				void window.showWarningMessage('该提交没有可复制的补丁。');
+				void window.showWarningMessage('This commit has no patch to copy.');
 				return;
 			}
 			await env.clipboard.writeText(patch);
-			void window.showInformationMessage('已复制提交补丁到剪贴板。');
+			void window.showInformationMessage('Copied commit patch to clipboard.');
 		} catch (ex) {
 			console.error('copyPatch failed', ex);
-			void window.showErrorMessage('复制补丁失败。');
+			void window.showErrorMessage('Unable to copy patch.');
 		}
 	}
 
@@ -271,7 +271,7 @@ export class CommitDetailsWebview extends WebviewBase<State> {
 			const target = log.commits.get(shas[targetIdx]);
 			if (target == null) return;
 			this._pendingCommit = target;
-			this.title = `提交 · ${target.shortSha}`;
+			this.title = `Commit · ${target.shortSha}`;
 			await this.refresh();
 		} catch (ex) {
 			console.error('navigate failed', ex);

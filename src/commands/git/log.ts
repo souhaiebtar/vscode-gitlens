@@ -49,7 +49,7 @@ export interface LogGitCommandArgs {
 export class LogGitCommand extends QuickCommand<State> {
 	constructor(container: Container, args?: LogGitCommandArgs) {
 		super(container, 'log', 'history', 'Commits', {
-			description: '即 log，显示提交历史',
+			description: 'aka log, shows commit history',
 		});
 
 		let counter = 0;
@@ -124,7 +124,7 @@ export class LogGitCommand extends QuickCommand<State> {
 
 			if (state.counter < 2 || state.reference == null) {
 				const result = yield* pickBranchOrTagStep(state, context, {
-					placeholder: '选择分支或标签以查看其提交历史',
+					placeholder: 'Choose a branch or tag to show its commit history',
 					picked: context.selectedBranchOrTag?.ref,
 					value: context.selectedBranchOrTag == null ? state.reference?.ref : undefined,
 					ranges: true,
@@ -176,10 +176,10 @@ export class LogGitCommand extends QuickCommand<State> {
 					onDidLoadMore: log => context.cache.set(ref, Promise.resolve(log)),
 					placeholder: (context, log) =>
 						log == null
-							? `在 ${GitReference.toString(context.selectedBranchOrTag, {
+							? `No commits found in ${GitReference.toString(context.selectedBranchOrTag, {
 									icon: false,
-							  })} 中未找到提交`
-							: '选择一个提交',
+							  })}`
+							: 'Choose a commit',
 					picked: state.reference?.ref,
 				});
 				if (result === StepResult.Break) continue;

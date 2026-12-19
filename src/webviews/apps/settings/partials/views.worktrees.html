@@ -1,7 +1,7 @@
 <section id="worktrees-view" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.views.worktrees.title}%
+			Worktrees view
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#worktrees-view-">
 				<i class="icon icon__info"></i>
@@ -9,7 +9,7 @@
 		</h2>
 
 		<p class="section__header-hint">
-			%{settings.views.worktrees.hint}%
+			Adds a <a class="command command--show-view" title="Show View in Side Bar" href="command:gitlens.showWorktreesView">Worktrees view</a> to visualize, explore, and manage Git worktrees
 		</p>
 	</div>
 
@@ -22,19 +22,19 @@
 							<input id="worktrees.promptForLocation" name="worktrees.promptForLocation" type="checkbox"
 								data-setting />
 							<label
-								for="worktrees.promptForLocation">%{settings.views.worktrees.promptForLocation.label}%</label>
+								for="worktrees.promptForLocation">Always ask where to put new worktrees</label>
 						</div>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input">
 							<label
-								for="worktrees.defaultLocation">%{settings.views.worktrees.defaultLocation.label}%</label>
+								for="worktrees.defaultLocation">Default worktree location</label>
 							<input id="worktrees.defaultLocation" name="worktrees.defaultLocation" type="text"
-								placeholder="%{settings.views.worktrees.defaultLocation.placeholder}%" data-setting />
+								placeholder="absolute path to put new worktrees into" data-setting />
 						</div>
 						<p class="setting__hint">
-							<i class="icon icon__info"></i> %{settings.views.worktrees.defaultLocation.hint}%
+							<i class="icon icon__info"></i> Can be configured on a per-workspace or per-folder basis
 						</p>
 					</div>
 
@@ -43,7 +43,7 @@
 							<input id="views.worktrees.showBranchComparison" name="views.worktrees.showBranchComparison"
 								type="checkbox" value="branch" data-setting />
 							<label
-								for="views.worktrees.showBranchComparison">%{settings.views.worktrees.showBranchComparison.label}%
+								for="views.worktrees.showBranchComparison">Show a comparison of the worktree branch with a user-selected reference (branch, tag, etc)
 							</label>
 						</div>
 					</div>
@@ -56,10 +56,10 @@
 										<input id="views.worktrees.pullRequests.enabled"
 											name="views.worktrees.pullRequests.enabled" type="checkbox" data-setting />
 										<label
-											for="views.worktrees.pullRequests.enabled">%{settings.views.common.pullRequests.enabled.label}%</label>
+											for="views.worktrees.pullRequests.enabled">Show associated pull requests</label>
 									</div>
 									<p class="setting__hint">
-										%{settings.views.common.pullRequests.hint}%
+										Requires a connection to a supported remote service (e.g. GitHub)
 									</p>
 								</div>
 
@@ -70,7 +70,7 @@
 												name="views.worktrees.pullRequests.showForBranches" type="checkbox"
 												data-setting disabled />
 											<label
-												for="views.worktrees.pullRequests.showForBranches">%{settings.views.worktrees.pullRequests.showForBranches.label}%</label>
+												for="views.worktrees.pullRequests.showForBranches">Show the pull request associated with the worktree branch</label>
 										</div>
 									</div>
 
@@ -80,7 +80,7 @@
 												name="views.worktrees.pullRequests.showForCommits" type="checkbox"
 												data-setting disabled />
 											<label
-												for="views.worktrees.pullRequests.showForCommits">%{settings.views.branches.pullRequests.showForCommits.label}%</label>
+												for="views.worktrees.pullRequests.showForCommits">Show the pull request that introduced each commit</label>
 										</div>
 									</div>
 								</div>
@@ -91,18 +91,18 @@
 					<div class="setting">
 						<div class="setting__input">
 							<label
-								for="views.worktrees.files.layout">%{settings.views.common.files.layout.label}%</label>
+								for="views.worktrees.files.layout">Layout files</label>
 							<div class="select-container">
 								<select id="views.worktrees.files.layout" name="views.worktrees.files.layout"
 									data-setting>
-									<option value="auto">%{settings.views.common.files.layout.auto}%</option>
-									<option value="list">%{settings.views.common.files.layout.list}%</option>
-									<option value="tree">%{settings.views.common.files.layout.tree}%</option>
+									<option value="auto">automatically</option>
+									<option value="list">as a list</option>
+									<option value="tree">as a tree</option>
 								</select>
 							</div>
 						</div>
 						<p class="setting__hint" data-visibility="views.worktrees.files.layout =auto">
-							%{settings.views.common.files.layout.auto.hint}%
+							Chooses the best layout based on the number of files at each nesting level
 						</p>
 					</div>
 
@@ -111,16 +111,16 @@
 							<input id="views.worktrees.files.compact" name="views.worktrees.files.compact"
 								type="checkbox" data-setting />
 							<label
-								for="views.worktrees.files.compact">%{settings.views.common.files.compact.label}%</label>
+								for="views.worktrees.files.compact">Use compact file layout</label>
 						</div>
-						<p class="setting__hint">%{settings.views.common.files.compact.hint}%</p>
+						<p class="setting__hint">Compacts (flattens) unnecessary nesting when using a tree layouts</p>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input">
 							<input id="views.worktrees.avatars" name="views.worktrees.avatars" type="checkbox"
 								data-setting />
-							<label for="views.worktrees.avatars">%{settings.views.common.avatars.label}%</label>
+							<label for="views.worktrees.avatars">Use author avatars</label>
 						</div>
 					</div>
 				</div>
@@ -150,11 +150,11 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.views.worktrees%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.views.worktrees</i></b>
-				%{settings.common.moreOptions.or}%
+					href="command:workbench.action.openSettings?%22gitlens.views.worktrees%22">Settings</a>
+				and search for <b><i>gitlens.views.worktrees</i></b>
+				or
 				<b><i>gitlens.views</i></b>
 			</p>
 		</div>

@@ -1,21 +1,21 @@
 <section id="blame" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.blame.title}%
+			Gutter Blame
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#gutter-blame-">
 				<i class="icon icon__info"></i>
 			</a>
 		</h2>
 
-		<p class="section__header-hint">%{settings.blame.hint}%</p>
+		<p class="section__header-hint">Adds on-demand gutter blame annotations for the whole file</p>
 		<div class="section__header-info">
 			<i class="icon icon--md icon__bulb"></i>
 			<div>
 				<p>
-					%{settings.blame.info.toggle}%
+					Use the <a class="command hidden" title="Run command" href="command:gitlens.toggleFileBlame" data-visibility="blame.toggleMode =window">GitLens: Toggle File Blame Annotations</a> command to turn the annotations on or off
 				</p>
-				<p>%{settings.blame.info.esc}%</p>
+				<p>Press <kbd>Esc</kbd> to turn off the annotations</p>
 			</div>
 		</div>
 	</div>
@@ -25,11 +25,11 @@
 			<div class="section__content">
 				<div class="setting">
 					<div class="setting__input">
-						<label for="blame.toggleMode">%{settings.blame.toggleMode.label}% </label>
+						<label for="blame.toggleMode">Toggle annotations </label>
 						<div class="select-container">
 							<select id="blame.toggleMode" name="blame.toggleMode" data-setting>
-								<option value="file">%{settings.toggleMode.file}%</option>
-								<option value="window">%{settings.toggleMode.window}%</option>
+								<option value="file">individually for each file</option>
+								<option value="window">for all files</option>
 							</select>
 						</div>
 					</div>
@@ -37,16 +37,16 @@
 
 				<div class="setting">
 					<div class="setting__input setting__input--format">
-						<label for="blame.format">%{settings.blame.format.label}%</label>
+						<label for="blame.format">Annotation format</label>
 						<input id="blame.format" name="blame.format" type="text"
 							placeholder="${message|50?} ${agoOrDate|14-}" data-setting data-setting-preview
 							data-default-value="${message|50?} ${agoOrDate|14-}" data-popup-trigger />
-						<label for="blame.format" title="%{settings.views.formats.availableTokens}%">
+						<label for="blame.format" title="See available tokens">
 							<i class="icon icon__chevron-down"></i>
 						</label>
 					</div>
 					<div id="blame.format.popup" class="popup hidden"></div>
-					<span class="setting__hint">%{settings.statusBar.format.example}%
+					<span class="setting__hint">Example:
 						<span data-setting-preview="blame.format" data-setting-preview-type="commit"
 							data-setting-preview-default="${message|50?} ${agoOrDate|14-}"></span>
 					</span>
@@ -56,22 +56,22 @@
 					<div class="setting__input">
 						<input id="blame.heatmap.enabled" name="blame.heatmap.enabled" type="checkbox" data-setting />
 						<label for="blame.heatmap.enabled">
-							%{settings.blame.heatmap.enabled.label}%
+							Add a heatmap (age) indicator to show how recently lines were changed
 						</label>
 					</div>
 					<p class="setting__hint">
-						%{settings.blame.heatmap.hint}%
+						Indicator color reflects the age of the most recent change (hot or cold), while indicator brightness ranges from bright (newer) to dim (older) based on the relative age
 					</p>
 				</div>
 
 				<div class="settings settings--fixed ml-2">
 					<div class="setting" data-enablement="blame.heatmap.enabled" disabled>
 						<div class="setting__input">
-							<label for="blame.heatmap.location">%{settings.blame.heatmap.location.label}%</label>
+							<label for="blame.heatmap.location">Position the heatmap on the</label>
 							<div class="select-container">
 								<select id="blame.heatmap.location" name="blame.heatmap.location" data-setting disabled>
-									<option value="left">%{settings.alignment.left}%</option>
-									<option value="right">%{settings.alignment.right}%</option>
+									<option value="left">left</option>
+									<option value="right">right</option>
 								</select>
 							</div>
 						</div>
@@ -81,16 +81,16 @@
 				<div class="setting">
 					<div class="setting__input">
 						<input id="blame.avatars" name="blame.avatars" type="checkbox" data-setting />
-						<label for="blame.avatars">%{settings.blame.avatars.label}%</label>
+						<label for="blame.avatars">Add author avatars</label>
 					</div>
 				</div>
 
 				<div class="setting">
 					<div class="setting__input">
 						<input id="blame.compact" name="blame.compact" type="checkbox" data-setting />
-						<label for="blame.compact">%{settings.blame.compact.label}%</label>
+						<label for="blame.compact">Use compact view</label>
 					</div>
-					<p class="setting__hint">%{settings.blame.compact.hint}%</p>
+					<p class="setting__hint">Compacts (deduplicates) matching adjacent blame annotations</p>
 				</div>
 
 				<div class="setting">
@@ -98,7 +98,7 @@
 						<input id="blame.highlight.enabled" name="blame.highlight.enabled" type="checkbox"
 							data-setting />
 						<label for="blame.highlight.enabled">
-							%{settings.blame.highlight.enabled.label}%
+							Highlight other lines changed by the same commit as the current line
 						</label>
 					</div>
 				</div>
@@ -108,7 +108,7 @@
 						<div class="setting__input">
 							<input id="blame.highlight.locations" name="blame.highlight.locations" type="checkbox"
 								value="gutter" data-setting data-setting-type="array" disabled />
-							<label for="blame.highlight.locations">%{settings.blame.highlight.locations.gutter}%</label>
+							<label for="blame.highlight.locations">Add gutter indicator</label>
 						</div>
 					</div>
 
@@ -116,7 +116,7 @@
 						<div class="setting__input">
 							<input id="blame.highlight.locations-1" name="blame.highlight.locations" type="checkbox"
 								value="line" data-setting data-setting-type="array" disabled />
-							<label for="blame.highlight.locations-1">%{settings.blame.highlight.locations.line}%</label>
+							<label for="blame.highlight.locations-1">Add line highlight</label>
 						</div>
 					</div>
 
@@ -125,7 +125,7 @@
 							<input id="blame.highlight.locations-2" name="blame.highlight.locations" type="checkbox"
 								value="overview" data-setting data-setting-type="array" disabled />
 							<label
-								for="blame.highlight.locations-2">%{settings.blame.highlight.locations.overview}%</label>
+								for="blame.highlight.locations-2">Add scroll bar indicator</label>
 						</div>
 					</div>
 				</div>
@@ -156,10 +156,10 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.blame%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.blame</i></b>
+					href="command:workbench.action.openSettings?%22gitlens.blame%22">Settings</a>
+				and search for <b><i>gitlens.blame</i></b>
 			</p>
 		</div>
 	</div>

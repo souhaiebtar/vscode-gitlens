@@ -46,7 +46,7 @@ type PullStepState<T extends State = State> = ExcludeSome<StepState<T>, 'repos',
 export class PullGitCommand extends QuickCommand<State> {
 	constructor(container: Container, args?: PullGitCommandArgs) {
 		super(container, 'pull', 'pull', 'Pull', {
-			description: '从远程仓库拉取并合并更改到当前分支',
+			description: 'fetches and integrates changes from a remote into the current branch',
 		});
 
 		let counter = 0;
@@ -143,12 +143,12 @@ export class PullGitCommand extends QuickCommand<State> {
 			step = this.createConfirmStep(appendReposToTitle(`Confirm ${context.title}`, state, context), [
 				FlagsQuickPickItem.create<Flags>(state.flags, [], {
 					label: this.title,
-					detail: `将拉取 ${state.repos.length} 个仓库`,
+					detail: `Will pull ${state.repos.length} repositories`,
 				}),
 				FlagsQuickPickItem.create<Flags>(state.flags, ['--rebase'], {
-					label: `${this.title} 使用变基`,
+					label: `${this.title} with Rebase`,
 					description: '--rebase',
-					detail: `将使用变基方式拉取 ${state.repos.length} 个仓库`,
+					detail: `Will pull ${state.repos.length} repositories by rebasing`,
 				}),
 			]);
 		} else if (GitReference.isBranch(state.reference)) {
@@ -157,8 +157,8 @@ export class PullGitCommand extends QuickCommand<State> {
 					appendReposToTitle(`Confirm ${context.title}`, state, context),
 					[],
 					DirectiveQuickPickItem.create(Directive.Cancel, true, {
-						label: `取消${this.title}`,
-						detail: '无法拉取远程分支',
+						label: `Cancel ${this.title}`,
+						detail: 'Cannot pull a remote branch',
 					}),
 				);
 			} else {
@@ -170,20 +170,20 @@ export class PullGitCommand extends QuickCommand<State> {
 						appendReposToTitle(`Confirm ${context.title}`, state, context),
 						[],
 						DirectiveQuickPickItem.create(Directive.Cancel, true, {
-							label: `取消${this.title}`,
-							detail: '分支发布前无法拉取',
+							label: `Cancel ${this.title}`,
+							detail: 'Cannot pull a branch until it has been published',
 						}),
 					);
 				} else {
 					step = this.createConfirmStep(appendReposToTitle(`Confirm ${context.title}`, state, context), [
 						FlagsQuickPickItem.create<Flags>(state.flags, [], {
 							label: this.title,
-							detail: `将拉取${
+							detail: `Will pull${
 								branch.state.behind
-									? ` ${pluralize('commit', branch.state.behind)} 到 ${GitReference.toString(
+									? ` ${pluralize('commit', branch.state.behind)} into ${GitReference.toString(
 											branch,
 									  )}`
-									: ` 到 ${GitReference.toString(branch)}`
+									: ` into ${GitReference.toString(branch)}`
 							}`,
 						}),
 					]);
@@ -195,25 +195,25 @@ export class PullGitCommand extends QuickCommand<State> {
 
 			let lastFetchedOn = '';
 			if (lastFetched !== 0) {
-				lastFetchedOn = `${pad(GlyphChars.Dot, 2, 2)}上次拉取于 ${fromNow(new Date(lastFetched))}`;
+				lastFetchedOn = `${pad(GlyphChars.Dot, 2, 2)}Last fetched ${fromNow(new Date(lastFetched))}`;
 			}
 
 			const pullDetails =
 				status?.state.behind != null
-					? ` ${pluralize('commit', status.state.behind)} 到 $(repo) ${repo.formattedName}`
-					: ` 到 $(repo) ${repo.formattedName}`;
+					? ` ${pluralize('commit', status.state.behind)} into $(repo) ${repo.formattedName}`
+					: ` into $(repo) ${repo.formattedName}`;
 
 			step = this.createConfirmStep(
 				appendReposToTitle(`Confirm ${context.title}`, state, context, lastFetchedOn),
 				[
 					FlagsQuickPickItem.create<Flags>(state.flags, [], {
 						label: this.title,
-						detail: `将拉取${pullDetails}`,
+						detail: `Will pull${pullDetails}`,
 					}),
 					FlagsQuickPickItem.create<Flags>(state.flags, ['--rebase'], {
-						label: `${this.title} 使用变基`,
+						label: `${this.title} with Rebase`,
 						description: '--rebase',
-						detail: `将使用变基方式拉取${pullDetails}`,
+						detail: `Will pull and rebase${pullDetails}`,
 					}),
 				],
 				undefined,
@@ -222,7 +222,7 @@ export class PullGitCommand extends QuickCommand<State> {
 					onDidClickButton: async (quickpick, button) => {
 						if (button !== QuickCommandButtons.Fetch || quickpick.busy) return false;
 
-						quickpick.title = `确认 ${context.title}${pad(GlyphChars.Dot, 2, 2)}正在获取${
+						quickpick.title = `Confirm ${context.title}${pad(GlyphChars.Dot, 2, 2)}Fetching${
 							GlyphChars.Ellipsis
 						}`;
 

@@ -34,33 +34,33 @@ export namespace DirectiveQuickPickItem {
 		if (label == null) {
 			switch (directive) {
 				case Directive.Back:
-					label = '返回';
+					label = 'Back';
 					break;
 				case Directive.Cancel:
-					label = '取消';
+					label = 'Cancel';
 					break;
 				case Directive.LoadMore:
-					label = '加载更多';
+					label = 'Load more';
 					break;
 				case Directive.Noop:
-					label = '重试';
+					label = 'Try again';
 					break;
 				case Directive.StartPreviewTrial:
-					label = '立即体验 GitLens+ 功能';
-					detail = '无需账户，免费体验 GitLens+ 功能 3 天';
+					label = 'Try GitLens+ Features Now';
+					detail = 'Try GitLens+ features now, without an account, for 3 days';
 					break;
 				case Directive.RequiresVerification:
-					label = '重新发送验证邮件';
-					detail = '您必须先验证账户邮箱地址才能继续';
+					label = 'Resend Verification Email';
+					detail = 'You must verify your account email address before you can continue';
 					break;
 				case Directive.RequiresFreeSubscription:
-					label = '登录 GitLens+';
+					label = 'Sign in to GitLens+';
 					detail =
-						'在公共仓库上使用 GitLens+ 功能，并获得 7 天免费试用（含公共和私有仓库）';
+						'To use GitLens+ features on public repos and get a free 7-day trial for both public and private repos';
 					break;
 				case Directive.RequiresPaidSubscription:
-					label = '升级您的账户';
-					detail = '在公共和私有仓库上使用 GitLens+ 功能';
+					label = 'Upgrade your account';
+					detail = 'To use GitLens+ features on both public and private repos';
 					break;
 			}
 		}

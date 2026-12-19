@@ -96,9 +96,9 @@ function assertStateStepDeleteBranches(
 }
 
 const subcommandToTitleMap = new Map<State['subcommand'], string>([
-	['create', '创建'],
-	['delete', '删除'],
-	['rename', '重命名'],
+	['create', 'Create'],
+	['delete', 'Delete'],
+	['rename', 'Rename'],
 ]);
 function getTitle(title: string, subcommand: State['subcommand'] | undefined) {
 	return subcommand == null ? title : `${subcommandToTitleMap.get(subcommand)} ${title}`;
@@ -114,8 +114,8 @@ export class BranchGitCommand extends QuickCommand<State> {
 	private subcommand: State['subcommand'] | undefined;
 
 	constructor(container: Container, args?: BranchGitCommandArgs) {
-		super(container, 'branch', 'branch', '分支', {
-			description: '创建、重命名或删除分支',
+		super(container, 'branch', 'branch', 'Branch', {
+			description: 'create, rename, or delete branches',
 		});
 
 		let counter = 0;
@@ -203,7 +203,7 @@ export class BranchGitCommand extends QuickCommand<State> {
 
 			this.subcommand = state.subcommand;
 
-			context.title = getTitle(state.subcommand === 'delete' ? '分支' : this.title, state.subcommand);
+			context.title = getTitle(state.subcommand === 'delete' ? 'Branches' : this.title, state.subcommand);
 
 			if (state.counter < 2 || state.repo == null || typeof state.repo === 'string') {
 				skippedStepTwo = false;
@@ -254,23 +254,23 @@ export class BranchGitCommand extends QuickCommand<State> {
 	private *pickSubcommandStep(state: PartialStepState<State>): StepResultGenerator<State['subcommand']> {
 		const step = QuickCommand.createPickStep<QuickPickItemOfT<State['subcommand']>>({
 			title: this.title,
-			placeholder: `选择一个${this.label}命令`,
+			placeholder: `Choose a ${this.label} command`,
 			items: [
 				{
-					label: '创建',
-					description: '创建新分支',
+					label: 'create',
+					description: 'creates a new branch',
 					picked: state.subcommand === 'create',
 					item: 'create',
 				},
 				{
-					label: '删除',
-					description: '删除指定的分支',
+					label: 'delete',
+					description: 'deletes the specified branches',
 					picked: state.subcommand === 'delete',
 					item: 'delete',
 				},
 				{
-					label: '重命名',
-					description: '重命名指定的分支',
+					label: 'rename',
+					description: 'renames the specified branch',
 					picked: state.subcommand === 'rename',
 					item: 'rename',
 				},
@@ -290,9 +290,9 @@ export class BranchGitCommand extends QuickCommand<State> {
 			if (state.counter < 3 || state.reference == null) {
 				const result = yield* pickBranchOrTagStep(state, context, {
 					placeholder: context =>
-						`选择一个分支${context.showTags ? '或标签' : ''}作为新分支的起点`,
+						`Choose a branch${context.showTags ? ' or tag' : ''} to create the new branch from`,
 					picked: state.reference?.ref ?? (await state.repo.getBranch())?.ref,
-					titleContext: ' 从',
+					titleContext: ' from',
 					value: GitReference.isRevision(state.reference) ? state.reference.ref : undefined,
 				});
 				// Always break on the first step (so we will go back)
@@ -303,8 +303,8 @@ export class BranchGitCommand extends QuickCommand<State> {
 
 			if (state.counter < 4 || state.name == null) {
 				const result = yield* inputBranchNameStep(state, context, {
-					placeholder: '请输入新分支的名称',
-					titleContext: ` 从 ${GitReference.toString(state.reference, {
+					placeholder: 'Please provide a name for the new branch',
+					titleContext: ` from ${GitReference.toString(state.reference, {
 						capitalize: true,
 						icon: false,
 						label: state.reference.refType !== 'branch',
@@ -341,16 +341,16 @@ export class BranchGitCommand extends QuickCommand<State> {
 			[
 				FlagsQuickPickItem.create<CreateFlags>(state.flags, [], {
 					label: context.title,
-					detail: `将从 ${GitReference.toString(
+					detail: `Will create a new branch named ${state.name} from ${GitReference.toString(
 						state.reference,
-					)} 创建名为 ${state.name} 的新分支`,
+					)}`,
 				}),
 				FlagsQuickPickItem.create<CreateFlags>(state.flags, ['--switch'], {
-					label: `${context.title}并切换`,
+					label: `${context.title} and Switch`,
 					description: '--switch',
-					detail: `将从 ${GitReference.toString(
+					detail: `Will create and switch to a new branch named ${state.name} from ${GitReference.toString(
 						state.reference,
-					)} 创建并切换到名为 ${state.name} 的新分支`,
+					)}`,
 				}),
 			],
 			context,
@@ -374,12 +374,12 @@ export class BranchGitCommand extends QuickCommand<State> {
 				state.references == null ||
 				(Array.isArray(state.references) && state.references.length === 0)
 			) {
-				context.title = getTitle('分支', state.subcommand);
+				context.title = getTitle('Branches', state.subcommand);
 
 				const result = yield* pickBranchesStep(state, context, {
 					filter: b => !b.current,
 					picked: state.references?.map(r => r.ref),
-					placeholder: '选择要删除的分支',
+					placeholder: 'Choose branches to delete',
 					sort: { current: false, missingUpstream: true },
 				});
 				// Always break on the first step (so we will go back)
@@ -389,7 +389,7 @@ export class BranchGitCommand extends QuickCommand<State> {
 			}
 
 			context.title = getTitle(
-				pluralize('分支', state.references.length, { only: true, plural: '分支' }),
+				pluralize('Branch', state.references.length, { only: true, plural: 'Branches' }),
 				state.subcommand,
 			);
 
@@ -414,33 +414,37 @@ export class BranchGitCommand extends QuickCommand<State> {
 		const confirmations: FlagsQuickPickItem<DeleteFlags>[] = [
 			FlagsQuickPickItem.create<DeleteFlags>(state.flags, [], {
 				label: context.title,
-				detail: `将删除 ${GitReference.toString(state.references)}`,
+				detail: `Will delete ${GitReference.toString(state.references)}`,
 			}),
 		];
 		if (!state.references.every(b => b.remote)) {
 			confirmations.push(
 				FlagsQuickPickItem.create<DeleteFlags>(state.flags, ['--force'], {
-					label: `强制${context.title}`,
+					label: `Force ${context.title}`,
 					description: '--force',
-					detail: `将强制删除 ${GitReference.toString(state.references)}`,
+					detail: `Will forcibly delete ${GitReference.toString(state.references)}`,
 				}),
 			);
 
 			if (state.references.some(b => b.upstream != null)) {
 				confirmations.push(
 					FlagsQuickPickItem.create<DeleteFlags>(state.flags, ['--remotes'], {
-						label: `${context.title}及远程分支`,
+						label: `${context.title} & Remote${
+							state.references.filter(b => !b.remote).length > 1 ? 's' : ''
+						}`,
 						description: '--remotes',
-						detail: `将删除 ${GitReference.toString(
+						detail: `Will delete ${GitReference.toString(
 							state.references,
-						)} 及所有远程跟踪分支`,
+						)} and any remote tracking branches`,
 					}),
 					FlagsQuickPickItem.create<DeleteFlags>(state.flags, ['--force', '--remotes'], {
-						label: `强制${context.title}及远程分支`,
+						label: `Force ${context.title} & Remote${
+							state.references.filter(b => !b.remote).length > 1 ? 's' : ''
+						}`,
 						description: '--force --remotes',
-						detail: `将强制删除 ${GitReference.toString(
+						detail: `Will forcibly delete ${GitReference.toString(
 							state.references,
-						)} 及所有远程跟踪分支`,
+						)} and any remote tracking branches`,
 					}),
 				);
 			}
@@ -465,7 +469,7 @@ export class BranchGitCommand extends QuickCommand<State> {
 				const result = yield* pickBranchStep(state, context, {
 					filter: b => !b.remote,
 					picked: state.reference?.ref,
-					placeholder: '选择要重命名的分支',
+					placeholder: 'Choose a branch to rename',
 				});
 				// Always break on the first step (so we will go back)
 				if (result === StepResult.Break) break;
@@ -475,9 +479,9 @@ export class BranchGitCommand extends QuickCommand<State> {
 
 			if (state.counter < 4 || state.name == null) {
 				const result = yield* inputBranchNameStep(state, context, {
-					placeholder: `请输入 ${GitReference.toString(state.reference, {
+					placeholder: `Please provide a new name for ${GitReference.toString(state.reference, {
 						icon: false,
-					})} 的新名称`,
+					})}`,
 					titleContext: ` ${GitReference.toString(state.reference, false)}`,
 					value: state.name ?? state.reference.name,
 				});
@@ -505,7 +509,7 @@ export class BranchGitCommand extends QuickCommand<State> {
 			[
 				FlagsQuickPickItem.create<RenameFlags>(state.flags, ['-m'], {
 					label: context.title,
-					detail: `将把 ${GitReference.toString(state.reference)} 重命名为 ${state.name}`,
+					detail: `Will rename ${GitReference.toString(state.reference)} to ${state.name}`,
 				}),
 			],
 			context,

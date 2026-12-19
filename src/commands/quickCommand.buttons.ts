@@ -59,44 +59,44 @@ export class SelectableQuickInputButton extends ToggleQuickInputButton {
 export namespace QuickCommandButtons {
 	export const Fetch: QuickInputButton = {
 		iconPath: new ThemeIcon('sync'),
-		tooltip: '拉取',
+		tooltip: 'Fetch',
 	};
 
 	export const LoadMore: QuickInputButton = {
 		iconPath: new ThemeIcon('refresh'),
-		tooltip: '加载更多',
+		tooltip: 'Load More',
 	};
 
 	export const MatchCaseToggle = class extends SelectableQuickInputButton {
 		constructor(on = false) {
-			super('区分大小写', { off: 'icon-match-case', on: 'icon-match-case-selected' }, on);
+			super('Match Case', { off: 'icon-match-case', on: 'icon-match-case-selected' }, on);
 		}
 	};
 
 	export const MatchAllToggle = class extends SelectableQuickInputButton {
 		constructor(on = false) {
-			super('匹配全部', { off: 'icon-match-all', on: 'icon-match-all-selected' }, on);
+			super('Match All', { off: 'icon-match-all', on: 'icon-match-all-selected' }, on);
 		}
 	};
 
 	export const MatchRegexToggle = class extends SelectableQuickInputButton {
 		constructor(on = false) {
-			super('使用正则表达式匹配', { off: 'icon-match-regex', on: 'icon-match-regex-selected' }, on);
+			super('Match using Regular Expressions', { off: 'icon-match-regex', on: 'icon-match-regex-selected' }, on);
 		}
 	};
 
 	export const PickCommit: QuickInputButton = {
 		iconPath: new ThemeIcon('git-commit'),
-		tooltip: '选择特定提交',
+		tooltip: 'Choose a Specific Commit',
 	};
 
 	export const PickCommitToggle = class extends ToggleQuickInputButton {
 		constructor(on = false, context: { showTags: boolean }, onDidClick?: (quickInput: QuickInput) => void) {
 			super(
 				() => ({
-					on: { tooltip: '选择特定提交', icon: new ThemeIcon('git-commit') },
+					on: { tooltip: 'Choose a Specific Commit', icon: new ThemeIcon('git-commit') },
 					off: {
-						tooltip: `选择分支${context.showTags ? '或标签' : ''}`,
+						tooltip: `Choose a Branch${context.showTags ? ' or Tag' : ''}`,
 						icon: new ThemeIcon('git-branch'),
 					},
 				}),
@@ -109,33 +109,33 @@ export namespace QuickCommandButtons {
 
 	export const OpenInNewWindow: QuickInputButton = {
 		iconPath: new ThemeIcon('empty-window'),
-		tooltip: '在新窗口中打开',
+		tooltip: 'Open in New Window',
 	};
 
 	export const RevealInSideBar: QuickInputButton = {
 		iconPath: new ThemeIcon('eye'),
-		tooltip: '在侧边栏中显示',
+		tooltip: 'Reveal in Side Bar',
 	};
 
 	export const SearchInSideBar: QuickInputButton = {
 		iconPath: new ThemeIcon('search'),
-		tooltip: '在侧边栏中搜索',
+		tooltip: 'Search in Side Bar',
 	};
 
 	export const ShowResultsInSideBar: QuickInputButton = {
 		iconPath: new ThemeIcon('link-external'),
-		tooltip: '在侧边栏中显示结果',
+		tooltip: 'Show Results in Side Bar',
 	};
 
 	export const ShowTagsToggle = class extends SelectableQuickInputButton {
 		constructor(on = false) {
-			super('显示标签', { off: new ThemeIcon('tag'), on: 'icon-tag-selected' }, on);
+			super('Show Tags', { off: new ThemeIcon('tag'), on: 'icon-tag-selected' }, on);
 		}
 	};
 
 	export const WillConfirmForced: QuickInputButton = {
 		iconPath: new ThemeIcon('check'),
-		tooltip: '始终需要确认',
+		tooltip: 'Will always confirm',
 	};
 
 	export const WillConfirmToggle = class extends ToggleQuickInputButton {
@@ -143,14 +143,14 @@ export namespace QuickCommandButtons {
 			super(
 				() => ({
 					on: {
-						tooltip: '需要确认',
+						tooltip: 'Will confirm',
 						icon: {
 							dark: Uri.file(Container.instance.context.asAbsolutePath('images/dark/icon-check.svg')),
 							light: Uri.file(Container.instance.context.asAbsolutePath('images/light/icon-check.svg')),
 						},
 					},
 					off: {
-						tooltip: '跳过确认',
+						tooltip: 'Skips confirm',
 						icon: {
 							dark: Uri.file(Container.instance.context.asAbsolutePath('images/dark/icon-no-check.svg')),
 							light: Uri.file(

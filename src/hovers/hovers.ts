@@ -12,8 +12,8 @@ import { count } from '../system/iterable';
 import { PromiseCancelledError } from '../system/promise';
 import { getDurationMilliseconds } from '../system/string';
 
-// 悬停 Diff 缓存：避免对同一位置重复计算 diff
-const hoverDiffCache = new LRUCache<string | undefined>(200, 30 * 1000); // 200 条，30 秒过期
+// Hover diff cache: avoid recomputing diffs for the same location
+const hoverDiffCache = new LRUCache<string | undefined>(200, 30 * 1000); // 200 entries, 30s TTL
 
 export namespace Hovers {
 	export async function changesMessage(
@@ -54,7 +54,7 @@ export namespace Hovers {
 
 			editorLine = commitLine.line - 1;
 
-			// 使用缓存避免重复计算 diff
+			// Use cache to avoid recomputing diff
 			const cacheKey = `${uri.toString()}|${editorLine}|${ref ?? ''}|${documentRef ?? ''}`;
 			const cached = hoverDiffCache.get(cacheKey);
 			if (cached !== undefined) {
@@ -100,36 +100,36 @@ export namespace Hovers {
 				},
 				repoPath: commit.repoPath,
 				line: editorLine,
-			})} "打开变更")`;
+			})} "Open Changes")`;
 
 			previous =
 				compareUris.previous.sha == null || compareUris.previous.isUncommitted
 					? `  &nbsp;_${GitRevision.shorten(compareUris.previous.sha, {
-						strings: { working: '工作树' },
+						strings: { working: 'Working Tree' },
 					})}_ &nbsp;${GlyphChars.ArrowLeftRightLong}&nbsp; `
 					: `  &nbsp;[$(git-commit) ${GitRevision.shorten(
 						compareUris.previous.sha || '',
 					)}](${ShowQuickCommitCommand.getMarkdownCommandArgs(
 						compareUris.previous.sha || '',
-					)} "查看提交") &nbsp;${GlyphChars.ArrowLeftRightLong}&nbsp; `;
+					)} "Show Commit") &nbsp;${GlyphChars.ArrowLeftRightLong}&nbsp; `;
 
 			current =
 				compareUris.current.sha == null || compareUris.current.isUncommitted
 					? `_${GitRevision.shorten(compareUris.current.sha, {
 						strings: {
-							working: '工作树',
+							working: 'Working Tree',
 						},
 					})}_`
 					: `[$(git-commit) ${GitRevision.shorten(
 						compareUris.current.sha || '',
 					)}](${ShowQuickCommitCommand.getMarkdownCommandArgs(
 						compareUris.current.sha || '',
-					)} "查看提交")`;
+					)} "Show Commit")`;
 		} else {
 			message = `[$(compare-changes)](${DiffWithCommand.getMarkdownCommandArgs(
 				commit,
 				editorLine,
-			)} "打开变更")`;
+			)} "Open Changes")`;
 
 			if (previousSha === null) {
 				previousSha = await commit.getPreviousSha();
@@ -137,16 +137,16 @@ export namespace Hovers {
 			if (previousSha) {
 				previous = `  &nbsp;[$(git-commit) ${GitRevision.shorten(
 					previousSha,
-				)}](${ShowQuickCommitCommand.getMarkdownCommandArgs(previousSha)} "查看提交") &nbsp;${GlyphChars.ArrowLeftRightLong
+				)}](${ShowQuickCommitCommand.getMarkdownCommandArgs(previousSha)} "Show Commit") &nbsp;${GlyphChars.ArrowLeftRightLong
 					}&nbsp;`;
 			}
 
 			current = `[$(git-commit) ${commit.shortSha}](${ShowQuickCommitCommand.getMarkdownCommandArgs(
 				commit.sha,
-			)} "查看提交")`;
+			)} "Show Commit")`;
 		}
 
-		message = `${diff}\n---\n\n变更${previous ?? ' 添加于 '}${current} &nbsp;&nbsp;|&nbsp;&nbsp; ${message}`;
+		message = `${diff}\n---\n\nChanges${previous ?? ' added in '}${current} &nbsp;&nbsp;|&nbsp;&nbsp; ${message}`;
 
 		const markdown = new MarkdownString(message, true);
 		markdown.supportHtml = true;
@@ -166,8 +166,8 @@ export namespace Hovers {
 		let previous;
 		let current;
 		if (fromCommit == null) {
-			previous = '_工作树_';
-			current = '_未保存_';
+			previous = '_Working Tree_';
+			current = '_Unsaved_';
 		} else {
 			const file = await fromCommit.findFile(uri);
 			if (file == null) return undefined;
@@ -183,15 +183,15 @@ export namespace Hovers {
 				},
 				repoPath: uri.repoPath!,
 				line: editorLine,
-			})} "打开变更")`;
+			})} "Open Changes")`;
 
 			previous = `[$(git-commit) ${fromCommit.shortSha}](${ShowQuickCommitCommand.getMarkdownCommandArgs(
 				fromCommit.sha,
-			)} "查看提交")`;
+			)} "Show Commit")`;
 
-			current = '_工作树_';
+			current = '_Working Tree_';
 		}
-		message = `${diff}\n---\n\n本地变更  &nbsp;${previous} &nbsp;${GlyphChars.ArrowLeftRightLong
+		message = `${diff}\n---\n\nLocal Changes  &nbsp;${previous} &nbsp;${GlyphChars.ArrowLeftRightLong
 			}&nbsp; ${current}${message == null ? '' : ` &nbsp;&nbsp;|&nbsp;&nbsp; ${message}`}`;
 
 		const markdown = new MarkdownString(message, true);
@@ -298,10 +298,10 @@ export namespace Hovers {
 		const fileHistoryArgs = encodeURIComponent(JSON.stringify([{}]));
 
 		const actions: string[] = [
-			`[$(clippy) 复制 SHA](command:gitlens.copyShaToClipboard?${copyShaArgs} "复制提交哈希到剪贴板")`,
-			`[$(eye) 详情](${showCommitArgs} "查看提交详情")`,
-			`[$(history) 文件历史](command:gitlens.showQuickFileHistory?${fileHistoryArgs} "查看当前文件的提交历史")`,
-			`[$(globe) 远程查看](${openRemoteArgs} "在远程仓库中查看此提交")`,
+			`[$(clippy) Copy SHA](command:gitlens.copyShaToClipboard?${copyShaArgs} "Copy commit hash to clipboard")`,
+			`[$(eye) Details](${showCommitArgs} "Show commit details")`,
+			`[$(history) File History](command:gitlens.showQuickFileHistory?${fileHistoryArgs} "Show the commit history of the current file")`,
+			`[$(globe) View on Remote](${openRemoteArgs} "View this commit on the remote")`,
 		];
 
 		return `\n\n---\n\n${actions.join(' &nbsp;&nbsp; ')}`;

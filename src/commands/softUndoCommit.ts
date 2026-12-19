@@ -35,36 +35,36 @@ export class SoftUndoCommitCommand extends ActiveEditorCommand {
 				? this.container.git.getRepository(repoPath)
 				: this.container.git.getBestRepository(_editor);
 			if (repo == null) {
-				void window.showWarningMessage('未找到 Git 仓库。');
+				void window.showWarningMessage('No Git repository found.');
 				return;
 			}
 
 			const log = await this.container.git.getLog(repo.path, { limit: 1 });
 			const head = log?.commits != null ? [...log.commits.values()][0] : undefined;
 			if (head == null) {
-				void window.showWarningMessage('没有可撤销的提交。');
+				void window.showWarningMessage('There are no commits to undo.');
 				return;
 			}
 
 			const label = shortSha ?? head.shortSha;
 			const confirm = await window.showWarningMessage(
-				`软撤销最近一次提交 ${label}？\n\n提交会被取消，改动会保留在暂存区（git reset --soft HEAD~1）。`,
+				`Soft undo the last commit ${label}?\n\nThe commit will be removed, but its changes will remain staged (git reset --soft HEAD~1).`,
 				{ modal: true },
-				'撤销提交',
-				'取消',
+				'Undo Commit',
+				'Cancel',
 			);
-			if (confirm !== '撤销提交') return;
+			if (confirm !== 'Undo Commit') return;
 
 			const ok = await this.container.git.softResetHead(repo.path);
 			if (!ok) {
-				void window.showErrorMessage('当前 Git 提供程序不支持软撤销。');
+				void window.showErrorMessage('The current Git provider does not support soft undo.');
 				return;
 			}
 
-			void window.showInformationMessage(`已软撤销提交 ${head.shortSha}，改动仍在暂存区。`);
+			void window.showInformationMessage(`Soft undid commit ${head.shortSha}; changes are still staged.`);
 		} catch (ex) {
 			Logger.error(ex, 'SoftUndoCommitCommand');
-			void Messages.showGenericErrorMessage('无法撤销提交');
+			void Messages.showGenericErrorMessage('Unable to undo commit');
 		}
 	}
 }

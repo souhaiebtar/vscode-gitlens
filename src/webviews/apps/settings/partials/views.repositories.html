@@ -1,14 +1,14 @@
 <section id="repositories-view" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.views.repositories.label}%
+			Repositories view
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#repositories-view-">
 				<i class="icon icon__info"></i>
 			</a>
 		</h2>
 
-		<p class="section__header-hint">%{settings.views.repositories.hint}%</p>
+		<p class="section__header-hint">Adds a <a class="command command--show-view" title="Show View in Side Bar" href="command:gitlens.showRepositoriesView">Repositories view</a>, hidden by default, to visualize, explore, and manage Git repositories</p>
 	</div>
 
 	<div class="section__collapsible">
@@ -17,7 +17,7 @@
 				<div class="settings settings--fixed ml-1">
 					<div class="setting">
 						<div class="setting__input">
-							<label class="non-interactive">%{settings.views.repositories.sections.label}%</label>
+							<label class="non-interactive">Show the following sections under each repository</label>
 						</div>
 					</div>
 
@@ -28,19 +28,19 @@
 									name="views.repositories.showBranchComparison" type="checkbox" value="working"
 									data-setting />
 								<label
-									for="views.repositories.showBranchComparison">%{settings.views.repositories.showBranchComparison.label}%</label>
+									for="views.repositories.showBranchComparison">Comparison of the</label>
 								<div class="select-container">
 									<select id="views.repositories.showBranchComparison"
 										name="views.repositories.showBranchComparison" data-setting
 										data-enablement="views.repositories.showBranchComparison !false">
 										<option value="branch">
-											%{settings.views.commits.showBranchComparison.check.branch}%</option>
+											current branch</option>
 										<option value="working">
-											%{settings.views.commits.showBranchComparison.check.working}%</option>
+											working tree</option>
 									</select>
 								</div>
 								<label
-									for="views.repositories.showBranchComparison">%{settings.views.commits.showBranchComparison.suffix}%
+									for="views.repositories.showBranchComparison">with a user-selected reference (branch, tag, etc)
 								</label>
 							</div>
 						</div>
@@ -50,7 +50,7 @@
 								<input id="views.repositories.showUpstreamStatus"
 									name="views.repositories.showUpstreamStatus" type="checkbox" data-setting />
 								<label
-									for="views.repositories.showUpstreamStatus">%{settings.views.repositories.showUpstreamStatus.label}%</label>
+									for="views.repositories.showUpstreamStatus">Current branch status</label>
 							</div>
 						</div>
 
@@ -59,7 +59,7 @@
 								<input id="views.repositories.includeWorkingTree"
 									name="views.repositories.includeWorkingTree" type="checkbox" data-setting />
 								<label
-									for="views.repositories.includeWorkingTree">%{settings.views.repositories.includeWorkingTree.label}%</label>
+									for="views.repositories.includeWorkingTree">Working tree file changes</label>
 							</div>
 						</div>
 
@@ -72,10 +72,10 @@
 												name="views.repositories.pullRequests.enabled" type="checkbox"
 												data-setting />
 											<label
-												for="views.repositories.pullRequests.enabled">%{settings.views.repositories.pullRequests.enabled.label}%</label>
+												for="views.repositories.pullRequests.enabled">Associated pull requests</label>
 										</div>
 										<p class="setting__hint">
-											%{settings.views.commits.pullRequests.enabled.hint}%
+											Requires a connection to a supported remote service (e.g. GitHub)
 										</p>
 									</div>
 
@@ -86,7 +86,7 @@
 													name="views.repositories.pullRequests.showForBranches"
 													type="checkbox" data-setting disabled />
 												<label
-													for="views.repositories.pullRequests.showForBranches">%{settings.views.repositories.pullRequests.showForBranches.label}%</label>
+													for="views.repositories.pullRequests.showForBranches">Show the pull request associated with each branch</label>
 											</div>
 										</div>
 
@@ -96,7 +96,7 @@
 													name="views.repositories.pullRequests.showForCommits"
 													type="checkbox" data-setting disabled />
 												<label
-													for="views.repositories.pullRequests.showForCommits">%{settings.views.repositories.pullRequests.showForCommits.label}%</label>
+													for="views.repositories.pullRequests.showForCommits">Show the pull request that introduced each commit</label>
 											</div>
 										</div>
 									</div>
@@ -109,7 +109,7 @@
 								<input id="views.repositories.showCommits" name="views.repositories.showCommits"
 									type="checkbox" data-setting />
 								<label
-									for="views.repositories.showCommits">%{settings.views.repositories.showCommits.label}%</label>
+									for="views.repositories.showCommits">Commits</label>
 							</div>
 						</div>
 
@@ -118,7 +118,7 @@
 								<input id="views.repositories.showBranches" name="views.repositories.showBranches"
 									type="checkbox" data-setting />
 								<label
-									for="views.repositories.showBranches">%{settings.views.repositories.showBranches.label}%</label>
+									for="views.repositories.showBranches">Branches</label>
 							</div>
 						</div>
 
@@ -127,7 +127,7 @@
 								<input id="views.repositories.showRemotes" name="views.repositories.showRemotes"
 									type="checkbox" data-setting />
 								<label
-									for="views.repositories.showRemotes">%{settings.views.repositories.showRemotes.label}%</label>
+									for="views.repositories.showRemotes">Remotes</label>
 							</div>
 						</div>
 
@@ -136,7 +136,7 @@
 								<input id="views.repositories.showStashes" name="views.repositories.showStashes"
 									type="checkbox" data-setting />
 								<label
-									for="views.repositories.showStashes">%{settings.views.repositories.showStashes.label}%</label>
+									for="views.repositories.showStashes">Stashes</label>
 							</div>
 						</div>
 
@@ -145,7 +145,7 @@
 								<input id="views.repositories.showTags" name="views.repositories.showTags"
 									type="checkbox" data-setting />
 								<label
-									for="views.repositories.showTags">%{settings.views.repositories.showTags.label}%</label>
+									for="views.repositories.showTags">Tags</label>
 							</div>
 						</div>
 
@@ -154,7 +154,7 @@
 								<input id="views.repositories.showContributors"
 									name="views.repositories.showContributors" type="checkbox" data-setting />
 								<label
-									for="views.repositories.showContributors">%{settings.views.repositories.showContributors.label}%</label>
+									for="views.repositories.showContributors">Contributors</label>
 							</div>
 						</div>
 
@@ -163,7 +163,7 @@
 								<input id="views.repositories.showIncomingActivity"
 									name="views.repositories.showIncomingActivity" type="checkbox" data-setting />
 								<label
-									for="views.repositories.showIncomingActivity">%{settings.views.repositories.showIncomingActivity.label}%</label>
+									for="views.repositories.showIncomingActivity">Incoming Activity (experimental)</label>
 							</div>
 						</div>
 					</div>
@@ -173,7 +173,7 @@
 							<input id="views.repositories.autoRefresh" name="views.repositories.autoRefresh"
 								type="checkbox" data-setting />
 							<label
-								for="views.repositories.autoRefresh">%{settings.views.repositories.autoRefresh.label}%</label>
+								for="views.repositories.autoRefresh">Automatically refresh when a repository or the file system changes</label>
 						</div>
 					</div>
 
@@ -182,7 +182,7 @@
 							<input id="views.repositories.autoReveal" name="views.repositories.autoReveal"
 								type="checkbox" data-setting />
 							<label
-								for="views.repositories.autoReveal">%{settings.views.repositories.autoReveal.label}%</label>
+								for="views.repositories.autoReveal">Automatically reveal repository when opening files</label>
 						</div>
 					</div>
 
@@ -190,19 +190,19 @@
 						<div class="setting__input">
 							<input id="views.repositories.avatars" name="views.repositories.avatars" type="checkbox"
 								data-setting />
-							<label for="views.repositories.avatars">%{settings.views.common.avatars.label}%</label>
+							<label for="views.repositories.avatars">Use author avatars</label>
 						</div>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input">
 							<label
-								for="views.repositories.branches.layout">%{settings.views.common.branches.layout.label}%</label>
+								for="views.repositories.branches.layout">Layout branches</label>
 							<div class="select-container">
 								<select id="views.repositories.branches.layout"
 									name="views.repositories.branches.layout" data-setting>
-									<option value="list">%{settings.views.common.files.layout.list}%</option>
-									<option value="tree">%{settings.views.common.files.layout.tree}%</option>
+									<option value="list">as a list</option>
+									<option value="tree">as a tree</option>
 								</select>
 							</div>
 						</div>
@@ -211,18 +211,18 @@
 					<div class="setting">
 						<div class="setting__input">
 							<label
-								for="views.repositories.files.layout">%{settings.views.common.files.layout.label}%</label>
+								for="views.repositories.files.layout">Layout files</label>
 							<div class="select-container">
 								<select id="views.repositories.files.layout" name="views.repositories.files.layout"
 									data-setting>
-									<option value="auto">%{settings.views.common.files.layout.auto}%</option>
-									<option value="list">%{settings.views.common.files.layout.list}%</option>
-									<option value="tree">%{settings.views.common.files.layout.tree}%</option>
+									<option value="auto">automatically</option>
+									<option value="list">as a list</option>
+									<option value="tree">as a tree</option>
 								</select>
 							</div>
 						</div>
 						<p class="setting__hint" data-visibility="views.repositories.files.layout =auto">
-							%{settings.views.common.files.layout.auto.hint}%
+							Chooses the best layout based on the number of files at each nesting level
 						</p>
 					</div>
 
@@ -231,20 +231,20 @@
 							<input id="views.repositories.files.compact" name="views.repositories.files.compact"
 								type="checkbox" data-setting />
 							<label
-								for="views.repositories.files.compact">%{settings.views.common.files.compact.label}%</label>
+								for="views.repositories.files.compact">Use compact file layout</label>
 						</div>
-						<p class="setting__hint">%{settings.views.common.files.compact.hint}%</p>
+						<p class="setting__hint">Compacts (flattens) unnecessary nesting when using a tree layouts</p>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input">
-							<label for="sortBranchesBy">%{settings.views.repositories.sortBranches.label}%</label>
+							<label for="sortBranchesBy">Sort branches</label>
 							<div class="select-container">
 								<select id="sortBranchesBy" name="sortBranchesBy" data-setting>
-									<option value="date:desc">%{settings.views.common.sort.date.desc}%</option>
-									<option value="date:asc">%{settings.views.common.sort.date.asc}%</option>
-									<option value="name:asc">%{settings.views.common.sort.name.asc}%</option>
-									<option value="name:desc">%{settings.views.common.sort.name.desc}%</option>
+									<option value="date:desc">by recent commit date, descending</option>
+									<option value="date:asc">by recent commit date, ascending</option>
+									<option value="name:asc">by name, ascending</option>
+									<option value="name:desc">by name, descending</option>
 								</select>
 							</div>
 						</div>
@@ -253,15 +253,15 @@
 					<div class="setting">
 						<div class="setting__input">
 							<label
-								for="sortContributorsBy">%{settings.views.repositories.sortContributors.label}%</label>
+								for="sortContributorsBy">Sort contributors</label>
 							<div class="select-container">
 								<select id="sortContributorsBy" name="sortContributorsBy" data-setting>
-									<option value="count:desc">%{settings.views.common.sort.count.desc}%</option>
-									<option value="count:asc">%{settings.views.common.sort.count.asc}%</option>
-									<option value="date:desc">%{settings.views.common.sort.date.desc}%</option>
-									<option value="date:asc">%{settings.views.common.sort.date.asc}%</option>
-									<option value="name:asc">%{settings.views.common.sort.name.asc}%</option>
-									<option value="name:desc">%{settings.views.common.sort.name.desc}%</option>
+									<option value="count:desc">by commit count, descending</option>
+									<option value="count:asc">by commit count, ascending</option>
+									<option value="date:desc">by recent commit date, descending</option>
+									<option value="date:asc">by recent commit date, ascending</option>
+									<option value="name:asc">by name, ascending</option>
+									<option value="name:desc">by name, descending</option>
 								</select>
 							</div>
 						</div>
@@ -269,13 +269,13 @@
 
 					<div class="setting">
 						<div class="setting__input">
-							<label for="sortTagsBy">%{settings.views.repositories.sortTags.label}%</label>
+							<label for="sortTagsBy">Sort tags</label>
 							<div class="select-container">
 								<select id="sortTagsBy" name="sortTagsBy" data-setting>
-									<option value="date:desc">%{settings.views.common.sort.date.desc}%</option>
-									<option value="date:asc">%{settings.views.common.sort.date.asc}%</option>
-									<option value="name:asc">%{settings.views.common.sort.name.asc}%</option>
-									<option value="name:desc">%{settings.views.common.sort.name.desc}%</option>
+									<option value="date:desc">by recent commit date, descending</option>
+									<option value="date:asc">by recent commit date, ascending</option>
+									<option value="name:asc">by name, ascending</option>
+									<option value="name:desc">by name, descending</option>
 								</select>
 							</div>
 						</div>
@@ -290,11 +290,11 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.views.repositories%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.views.repositories</i></b>
-				%{settings.common.moreOptions.or}%
+					href="command:workbench.action.openSettings?%22gitlens.views.repositories%22">Settings</a>
+				and search for <b><i>gitlens.views.repositories</i></b>
+				or
 				<b><i>gitlens.views</i></b>
 			</p>
 		</div>

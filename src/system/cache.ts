@@ -4,18 +4,18 @@ interface CacheEntry<T> {
 }
 
 /**
- * 带 TTL 过期机制的 LRU 缓存
+ * LRU cache with TTL expiration
  *
- * - 超过最大容量时自动淘汰最久未使用的条目
- * - 每个条目支持独立的 TTL（过期时间）
- * - get 操作会将条目提升为最近使用
+ * - Automatically evicts the least-recently-used entries when capacity is exceeded
+ * - Each entry supports its own TTL (expiration time)
+ * - get() promotes the entry to most recently used
  */
 export class LRUCache<T> {
 	private readonly _cache = new Map<string, CacheEntry<T>>();
 
 	constructor(
 		private readonly _maxSize: number = 100,
-		private readonly _defaultTtlMs: number = 5 * 60 * 1000, // 默认 5 分钟
+		private readonly _defaultTtlMs: number = 5 * 60 * 1000, // default 5 minutes
 	) {}
 
 	get size(): number {
@@ -26,13 +26,13 @@ export class LRUCache<T> {
 		const entry = this._cache.get(key);
 		if (entry == null) return undefined;
 
-		// 检查是否过期
+		// Check for expiration
 		if (Date.now() > entry.expiresAt) {
 			this._cache.delete(key);
 			return undefined;
 		}
 
-		// LRU: 删除后重新插入，使其成为最近使用
+		// LRU: remove and re-insert to make it most recently used
 		this._cache.delete(key);
 		this._cache.set(key, entry);
 
@@ -40,12 +40,12 @@ export class LRUCache<T> {
 	}
 
 	set(key: string, value: T, ttlMs?: number): void {
-		// 如果 key 已存在，先删除（保证插入顺序正确）
+		// If the key exists, delete it first (to preserve insertion order)
 		if (this._cache.has(key)) {
 			this._cache.delete(key);
 		}
 
-		// 淘汰最久未使用的条目
+		// Evict the least-recently-used entry
 		while (this._cache.size >= this._maxSize) {
 			const oldestKey = this._cache.keys().next().value;
 			if (oldestKey !== undefined) {

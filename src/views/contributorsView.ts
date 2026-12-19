@@ -60,7 +60,7 @@ export class ContributorsViewNode extends RepositoriesSubscribeableNode<Contribu
 		if (this.children == null) {
 			const repositories = this.view.container.git.openRepositories;
 			if (repositories.length === 0) {
-				this.view.message = '未找到任何贡献者。';
+				this.view.message = 'No contributors could be found.';
 
 				return [];
 			}
@@ -93,8 +93,8 @@ export class ContributorsViewNode extends RepositoriesSubscribeableNode<Contribu
 
 			// const contributors = await child.repo.getContributors({ all: all, ref: ref });
 			if (children.length === 0) {
-				this.view.message = '未找到任何贡献者。';
-				this.view.description = undefined;
+				this.view.message = 'No contributors could be found.';
+				this.view.title = 'Contributors';
 
 				void child.ensureSubscription();
 
@@ -102,7 +102,7 @@ export class ContributorsViewNode extends RepositoriesSubscribeableNode<Contribu
 			}
 
 			this.view.message = undefined;
-			this.view.description = `(${children.length})`;
+			this.view.title = `Contributors (${children.length})`;
 
 			return children;
 		}
@@ -268,7 +268,7 @@ export class ContributorsView extends ViewBase<ContributorsViewNode, Contributor
 		return window.withProgress(
 			{
 				location: ProgressLocation.Notification,
-				title: `正在侧边栏中显示贡献者 '${contributor.name}'...`,
+				title: `Revealing contributor '${contributor.name}' in the side bar...`,
 				cancellable: true,
 			},
 			async (progress, token) => {

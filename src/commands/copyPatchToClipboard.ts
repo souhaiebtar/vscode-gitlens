@@ -59,7 +59,7 @@ export class CopyPatchToClipboardCommand extends ActiveEditorCommand {
 					this.container.git.getBestRepository(editor)?.path ??
 					(uri != null ? (await GitUri.fromUri(uri)).repoPath : undefined);
 				if (repoPath == null) {
-					void window.showWarningMessage('未找到 Git 仓库。');
+					void window.showWarningMessage('No Git repository found.');
 					return;
 				}
 
@@ -67,7 +67,7 @@ export class CopyPatchToClipboardCommand extends ActiveEditorCommand {
 					staged: args.staged ?? 'all',
 				});
 				if (patch == null || patch.trim().length === 0) {
-					void window.showInformationMessage('工作区没有可复制的变更。');
+					void window.showInformationMessage('There are no changes in the working tree to copy.');
 					return;
 				}
 			} else {
@@ -95,24 +95,24 @@ export class CopyPatchToClipboardCommand extends ActiveEditorCommand {
 				}
 
 				if (repoPath == null || sha == null) {
-					void window.showWarningMessage('无法确定要复制的提交。');
+					void window.showWarningMessage('Unable to determine the commit to copy.');
 					return;
 				}
 
 				patch = await this.container.git.getCommitPatch(repoPath, sha);
 				if (patch == null || patch.trim().length === 0) {
-					void window.showWarningMessage('该提交没有可复制的补丁内容。');
+					void window.showWarningMessage('This commit has no patch content to copy.');
 					return;
 				}
 			}
 
 			await env.clipboard.writeText(patch);
 			void window.showInformationMessage(
-				args.workingTree ? '已复制工作区变更补丁到剪贴板。' : '已复制提交补丁到剪贴板。',
+				args.workingTree ? 'Copied working tree changes patch to clipboard.' : 'Copied commit patch to clipboard.',
 			);
 		} catch (ex) {
 			Logger.error(ex, 'CopyPatchToClipboardCommand');
-			void Messages.showGenericErrorMessage('无法复制补丁');
+			void Messages.showGenericErrorMessage('Unable to copy patch');
 		}
 	}
 }

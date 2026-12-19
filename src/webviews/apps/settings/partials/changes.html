@@ -1,7 +1,7 @@
 <section id="changes" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.changes.title}%
+			Gutter Changes
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#gutter-changes-">
 				<i class="icon icon__info"></i>
@@ -9,15 +9,15 @@
 		</h2>
 
 		<p class="section__header-hint">
-			%{settings.changes.hint}%
+			Adds on-demand gutter changes annotations to highlight any local (unpublished) changes or lines changed by the most recent commit
 		</p>
 		<div class="section__header-info">
 			<i class="icon icon--md icon__bulb"></i>
 			<div>
 				<p>
-					%{settings.changes.info.toggle}%
+					Use the <a class="command hidden" title="Run command" href="command:gitlens.toggleFileChanges" data-visibility="changes.toggleMode =window">GitLens: Toggle File Changes Annotations</a> command to turn the annotations on or off
 				</p>
-				<p>%{settings.blame.info.esc}%</p>
+				<p>Press <kbd>Esc</kbd> to turn off the annotations</p>
 			</div>
 		</div>
 	</div>
@@ -27,11 +27,11 @@
 			<div class="section__content">
 				<div class="setting">
 					<div class="setting__input">
-						<label for="changes.toggleMode">%{settings.blame.toggleMode.label}% </label>
+						<label for="changes.toggleMode">Toggle annotations </label>
 						<div class="select-container">
 							<select id="changes.toggleMode" name="changes.toggleMode" data-setting>
-								<option value="file">%{settings.toggleMode.file}%</option>
-								<option value="window">%{settings.toggleMode.window}%</option>
+								<option value="file">individually for each file</option>
+								<option value="window">for all files</option>
 							</select>
 						</div>
 					</div>
@@ -42,7 +42,7 @@
 						<div class="setting__input">
 							<input id="changes.locations" name="changes.locations" type="checkbox" value="gutter"
 								data-setting data-setting-type="array" />
-							<label for="changes.locations">%{settings.changes.locations.gutter}%</label>
+							<label for="changes.locations">Add gutter indicator</label>
 						</div>
 					</div>
 
@@ -50,7 +50,7 @@
 						<div class="setting__input">
 							<input id="changes.locations-1" name="changes.locations" type="checkbox" value="overview"
 								data-setting data-setting-type="array" />
-							<label for="changes.locations-1">%{settings.changes.locations.overview}%</label>
+							<label for="changes.locations-1">Add scroll bar indicator</label>
 						</div>
 					</div>
 				</div>
@@ -67,10 +67,10 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.changes%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.changes</i></b>
+					href="command:workbench.action.openSettings?%22gitlens.changes%22">Settings</a>
+				and search for <b><i>gitlens.changes</i></b>
 			</p>
 		</div>
 	</div>

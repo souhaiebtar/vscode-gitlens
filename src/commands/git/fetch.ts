@@ -43,7 +43,7 @@ type FetchStepState<T extends State = State> = ExcludeSome<StepState<T>, 'repos'
 
 export class FetchGitCommand extends QuickCommand<State> {
 	constructor(container: Container, args?: FetchGitCommandArgs) {
-		super(container, 'fetch', 'fetch', '拉取', { description: '从一个或多个远程仓库拉取更改' });
+		super(container, 'fetch', 'fetch', 'Fetch', { description: 'fetches changes from one or more remotes' });
 
 		let counter = 0;
 		if (args?.state?.repos != null && (!Array.isArray(args.state.repos) || args.state.repos.length !== 0)) {
@@ -134,7 +134,7 @@ export class FetchGitCommand extends QuickCommand<State> {
 		if (state.repos.length === 1) {
 			const lastFetched = await state.repos[0].getLastFetched();
 			if (lastFetched !== 0) {
-				lastFetchedOn = `${pad(GlyphChars.Dot, 2, 2)}上次拉取于 ${fromNow(new Date(lastFetched))}`;
+				lastFetchedOn = `${pad(GlyphChars.Dot, 2, 2)}Last fetched ${fromNow(new Date(lastFetched))}`;
 			}
 		}
 
@@ -146,7 +146,7 @@ export class FetchGitCommand extends QuickCommand<State> {
 				[
 					FlagsQuickPickItem.create<Flags>(state.flags, [], {
 						label: this.title,
-						detail: `将拉取 ${GitReference.toString(state.reference)}`,
+						detail: `Will fetch ${GitReference.toString(state.reference)}`,
 					}),
 				],
 			);
@@ -154,29 +154,29 @@ export class FetchGitCommand extends QuickCommand<State> {
 			const reposToFetch =
 				state.repos.length === 1
 					? `$(repo) ${state.repos[0].formattedName}`
-					: `${state.repos.length} 个仓库`;
+					: `${state.repos.length} repositories`;
 
 			step = QuickCommand.createConfirmStep(
-				appendReposToTitle(`确认${this.title}`, state, context, lastFetchedOn),
+				appendReposToTitle(`Confirm ${this.title}`, state, context, lastFetchedOn),
 				[
 					FlagsQuickPickItem.create<Flags>(state.flags, [], {
 						label: this.title,
-						detail: `将拉取 ${reposToFetch}`,
+						detail: `Will fetch ${reposToFetch}`,
 					}),
 					FlagsQuickPickItem.create<Flags>(state.flags, ['--prune'], {
-						label: `${this.title}并清理`,
+						label: `${this.title} & Prune`,
 						description: '--prune',
-						detail: `将拉取并清理 ${reposToFetch}`,
+						detail: `Will fetch and prune ${reposToFetch}`,
 					}),
 					FlagsQuickPickItem.create<Flags>(state.flags, ['--all'], {
-						label: `${this.title}全部`,
+						label: `${this.title} All`,
 						description: '--all',
-						detail: `将拉取 ${reposToFetch} 的所有远程仓库`,
+						detail: `Will fetch all remotes of ${reposToFetch}`,
 					}),
 					FlagsQuickPickItem.create<Flags>(state.flags, ['--all', '--prune'], {
-						label: `${this.title}全部并清理`,
+						label: `${this.title} All & Prune`,
 						description: '--all --prune',
-						detail: `将拉取并清理 ${reposToFetch} 的所有远程仓库`,
+						detail: `Will fetch and prune all remotes of ${reposToFetch}`,
 					}),
 				],
 				context,

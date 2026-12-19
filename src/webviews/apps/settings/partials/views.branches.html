@@ -1,7 +1,7 @@
 <section id="branches-view" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.views.branches.title}%
+			Branches view
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#branches-view-">
 				<i class="icon icon__info"></i>
@@ -9,7 +9,7 @@
 		</h2>
 
 		<p class="section__header-hint">
-			%{settings.views.branches.hint}%
+			Adds a <a class="command command--show-view" title="Show View in Side Bar" href="command:gitlens.showBranchesView">Branches view</a> to visualize, explore, and manage Git branches
 		</p>
 	</div>
 
@@ -22,7 +22,7 @@
 							<input id="views.branches.showBranchComparison" name="views.branches.showBranchComparison"
 								type="checkbox" value="branch" data-setting />
 							<label
-								for="views.branches.showBranchComparison">%{settings.views.branches.showBranchComparison.label}%
+								for="views.branches.showBranchComparison">Show a comparison of the branch with a user-selected reference (branch, tag, etc)
 							</label>
 						</div>
 					</div>
@@ -35,10 +35,10 @@
 										<input id="views.branches.pullRequests.enabled"
 											name="views.branches.pullRequests.enabled" type="checkbox" data-setting />
 										<label
-											for="views.branches.pullRequests.enabled">%{settings.views.common.pullRequests.enabled.label}%</label>
+											for="views.branches.pullRequests.enabled">Show associated pull requests</label>
 									</div>
 									<p class="setting__hint">
-										%{settings.views.common.pullRequests.hint}%
+										Requires a connection to a supported remote service (e.g. GitHub)
 									</p>
 								</div>
 
@@ -49,7 +49,7 @@
 												name="views.branches.pullRequests.showForBranches" type="checkbox"
 												data-setting disabled />
 											<label
-												for="views.branches.pullRequests.showForBranches">%{settings.views.branches.pullRequests.showForBranches.label}%</label>
+												for="views.branches.pullRequests.showForBranches">Show the pull request associated with each branch</label>
 										</div>
 									</div>
 
@@ -59,7 +59,7 @@
 												name="views.branches.pullRequests.showForCommits" type="checkbox"
 												data-setting disabled />
 											<label
-												for="views.branches.pullRequests.showForCommits">%{settings.views.branches.pullRequests.showForCommits.label}%</label>
+												for="views.branches.pullRequests.showForCommits">Show the pull request that introduced each commit</label>
 										</div>
 									</div>
 								</div>
@@ -69,12 +69,12 @@
 
 					<div class="setting">
 						<div class="setting__input">
-							<label for="views.branches.branches.layout">%{settings.views.branches.layout.label}%</label>
+							<label for="views.branches.branches.layout">Layout branches</label>
 							<div class="select-container">
 								<select id="views.branches.branches.layout" name="views.branches.branches.layout"
 									data-setting>
-									<option value="list">%{settings.views.common.files.layout.list}%</option>
-									<option value="tree">%{settings.views.common.files.layout.tree}%</option>
+									<option value="list">as a list</option>
+									<option value="tree">as a tree</option>
 								</select>
 							</div>
 						</div>
@@ -82,13 +82,13 @@
 
 					<div class="setting">
 						<div class="setting__input">
-							<label for="sortBranchesBy">%{settings.views.branches.sort.label}%</label>
+							<label for="sortBranchesBy">Sort branches</label>
 							<div class="select-container">
 								<select id="sortBranchesBy" name="sortBranchesBy" data-setting>
-									<option value="date:desc">%{settings.views.common.sort.date.desc}%</option>
-									<option value="date:asc">%{settings.views.common.sort.date.asc}%</option>
-									<option value="name:asc">%{settings.views.common.sort.name.asc}%</option>
-									<option value="name:desc">%{settings.views.common.sort.name.desc}%</option>
+									<option value="date:desc">by recent commit date, descending</option>
+									<option value="date:asc">by recent commit date, ascending</option>
+									<option value="name:asc">by name, ascending</option>
+									<option value="name:desc">by name, descending</option>
 								</select>
 							</div>
 						</div>
@@ -97,18 +97,18 @@
 					<div class="setting">
 						<div class="setting__input">
 							<label
-								for="views.branches.files.layout">%{settings.views.common.files.layout.label}%</label>
+								for="views.branches.files.layout">Layout files</label>
 							<div class="select-container">
 								<select id="views.branches.files.layout" name="views.branches.files.layout"
 									data-setting>
-									<option value="auto">%{settings.views.common.files.layout.auto}%</option>
-									<option value="list">%{settings.views.common.files.layout.list}%</option>
-									<option value="tree">%{settings.views.common.files.layout.tree}%</option>
+									<option value="auto">automatically</option>
+									<option value="list">as a list</option>
+									<option value="tree">as a tree</option>
 								</select>
 							</div>
 						</div>
 						<p class="setting__hint" data-visibility="views.branches.files.layout =auto">
-							%{settings.views.common.files.layout.auto.hint}%
+							Chooses the best layout based on the number of files at each nesting level
 						</p>
 					</div>
 
@@ -117,16 +117,16 @@
 							<input id="views.branches.files.compact" name="views.branches.files.compact" type="checkbox"
 								data-setting />
 							<label
-								for="views.branches.files.compact">%{settings.views.common.files.compact.label}%</label>
+								for="views.branches.files.compact">Use compact file layout</label>
 						</div>
-						<p class="setting__hint">%{settings.views.common.files.compact.hint}%</p>
+						<p class="setting__hint">Compacts (flattens) unnecessary nesting when using a tree layouts</p>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input">
 							<input id="views.branches.avatars" name="views.branches.avatars" type="checkbox"
 								data-setting />
-							<label for="views.branches.avatars">%{settings.views.common.avatars.label}%</label>
+							<label for="views.branches.avatars">Use author avatars</label>
 						</div>
 					</div>
 				</div>
@@ -156,11 +156,11 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.views.branches%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.views.branches</i></b>
-				%{settings.common.moreOptions.or}%
+					href="command:workbench.action.openSettings?%22gitlens.views.branches%22">Settings</a>
+				and search for <b><i>gitlens.views.branches</i></b>
+				or
 				<b><i>gitlens.views</i></b>
 			</p>
 		</div>

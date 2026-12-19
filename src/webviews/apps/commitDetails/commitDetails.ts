@@ -17,15 +17,15 @@ function statusLabel(s: string): string {
 	switch (s) {
 		case 'A':
 		case '?':
-			return '新增';
+			return 'Added';
 		case 'M':
-			return '修改';
+			return 'Modified';
 		case 'D':
-			return '删除';
+			return 'Deleted';
 		case 'R':
-			return '重命名';
+			return 'Renamed';
 		case 'C':
-			return '复制';
+			return 'Copied';
 		default:
 			return s;
 	}
@@ -82,7 +82,7 @@ export class CommitDetailsApp extends App<State> {
 			avatar.style.display = 'none';
 		}
 
-		(document.getElementById('summary') as HTMLElement).textContent = state.summary || '(无提交信息)';
+		(document.getElementById('summary') as HTMLElement).textContent = state.summary || '(No commit message)';
 		(document.getElementById('author') as HTMLElement).textContent = state.author;
 		const dateEl = document.getElementById('date') as HTMLElement;
 		dateEl.textContent = state.dateAgo;
@@ -104,7 +104,7 @@ export class CommitDetailsApp extends App<State> {
 		}
 
 		const filesCount = state.files.length;
-		(document.getElementById('files-count') as HTMLElement).textContent = `${filesCount} 个文件变更`;
+		(document.getElementById('files-count') as HTMLElement).textContent = `${filesCount} changed file${filesCount === 1 ? '' : 's'}`;
 		if (state.stats != null) {
 			const statsEl = document.getElementById('stats') as HTMLElement;
 			statsEl.innerHTML = `<span class="additions">+${state.stats.additions}</span> <span class="deletions">-${state.stats.deletions}</span>`;
@@ -119,15 +119,15 @@ export class CommitDetailsApp extends App<State> {
 		list.innerHTML = state.files
 			.map(
 				(f: CommitFileChange, i) => `
-			<li class="file-item" data-index="${i}" title="单击打开 diff">
+			<li class="file-item" data-index="${i}" title="Click to open diff">
 				<span class="file-status" style="color:${statusColor(f.status)}">${escapeHtml(statusLabel(f.status))}</span>
 				<span class="file-path" title="${escapeHtml(f.path)}">${escapeHtml(f.path)}</span>
 				<span class="file-stats"><span class="additions">+${f.additions}</span> <span class="deletions">-${
 					f.deletions
 				}</span></span>
 				<span class="file-actions">
-					<button type="button" class="file-action" data-act="open" title="打开工作区文件">打开</button>
-					<button type="button" class="file-action" data-act="reveal" title="在资源管理器中显示">定位</button>
+					<button type="button" class="file-action" data-act="open" title="Open working file">Open</button>
+					<button type="button" class="file-action" data-act="reveal" title="Reveal in Explorer">Reveal</button>
 				</span>
 			</li>
 		`,
@@ -165,8 +165,8 @@ export class CommitDetailsApp extends App<State> {
 		const copyBtn = document.getElementById('copy-sha') as HTMLButtonElement;
 		copyBtn.addEventListener('click', () => {
 			this.sendCommand(CopyHashCommandType, { sha: state.sha });
-			copyBtn.textContent = '已复制';
-			setTimeout(() => (copyBtn.textContent = '复制 SHA'), 1200);
+			copyBtn.textContent = 'Copied';
+			setTimeout(() => (copyBtn.textContent = 'Copy SHA'), 1200);
 		});
 
 		document.getElementById('copy-patch')!.addEventListener('click', () => {

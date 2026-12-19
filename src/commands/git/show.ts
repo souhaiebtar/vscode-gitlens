@@ -63,7 +63,7 @@ function assertsStateStepFileName(state: CommitStepState): asserts state is File
 export class ShowGitCommand extends QuickCommand<State> {
 	constructor(container: Container, args?: ShowGitCommandArgs) {
 		super(container, 'show', 'show', 'Show', {
-			description: '显示 Git 引用的信息',
+			description: 'shows information about a git reference',
 		});
 
 		let counter = 0;
@@ -154,7 +154,7 @@ export class ShowGitCommand extends QuickCommand<State> {
 							limit: undefined,
 							hasMore: false,
 						},
-						placeholder: '输入引用或提交 SHA',
+						placeholder: 'Enter a reference or commit SHA',
 						picked: state.reference?.ref,
 					});
 					if (result === StepResult.Break) {

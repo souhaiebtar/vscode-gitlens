@@ -50,7 +50,7 @@ export class TagsViewNode extends RepositoriesSubscribeableNode<TagsView, TagsRe
 		if (this.children == null) {
 			const repositories = this.view.container.git.openRepositories;
 			if (repositories.length === 0) {
-				this.view.message = '未找到任何标签。';
+				this.view.message = 'No tags could be found.';
 
 				return [];
 			}
@@ -68,8 +68,8 @@ export class TagsViewNode extends RepositoriesSubscribeableNode<TagsView, TagsRe
 
 			const tags = await child.repo.getTags();
 			if (tags.values.length === 0) {
-				this.view.message = '未找到任何标签。';
-				this.view.description = undefined;
+				this.view.message = 'No tags could be found.';
+				this.view.title = 'Tags';
 
 				void child.ensureSubscription();
 
@@ -77,7 +77,7 @@ export class TagsViewNode extends RepositoriesSubscribeableNode<TagsView, TagsRe
 			}
 
 			this.view.message = undefined;
-			this.view.description = `(${tags.values.length})`;
+			this.view.title = `Tags (${tags.values.length})`;
 
 			return child.getChildren();
 		}
@@ -228,7 +228,7 @@ export class TagsView extends ViewBase<TagsViewNode, TagsViewConfig> {
 		return window.withProgress(
 			{
 				location: ProgressLocation.Notification,
-				title: `正在侧边栏中显示 ${GitReference.toString(tag, { icon: false, quoted: true })}...`,
+				title: `Revealing ${GitReference.toString(tag, { icon: false, quoted: true })} in the side bar...`,
 				cancellable: true,
 			},
 			async (progress, token) => {

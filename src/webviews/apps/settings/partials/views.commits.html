@@ -1,14 +1,14 @@
 <section id="commits-view" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.views.commits.label}%
+			Commits view
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#commits-view-">
 				<i class="icon icon__info"></i>
 			</a>
 		</h2>
 
-		<p class="section__header-hint">%{settings.views.commits.hint}%</p>
+		<p class="section__header-hint">Adds a <a class="command command--show-view" title="Show View in Side Bar" href="command:gitlens.showCommitsView">Commits view</a> to visualize, explore, and manage Git commits</p>
 	</div>
 
 	<div class="section__collapsible">
@@ -20,19 +20,19 @@
 							<input id="views.commits.showBranchComparison" name="views.commits.showBranchComparison"
 								type="checkbox" value="working" data-setting />
 							<label
-								for="views.commits.showBranchComparison">%{settings.views.commits.showBranchComparison.label}%</label>
+								for="views.commits.showBranchComparison">Show a comparison of the</label>
 							<div class="select-container">
 								<select id="views.commits.showBranchComparison"
 									name="views.commits.showBranchComparison" data-setting
 									data-enablement="views.commits.showBranchComparison !false">
-									<option value="branch">%{settings.views.commits.showBranchComparison.check.branch}%
+									<option value="branch">current branch
 									</option>
 									<option value="working">
-										%{settings.views.commits.showBranchComparison.check.working}%</option>
+										working tree</option>
 								</select>
 							</div>
 							<label
-								for="views.commits.showBranchComparison">%{settings.views.commits.showBranchComparison.suffix}%
+								for="views.commits.showBranchComparison">with a user-selected reference (branch, tag, etc)
 							</label>
 						</div>
 					</div>
@@ -45,10 +45,10 @@
 										<input id="views.commits.pullRequests.enabled"
 											name="views.commits.pullRequests.enabled" type="checkbox" data-setting />
 										<label
-											for="views.commits.pullRequests.enabled">%{settings.views.commits.pullRequests.enabled.label}%</label>
+											for="views.commits.pullRequests.enabled">Show associated pull requests</label>
 									</div>
 									<p class="setting__hint">
-										%{settings.views.commits.pullRequests.enabled.hint}%
+										Requires a connection to a supported remote service (e.g. GitHub)
 									</p>
 								</div>
 
@@ -59,7 +59,7 @@
 												name="views.commits.pullRequests.showForBranches" type="checkbox"
 												data-setting disabled />
 											<label
-												for="views.commits.pullRequests.showForBranches">%{settings.views.commits.pullRequests.showForBranches.label}%</label>
+												for="views.commits.pullRequests.showForBranches">Show the pull request associated with the current branch</label>
 										</div>
 									</div>
 
@@ -69,7 +69,7 @@
 												name="views.commits.pullRequests.showForCommits" type="checkbox"
 												data-setting disabled />
 											<label
-												for="views.commits.pullRequests.showForCommits">%{settings.views.commits.pullRequests.showForCommits.label}%</label>
+												for="views.commits.pullRequests.showForCommits">Show the pull request that introduced each commit</label>
 										</div>
 									</div>
 								</div>
@@ -79,17 +79,17 @@
 
 					<div class="setting">
 						<div class="setting__input">
-							<label for="views.commits.files.layout">%{settings.views.common.files.layout.label}%</label>
+							<label for="views.commits.files.layout">Layout files</label>
 							<div class="select-container">
 								<select id="views.commits.files.layout" name="views.commits.files.layout" data-setting>
-									<option value="auto">%{settings.views.common.files.layout.auto}%</option>
-									<option value="list">%{settings.views.common.files.layout.list}%</option>
-									<option value="tree">%{settings.views.common.files.layout.tree}%</option>
+									<option value="auto">automatically</option>
+									<option value="list">as a list</option>
+									<option value="tree">as a tree</option>
 								</select>
 							</div>
 						</div>
 						<p class="setting__hint" data-visibility="views.commits.files.layout =auto">
-							%{settings.views.common.files.layout.auto.hint}%
+							Chooses the best layout based on the number of files at each nesting level
 						</p>
 					</div>
 
@@ -98,32 +98,32 @@
 							<input id="views.commits.files.compact" name="views.commits.files.compact" type="checkbox"
 								data-setting />
 							<label
-								for="views.commits.files.compact">%{settings.views.common.files.compact.label}%</label>
+								for="views.commits.files.compact">Use compact file layout</label>
 						</div>
-						<p class="setting__hint">%{settings.views.common.files.compact.hint}%</p>
+						<p class="setting__hint">Compacts (flattens) unnecessary nesting when using a tree layouts</p>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input">
 							<input id="views.commits.avatars" name="views.commits.avatars" type="checkbox"
 								data-setting />
-							<label for="views.commits.avatars">%{settings.views.common.avatars.label}%</label>
+							<label for="views.commits.avatars">Use author avatars</label>
 						</div>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input setting__input--format">
 							<label
-								for="views.formats.commits.label">%{settings.views.formats.commits.label.label}%</label>
+								for="views.formats.commits.label">Commit label format</label>
 							<input id="views.formats.commits.label" name="views.formats.commits.label" type="text"
 								placeholder="${❰ tips ❱➤  }${message}" data-setting data-setting-preview
 								data-default-value="${❰ tips ❱➤  }${message}" data-popup-trigger />
-							<label for="views.formats.commits.label" title="%{settings.views.formats.availableTokens}%">
+							<label for="views.formats.commits.label" title="See available tokens">
 								<i class="icon icon__chevron-down"></i>
 							</label>
 						</div>
 						<div id="views.formats.commits.label.popup" class="popup hidden"></div>
-						<span class="setting__hint">%{settings.statusBar.format.example}%
+						<span class="setting__hint">Example:
 							<span data-setting-preview="views.formats.commits.label" data-setting-preview-type="commit"
 								data-setting-preview-default="${❰ tips ❱➤  }${message}"></span>
 						</span>
@@ -132,17 +132,17 @@
 					<div class="setting">
 						<div class="setting__input setting__input--format">
 							<label
-								for="views.formats.commits.description">%{settings.views.formats.commits.description.label}%</label>
+								for="views.formats.commits.description">Commit description format</label>
 							<input id="views.formats.commits.description" name="views.formats.commits.description"
 								type="text" placeholder="${author, }${agoOrDate}" data-setting data-setting-preview
 								data-default-value="${author, }${agoOrDate}" data-popup-trigger />
 							<label for="views.formats.commits.description"
-								title="%{settings.views.formats.availableTokens}%">
+								title="See available tokens">
 								<i class="icon icon__chevron-down"></i>
 							</label>
 						</div>
 						<div id="views.formats.commits.description.popup" class="popup hidden"></div>
-						<span class="setting__hint">%{settings.statusBar.format.example}%
+						<span class="setting__hint">Example:
 							<span data-setting-preview="views.formats.commits.description"
 								data-setting-preview-type="commit"
 								data-setting-preview-default="${author, }${agoOrDate}"></span>
@@ -218,11 +218,11 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.views.commits%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.views.commits</i></b>
-				%{settings.common.moreOptions.or}%
+					href="command:workbench.action.openSettings?%22gitlens.views.commits%22">Settings</a>
+				and search for <b><i>gitlens.views.commits</i></b>
+				or
 				<b><i>gitlens.views</i></b>
 			</p>
 		</div>

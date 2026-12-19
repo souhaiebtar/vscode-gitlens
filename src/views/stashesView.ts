@@ -50,7 +50,7 @@ export class StashesViewNode extends RepositoriesSubscribeableNode<StashesView, 
 		if (this.children == null) {
 			const repositories = this.view.container.git.openRepositories;
 			if (repositories.length === 0) {
-				this.view.message = '未找到任何贮藏。';
+				this.view.message = 'No stashes could be found.';
 
 				return [];
 			}
@@ -68,8 +68,8 @@ export class StashesViewNode extends RepositoriesSubscribeableNode<StashesView, 
 
 			const stash = await child.repo.getStash();
 			if (stash == null) {
-				this.view.message = '未找到任何贮藏。';
-				this.view.description = undefined;
+				this.view.message = 'No stashes could be found.';
+				this.view.title = 'Stashes';
 
 				void child.ensureSubscription();
 
@@ -77,7 +77,7 @@ export class StashesViewNode extends RepositoriesSubscribeableNode<StashesView, 
 			}
 
 			this.view.message = undefined;
-			this.view.description = `(${stash?.commits.size ?? 0})`;
+			this.view.title = `Stashes (${stash?.commits.size ?? 0})`;
 
 			return child.getChildren();
 		}
@@ -206,7 +206,7 @@ export class StashesView extends ViewBase<StashesViewNode, StashesViewConfig> {
 		return window.withProgress(
 			{
 				location: ProgressLocation.Notification,
-				title: `正在侧边栏中显示 ${GitReference.toString(stash, { icon: false, quoted: true })}...`,
+				title: `Revealing ${GitReference.toString(stash, { icon: false, quoted: true })} in the side bar...`,
 				cancellable: true,
 			},
 			async (progress, token) => {

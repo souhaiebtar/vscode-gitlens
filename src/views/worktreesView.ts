@@ -48,7 +48,7 @@ export class WorktreesViewNode extends RepositoriesSubscribeableNode<WorktreesVi
 		if (this.children == null) {
 			const repositories = this.view.container.git.openRepositories;
 			if (repositories.length === 0) {
-				this.view.message = '未找到任何工作树。';
+				this.view.message = 'No worktrees could be found.';
 
 				return [];
 			}
@@ -109,7 +109,7 @@ export class WorktreesView extends ViewBase<WorktreesViewNode, WorktreesViewConf
 					return {
 						badge: '●',
 						color: new ThemeColor('gitlens.decorations.worktreeView.hasUncommittedChangesForegroundColor'),
-						tooltip: '有未提交的变更',
+						tooltip: 'Has Uncommitted Changes',
 					};
 				},
 			}),
@@ -260,7 +260,7 @@ export class WorktreesView extends ViewBase<WorktreesViewNode, WorktreesViewConf
 		return window.withProgress(
 			{
 				location: ProgressLocation.Notification,
-				title: `正在侧边栏中显示工作树 '${worktree.name}'...`,
+				title: `Revealing worktree '${worktree.name}' in the side bar...`,
 				cancellable: true,
 			},
 			async (progress, token) => {

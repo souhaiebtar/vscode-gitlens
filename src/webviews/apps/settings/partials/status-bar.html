@@ -2,14 +2,14 @@
 	<div class="section__header">
 		<div class="setting__input setting__input--big">
 			<input id="statusBar.enabled" name="statusBar.enabled" type="checkbox" data-setting />
-			<label for="statusBar.enabled">%{settings.statusBar.label}%</label>
+			<label for="statusBar.enabled">Status Bar Blame</label>
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#status-bar-blame-">
 				<i class="icon icon__info"></i>
 			</a>
 		</div>
 
-		<p class="section__header-hint">%{settings.statusBar.hint}%</p>
+		<p class="section__header-hint">Adds a Git blame annotation about the current line to the status bar</p>
 	</div>
 
 	<div class="section__collapsible">
@@ -21,17 +21,17 @@
 							<input id="statusBar.pullRequests.enabled" name="statusBar.pullRequests.enabled"
 								type="checkbox" data-setting disabled />
 							<label
-								for="statusBar.pullRequests.enabled">%{settings.statusBar.pullRequests.enabled.label}%</label>
+								for="statusBar.pullRequests.enabled">Show the Pull Request (if any) that introduced the commit</label>
 						</div>
 
 						<p class="setting__hint hidden" data-visibility="statusBar.pullRequests.enabled">
-							<i class="icon icon__info"></i>%{settings.statusBar.pullRequests.enabled.hint}%
+							<i class="icon icon__info"></i>Requires a connection to a supported remote service (e.g. GitHub)
 						</p>
 					</div>
 
 					<div class="setting" data-enablement="statusBar.enabled">
 						<div class="setting__input setting__input--format">
-							<label for="statusBar.format">%{settings.statusBar.format.label}%</label>
+							<label for="statusBar.format">Annotation format</label>
 							<input id="statusBar.format" name="statusBar.format" type="text"
 								placeholder="${author}, ${agoOrDate}${' via 'pullRequest}" data-setting
 								data-setting-preview data-default-value="${author}, ${agoOrDate}${' via 'pullRequest}"
@@ -41,7 +41,7 @@
 							</label>
 						</div>
 						<div id="statusBar.format.popup" class="popup hidden"></div>
-						<span class="setting__hint">%{settings.statusBar.format.example}%
+						<span class="setting__hint">Example:
 							<span data-setting-preview="statusBar.format" data-setting-preview-type="commit"
 								data-setting-preview-default="${author}, ${agoOrDate}${' via 'pullRequest}"></span>
 						</span>
@@ -49,11 +49,11 @@
 
 					<div class="setting" data-enablement="statusBar.enabled">
 						<div class="setting__input">
-							<label for="statusBar.alignment">%{settings.statusBar.alignment.label}%</label>
+							<label for="statusBar.alignment">Position the annotation on the</label>
 							<div class="select-container">
 								<select id="statusBar.alignment" name="statusBar.alignment" data-setting disabled>
-									<option value="left">%{settings.alignment.left}%</option>
-									<option value="right">%{settings.alignment.right}%</option>
+									<option value="left">left</option>
+									<option value="right">right</option>
 								</select>
 							</div>
 						</div>
@@ -61,57 +61,57 @@
 
 					<div class="setting" data-enablement="statusBar.enabled">
 						<div class="setting__input">
-							<label class="nowrap" for="statusBar.command">%{settings.statusBar.command.label}%</label>
+							<label class="nowrap" for="statusBar.command">When clicked</label>
 							<div class="select-container">
 								<select id="statusBar.command" name="statusBar.command" data-setting disabled>
-									<option value="gitlens.toggleFileBlame">%{settings.command.toggleFileBlame}%
+									<option value="gitlens.toggleFileBlame">toggles the file blame
 									</option>
-									<option value="gitlens.toggleFileHeatmap">%{settings.command.toggleFileHeatmap}%
+									<option value="gitlens.toggleFileHeatmap">toggles the file heatmap
 									</option>
 									<option value="gitlens.toggleFileChanges">
-										%{settings.command.toggleFileChanges}%
+										toggles the file changes since before the commit
 									</option>
 									<option value="gitlens.toggleFileChangesOnly">
-										%{settings.command.toggleFileChangesOnly}%
+										toggles the file changes from the commit
 									</option>
-									<option value="gitlens.toggleCodeLens">%{settings.command.toggleCodeLens}%</option>
-									<option value="gitlens.copyCurrentBranch">%{settings.command.copyCurrentBranch}%
+									<option value="gitlens.toggleCodeLens">toggles the Git CodeLens</option>
+									<option value="gitlens.copyCurrentBranch">copies current branch name
 									</option>
 									<option value="gitlens.copyCurrentBranchAndSha">
-										%{settings.command.copyCurrentBranchAndSha}%
+										copies current branch + SHA
 									</option>
 									<option value="gitlens.diffWithPrevious">
-										%{settings.command.diffWithPrevious}%
+										opens line changes with the previous revision
 									</option>
 									<option value="gitlens.diffWithWorking">
-										%{settings.command.diffWithWorking}%
+										opens line changes with the working file
 									</option>
 									<option value="gitlens.revealCommitInView">
-										%{settings.command.revealCommitInView}%
+										reveals the commit in the Side Bar
 									</option>
-									<option value="gitlens.showCommitsInView">%{settings.command.showCommitsInView}%
+									<option value="gitlens.showCommitsInView">searches for the commit
 									</option>
 									<option value="gitlens.showQuickCommitDetails">
-										%{settings.command.showQuickCommitDetails}%</option>
+										shows details of the commit</option>
 									<option value="gitlens.showQuickCommitFileDetails">
-										%{settings.command.showQuickCommitFileDetails}%
+										shows file details of the commit
 									</option>
 									<option value="gitlens.showQuickFileHistory">
-										%{settings.command.showQuickFileHistory}%</option>
+										shows the current file history</option>
 									<option value="gitlens.showQuickRepoHistory">
-										%{settings.command.showQuickRepoHistory}%
+										shows the current branch history
 									</option>
 									<option value="gitlens.openCommitOnRemote">
-										%{settings.command.openCommitOnRemote}%
+										opens the commit on the remote service (when available)
 									</option>
 									<option value="gitlens.copyRemoteCommitUrl">
-										%{settings.command.copyRemoteCommitUrl}%
+										copies the remote commit url to the clipboard (when available)
 									</option>
 									<option value="gitlens.openFileOnRemote">
-										%{settings.command.openFileOnRemote}%
+										opens the file revision on the remote service (when available)
 									</option>
 									<option value="gitlens.copyRemoteFileUrl">
-										%{settings.command.copyRemoteFileUrl}%
+										copies the remote file revision url to the clipboard (when available)
 									</option>
 								</select>
 							</div>
@@ -122,10 +122,10 @@
 						<div class="setting__input">
 							<input id="statusBar.reduceFlicker" name="statusBar.reduceFlicker" type="checkbox"
 								data-setting disabled />
-							<label for="statusBar.reduceFlicker">%{settings.statusBar.reduceFlicker.label}%</label>
+							<label for="statusBar.reduceFlicker">Reduce flashing when updating the annotation</label>
 						</div>
 						<p class="setting__hint">
-							%{settings.statusBar.reduceFlicker.hint}%
+							Avoids clearing the previous blame information when changing lines to reduce status bar "flashing"
 						</p>
 					</div>
 				</div>
@@ -150,10 +150,10 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.statusBar%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.statusBar</i></b>
+					href="command:workbench.action.openSettings?%22gitlens.statusBar%22">Settings</a>
+				and search for <b><i>gitlens.statusBar</i></b>
 			</p>
 		</div>
 	</div>

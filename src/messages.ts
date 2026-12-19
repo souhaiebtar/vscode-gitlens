@@ -24,13 +24,13 @@ export class Messages {
 		if (commit == null) {
 			return Messages.showMessage(
 				'info',
-				'没有上一个提交。',
+				'There is no previous commit.',
 				SuppressedMessages.CommitHasNoPreviousCommitWarning,
 			);
 		}
 		return Messages.showMessage(
 			'info',
-			`提交 ${commit.shortSha} (${commit.author.name}, ${commit.formattedDate}) 没有上一个提交。`,
+			`Commit ${commit.shortSha} (${commit.author.name}, ${commit.formattedDate}) has no previous commit.`,
 			SuppressedMessages.CommitHasNoPreviousCommitWarning,
 		);
 	}
@@ -38,30 +38,30 @@ export class Messages {
 	static showCommitNotFoundWarningMessage(message: string): Promise<MessageItem | undefined> {
 		return Messages.showMessage(
 			'warn',
-			`${message}。找不到该提交。`,
+			`${message}. The commit could not be found.`,
 			SuppressedMessages.CommitNotFoundWarning,
 		);
 	}
 
 	static async showCreatePullRequestPrompt(branch: string): Promise<boolean> {
-		const create = { title: '创建合并请求...' };
+		const create = { title: 'Create Pull Request...' };
 		const result = await Messages.showMessage(
 			'info',
-			`是否要为分支 '${branch}' 创建合并请求？`,
+			`Would you like to create a Pull Request for branch '${branch}'?`,
 			SuppressedMessages.CreatePullRequestPrompt,
-			{ title: '不再显示' },
+			{ title: "Don't Show Again" },
 			create,
 		);
 		return result === create;
 	}
 
 	static async showDebugLoggingWarningMessage(): Promise<boolean> {
-		const disable = { title: '禁用调试日志' };
+		const disable = { title: 'Disable Debug Logging' };
 		const result = await Messages.showMessage(
 			'warn',
-			'GitLens 调试日志当前已启用。除非您正在报告问题，否则建议禁用。是否要禁用？',
+			'GitLens debug logging is currently enabled. Unless you are reporting an issue, it is recommended to be disabled. Would you like to disable it?',
 			SuppressedMessages.SuppressDebugLoggingWarning,
-			{ title: '不再显示' },
+			{ title: "Don't Show Again" },
 			disable,
 		);
 
@@ -69,10 +69,10 @@ export class Messages {
 	}
 
 	static async showGenericErrorMessage(message: string): Promise<MessageItem | undefined> {
-		const actions: MessageItem[] = [{ title: '打开输出通道' }];
+		const actions: MessageItem[] = [{ title: 'Open Output Channel' }];
 		const result = await Messages.showMessage(
 			'error',
-			`${message}。详情请查看输出通道`,
+			`${message}. See output channel for more details`,
 			undefined,
 			null,
 			...actions,
@@ -87,7 +87,7 @@ export class Messages {
 	static showFileNotUnderSourceControlWarningMessage(message: string): Promise<MessageItem | undefined> {
 		return Messages.showMessage(
 			'warn',
-			`${message}。该文件可能不在源代码管理之下。`,
+			`${message}. The file is probably not under source control.`,
 			SuppressedMessages.FileNotUnderSourceControlWarning,
 		);
 	}
@@ -95,7 +95,7 @@ export class Messages {
 	static showGitDisabledErrorMessage() {
 		return Messages.showMessage(
 			'error',
-			'GitLens 需要启用 Git。请重新启用 Git — 将 `git.enabled` 设置为 true 并重新加载。',
+			'GitLens requires Git to be enabled. Please re-enable Git \u2014 set `git.enabled` to true and reload.',
 			SuppressedMessages.GitDisabledWarning,
 		);
 	}
@@ -103,14 +103,14 @@ export class Messages {
 	static showGitInvalidConfigErrorMessage() {
 		return Messages.showMessage(
 			'error',
-			'GitLens 无法使用 Git。您的 Git 配置似乎无效。请解决 Git 配置问题后重新加载。',
+			'GitLens is unable to use Git. Your Git configuration seems to be invalid. Please resolve any issues with your Git configuration and reload.',
 		);
 	}
 
 	static showGitMissingErrorMessage() {
 		return Messages.showMessage(
 			'error',
-			'GitLens 找不到 Git。请确保已安装 Git，并且 Git 在 PATH 环境变量中，或者 \'git.path\' 已指向其安装位置。',
+			"GitLens was unable to find Git. Please make sure Git is installed. Also ensure that Git is either in the PATH, or that 'git.path' is pointed to its installed location.",
 			SuppressedMessages.GitMissingWarning,
 		);
 	}
@@ -118,7 +118,7 @@ export class Messages {
 	static showGitVersionUnsupportedErrorMessage(version: string, required: string): Promise<MessageItem | undefined> {
 		return Messages.showMessage(
 			'error',
-			`GitLens 需要比当前安装版本 (${version}) 更新的 Git 版本 (>= ${required})。请安装更新版本的 Git。`,
+			`GitLens requires a newer version of Git (>= ${required}) than is currently installed (${version}). Please install a more recent version of Git.`,
 			SuppressedMessages.GitVersionWarning,
 		);
 	}
@@ -126,7 +126,7 @@ export class Messages {
 	static showInsidersErrorMessage() {
 		return Messages.showMessage(
 			'error',
-			'GitLens (Insiders) 无法在 GitLens 同时启用时使用。请确保只启用一个版本。',
+			'GitLens (Insiders) cannot be used while GitLens is also enabled. Please ensure that only one version is enabled.',
 			SuppressedMessages.GitDisabledWarning,
 		);
 	}
@@ -134,7 +134,7 @@ export class Messages {
 	static showLineUncommittedWarningMessage(message: string): Promise<MessageItem | undefined> {
 		return Messages.showMessage(
 			'warn',
-			`${message}。该行有未提交的更改。`,
+			`${message}. The line has uncommitted changes.`,
 			SuppressedMessages.LineUncommittedWarning,
 		);
 	}
@@ -142,7 +142,7 @@ export class Messages {
 	static showNoRepositoryWarningMessage(message: string): Promise<MessageItem | undefined> {
 		return Messages.showMessage(
 			'warn',
-			`${message}。找不到仓库。`,
+			`${message}. No repository could be found.`,
 			SuppressedMessages.NoRepositoryWarning,
 		);
 	}
@@ -150,16 +150,16 @@ export class Messages {
 	static showRebaseSwitchToTextWarningMessage(): Promise<MessageItem | undefined> {
 		return Messages.showMessage(
 			'warn',
-			'关闭 git-rebase-todo 文件或变基编辑器将开始执行变基操作。',
+			'Closing either the git-rebase-todo file or the Rebase Editor will start the rebase.',
 			SuppressedMessages.RebaseSwitchToTextWarning,
 		);
 	}
 
 	static async showWhatsNewMessage(version: string) {
-		const whatsnew = { title: '查看新功能' };
+		const whatsnew = { title: "See What's New" };
 		const result = await Messages.showMessage(
 			'info',
-			`GitLens ${version} 来了 — 快来看看有什么新功能！`,
+			`GitLens ${version} is here — check out what's new!`,
 			undefined,
 			null,
 			whatsnew,
@@ -174,7 +174,7 @@ export class Messages {
 		type: 'info' | 'warn' | 'error',
 		message: string,
 		suppressionKey?: SuppressedMessages,
-		dontShowAgain: MessageItem | null = { title: '不再显示' },
+		dontShowAgain: MessageItem | null = { title: "Don't Show Again" },
 		...actions: MessageItem[]
 	): Promise<MessageItem | undefined> {
 		Logger.log(`ShowMessage(${type}, '${message}', ${suppressionKey}, ${JSON.stringify(dontShowAgain)})`);

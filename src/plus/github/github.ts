@@ -1290,7 +1290,7 @@ export class GitHubApi {
 
 				allContributors.push(...result);
 
-				// 如果返回数量少于 perPage，说明已经是最后一页
+				// If fewer than perPage results were returned, this is the last page
 				if (result.length < perPage) break;
 
 				page++;

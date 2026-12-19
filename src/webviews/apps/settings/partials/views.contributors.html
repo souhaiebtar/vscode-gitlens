@@ -1,7 +1,7 @@
 <section id="contributors-view" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.views.contributors.title}%
+			Contributors view
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#contributors-view-">
 				<i class="icon icon__info"></i>
@@ -9,7 +9,7 @@
 		</h2>
 
 		<p class="section__header-hint">
-			%{settings.views.contributors.hint}%
+			Adds a <a class="command command--show-view" title="Show View in Side Bar" href="command:gitlens.showContributorsView">Contributors view</a>, hidden by default, to visualize, navigate, and explore contributors
 		</p>
 	</div>
 
@@ -22,7 +22,7 @@
 							<input id="views.contributors.showAllBranches" name="views.contributors.showAllBranches"
 								type="checkbox" data-setting />
 							<label
-								for="views.contributors.showAllBranches">%{settings.views.contributors.showAllBranches.label}%</label>
+								for="views.contributors.showAllBranches">Show commits from all branches</label>
 						</div>
 					</div>
 
@@ -35,10 +35,10 @@
 											name="views.contributors.pullRequests.enabled" type="checkbox"
 											data-setting />
 										<label
-											for="views.contributors.pullRequests.enabled">%{settings.views.common.pullRequests.enabled.label}%</label>
+											for="views.contributors.pullRequests.enabled">Show associated pull requests</label>
 									</div>
 									<p class="setting__hint">
-										%{settings.views.common.pullRequests.hint}%
+										Requires a connection to a supported remote service (e.g. GitHub)
 									</p>
 								</div>
 
@@ -49,7 +49,7 @@
 												name="views.contributors.pullRequests.showForCommits" type="checkbox"
 												data-setting disabled />
 											<label
-												for="views.contributors.pullRequests.showForCommits">%{settings.views.branches.pullRequests.showForCommits.label}%</label>
+												for="views.contributors.pullRequests.showForCommits">Show the pull request that introduced each commit</label>
 										</div>
 									</div>
 								</div>
@@ -59,15 +59,15 @@
 
 					<div class="setting">
 						<div class="setting__input">
-							<label for="sortContributorsBy">%{settings.views.contributors.sort.label}%</label>
+							<label for="sortContributorsBy">Sort contributors</label>
 							<div class="select-container">
 								<select id="sortContributorsBy" name="sortContributorsBy" data-setting>
-									<option value="count:desc">%{settings.views.common.sort.count.desc}%</option>
-									<option value="count:asc">%{settings.views.common.sort.count.asc}%</option>
-									<option value="date:desc">%{settings.views.common.sort.date.desc}%</option>
-									<option value="date:asc">%{settings.views.common.sort.date.asc}%</option>
-									<option value="name:asc">%{settings.views.common.sort.name.asc}%</option>
-									<option value="name:desc">%{settings.views.common.sort.name.desc}%</option>
+									<option value="count:desc">by commit count, descending</option>
+									<option value="count:asc">by commit count, ascending</option>
+									<option value="date:desc">by recent commit date, descending</option>
+									<option value="date:asc">by recent commit date, ascending</option>
+									<option value="name:asc">by name, ascending</option>
+									<option value="name:desc">by name, descending</option>
 								</select>
 							</div>
 						</div>
@@ -76,18 +76,18 @@
 					<div class="setting">
 						<div class="setting__input">
 							<label
-								for="views.contributors.files.layout">%{settings.views.common.files.layout.label}%</label>
+								for="views.contributors.files.layout">Layout files</label>
 							<div class="select-container">
 								<select id="views.contributors.files.layout" name="views.contributors.files.layout"
 									data-setting>
-									<option value="auto">%{settings.views.common.files.layout.auto}%</option>
-									<option value="list">%{settings.views.common.files.layout.list}%</option>
-									<option value="tree">%{settings.views.common.files.layout.tree}%</option>
+									<option value="auto">automatically</option>
+									<option value="list">as a list</option>
+									<option value="tree">as a tree</option>
 								</select>
 							</div>
 						</div>
 						<p class="setting__hint" data-visibility="views.contributors.files.layout =auto">
-							%{settings.views.common.files.layout.auto.hint}%
+							Chooses the best layout based on the number of files at each nesting level
 						</p>
 					</div>
 
@@ -96,16 +96,16 @@
 							<input id="views.contributors.files.compact" name="views.contributors.files.compact"
 								type="checkbox" data-setting />
 							<label
-								for="views.contributors.files.compact">%{settings.views.common.files.compact.label}%</label>
+								for="views.contributors.files.compact">Use compact file layout</label>
 						</div>
-						<p class="setting__hint">%{settings.views.common.files.compact.hint}%</p>
+						<p class="setting__hint">Compacts (flattens) unnecessary nesting when using a tree layouts</p>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input">
 							<input id="views.contributors.avatars" name="views.contributors.avatars" type="checkbox"
 								data-setting />
-							<label for="views.contributors.avatars">%{settings.views.common.avatars.label}%</label>
+							<label for="views.contributors.avatars">Use author avatars</label>
 						</div>
 					</div>
 				</div>
@@ -118,11 +118,11 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.views.contributors%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.views.contributors</i></b>
-				%{settings.common.moreOptions.or}%
+					href="command:workbench.action.openSettings?%22gitlens.views.contributors%22">Settings</a>
+				and search for <b><i>gitlens.views.contributors</i></b>
+				or
 				<b><i>gitlens.views</i></b>
 			</p>
 		</div>

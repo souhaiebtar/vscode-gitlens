@@ -1,7 +1,7 @@
 <section id="search-compare-view" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.views.searchAndCompare.title}%
+			Search & Compare view
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#search--compare-view-">
 				<i class="icon icon__info"></i>
@@ -9,7 +9,7 @@
 		</h2>
 
 		<p class="section__header-hint">
-			%{settings.views.searchAndCompare.hint}%
+			Adds a <a class="command command--show-view" title="Show View in Side Bar" href="command:gitlens.showSearchAndCompareView">Search & Compare view</a> to search and explore commit histories by message, author, files, id, etc, or visualize comparisons between branches, tags, commits, and more
 		</p>
 	</div>
 
@@ -26,10 +26,10 @@
 											name="views.searchAndCompare.pullRequests.enabled" type="checkbox"
 											data-setting />
 										<label
-											for="views.searchAndCompare.pullRequests.enabled">%{settings.views.common.pullRequests.enabled.label}%</label>
+											for="views.searchAndCompare.pullRequests.enabled">Show associated pull requests</label>
 									</div>
 									<p class="setting__hint">
-										%{settings.views.common.pullRequests.hint}%
+										Requires a connection to a supported remote service (e.g. GitHub)
 									</p>
 								</div>
 
@@ -51,18 +51,18 @@
 					<div class="setting">
 						<div class="setting__input">
 							<label
-								for="views.searchAndCompare.files.layout">%{settings.views.common.files.layout.label}%</label>
+								for="views.searchAndCompare.files.layout">Layout files</label>
 							<div class="select-container">
 								<select id="views.searchAndCompare.files.layout"
 									name="views.searchAndCompare.files.layout" data-setting>
-									<option value="auto">%{settings.views.common.files.layout.auto}%</option>
-									<option value="list">%{settings.views.common.files.layout.list}%</option>
-									<option value="tree">%{settings.views.common.files.layout.tree}%</option>
+									<option value="auto">automatically</option>
+									<option value="list">as a list</option>
+									<option value="tree">as a tree</option>
 								</select>
 							</div>
 						</div>
 						<p class="setting__hint" data-visibility="views.searchAndCompare.files.layout =auto">
-							%{settings.views.common.files.layout.auto.hint}%
+							Chooses the best layout based on the number of files at each nesting level
 						</p>
 					</div>
 
@@ -71,16 +71,16 @@
 							<input id="views.searchAndCompare.files.compact" name="views.searchAndCompare.files.compact"
 								type="checkbox" data-setting />
 							<label
-								for="views.searchAndCompare.files.compact">%{settings.views.common.files.compact.label}%</label>
+								for="views.searchAndCompare.files.compact">Use compact file layout</label>
 						</div>
-						<p class="setting__hint">%{settings.views.common.files.compact.hint}%</p>
+						<p class="setting__hint">Compacts (flattens) unnecessary nesting when using a tree layouts</p>
 					</div>
 
 					<div class="setting">
 						<div class="setting__input">
 							<input id="views.searchAndCompare.avatars" name="views.searchAndCompare.avatars"
 								type="checkbox" data-setting />
-							<label for="views.searchAndCompare.avatars">%{settings.views.common.avatars.label}%</label>
+							<label for="views.searchAndCompare.avatars">Use author avatars</label>
 						</div>
 					</div>
 				</div>
@@ -93,11 +93,11 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.views.searchAndCompare%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.views.searchAndCompare</i></b>
-				%{settings.common.moreOptions.or}%
+					href="command:workbench.action.openSettings?%22gitlens.views.searchAndCompare%22">Settings</a>
+				and search for <b><i>gitlens.views.searchAndCompare</i></b>
+				or
 				<b><i>gitlens.views</i></b>
 			</p>
 		</div>

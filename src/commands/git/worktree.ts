@@ -84,9 +84,9 @@ type DeleteStepState<T extends DeleteState = DeleteState> = WorktreeStepState<Ex
 type OpenStepState<T extends OpenState = OpenState> = WorktreeStepState<ExcludeSome<T, 'repo', string>>;
 
 const subcommandToTitleMap = new Map<State['subcommand'], string>([
-	['create', '创建'],
-	['delete', '删除'],
-	['open', '打开'],
+	['create', 'Create'],
+	['delete', 'Delete'],
+	['open', 'Open'],
 ]);
 function getTitle(title: string, subcommand: State['subcommand'] | undefined) {
 	return subcommand == null ? title : `${subcommandToTitleMap.get(subcommand)} ${title}`;
@@ -104,7 +104,7 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 
 	constructor(container: Container, args?: WorktreeGitCommandArgs) {
 		super(container, 'worktree', 'worktree', 'Worktree', {
-			description: '打开、创建或删除工作树',
+			description: 'open, create, or delete worktrees',
 		});
 
 		let counter = 0;
@@ -241,23 +241,23 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 	private *pickSubcommandStep(state: PartialStepState<State>): StepResultGenerator<State['subcommand']> {
 		const step = QuickCommand.createPickStep<QuickPickItemOfT<State['subcommand']>>({
 			title: this.title,
-			placeholder: `选择一个 ${this.label} 命令`,
+			placeholder: `Choose a ${this.label} command`,
 			items: [
 				{
 					label: 'open',
-					description: '打开指定的工作树',
+					description: 'opens the specified worktree',
 					picked: state.subcommand === 'open',
 					item: 'open',
 				},
 				{
 					label: 'create',
-					description: '创建新的工作树',
+					description: 'creates a new worktree',
 					picked: state.subcommand === 'create',
 					item: 'create',
 				},
 				{
 					label: 'delete',
-					description: '删除指定的工作树',
+					description: 'deletes the specified worktrees',
 					picked: state.subcommand === 'delete',
 					item: 'delete',
 				},
@@ -287,7 +287,7 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 			if (state.counter < 3 || state.reference == null) {
 				const result = yield* pickBranchOrTagStep(state, context, {
 					placeholder: context =>
-						`选择一个分支${context.showTags ? '或标签' : ''}来创建新工作树`,
+						`Choose a branch${context.showTags ? ' or tag' : ''} to create the new worktree for`,
 					picked: state.reference?.ref ?? (await state.repo.getBranch())?.ref,
 					titleContext: ' for',
 					value: GitReference.isRevision(state.reference) ? state.reference.ref : undefined,
@@ -334,7 +334,7 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 
 			if (state.flags.includes('-b') && state.createBranch == null) {
 				const result = yield* inputBranchNameStep(state, context, {
-					placeholder: '请输入新分支的名称',
+					placeholder: 'Please provide a name for the new branch',
 					titleContext: ` from ${GitReference.toString(state.reference, {
 						capitalize: true,
 						icon: false,
@@ -370,14 +370,14 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 					WorktreeCreateError.is(ex, WorktreeCreateErrorReason.AlreadyCheckedOut) &&
 					!state.flags.includes('--force')
 				) {
-					const createBranch: MessageItem = { title: '创建新分支' };
-					const force: MessageItem = { title: '仍然创建' };
-					const cancel: MessageItem = { title: '取消', isCloseAffordance: true };
+					const createBranch: MessageItem = { title: 'Create New Branch' };
+					const force: MessageItem = { title: 'Create Anyway' };
+					const cancel: MessageItem = { title: 'Cancel', isCloseAffordance: true };
 					const result = await window.showWarningMessage(
-						`无法创建新工作树，因为 ${GitReference.toString(state.reference, {
+						`Unable to create the new worktree because ${GitReference.toString(state.reference, {
 							icon: false,
 							quoted: true,
-						})} 已被检出。\n\n您要为此工作树创建新分支还是强制创建？`,
+						})} is already checked out.\n\nWould you like to create a new branch for this worktree or forcibly create it anyway?`,
 						{ modal: true },
 						createBranch,
 						force,
@@ -399,14 +399,14 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 					}
 				} else if (WorktreeCreateError.is(ex, WorktreeCreateErrorReason.AlreadyExists)) {
 					void window.showErrorMessage(
-						`无法在 '${GitWorktree.getFriendlyPath(
+						`Unable to create a new worktree in '${GitWorktree.getFriendlyPath(
 							uri,
-						)}' 创建新工作树，因为该文件夹已存在且不为空。`,
-						'确定',
+						)}' because the folder already exists and is not empty.`,
+						'OK',
 					);
 				} else {
 					void Messages.showGenericErrorMessage(
-						`无法在 '${GitWorktree.getFriendlyPath(uri)} 创建新工作树。`,
+						`Unable to create a new worktree in '${GitWorktree.getFriendlyPath(uri)}.`,
 					);
 				}
 			}
@@ -427,9 +427,9 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 					canSelectFolders: true,
 					canSelectMany: false,
 					defaultUri: context.pickedUri ?? state.uri ?? context.defaultUri,
-					openLabel: '选择工作树位置',
+					openLabel: 'Select Worktree Location',
 					title: `${appendReposToTitle(
-						`选择工作树位置${options?.titleContext ?? ''}`,
+						`Choose Worktree Location${options?.titleContext ?? ''}`,
 						state,
 						context,
 					)}`,
@@ -504,7 +504,7 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 					{
 						label: context.title,
 						description: ` for ${GitReference.toString(state.reference)}`,
-						detail: `将在 $(folder) ${recommendedFriendlyPath} 创建工作树`,
+						detail: `Will create worktree in $(folder) ${recommendedFriendlyPath}`,
 					},
 					recommendedRootUri,
 				),
@@ -512,9 +512,9 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 					state.flags,
 					['-b'],
 					{
-						label: '创建新分支和工作树',
+						label: 'Create New Branch and Worktree',
 						description: ` from ${GitReference.toString(state.reference)}`,
-						detail: `将在 $(folder) ${recommendedNewBranchFriendlyPath} 创建工作树`,
+						detail: `Will create worktree in $(folder) ${recommendedNewBranchFriendlyPath}`,
 					},
 					recommendedRootUri,
 				),
@@ -525,9 +525,9 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 								state.flags,
 								['--direct'],
 								{
-									label: `${context.title}（直接在文件夹中）`,
+									label: `${context.title} (directly in folder)`,
 									description: ` for ${GitReference.toString(state.reference)}`,
-									detail: `将直接在 $(folder) ${pickedFriendlyPath} 创建工作树`,
+									detail: `Will create worktree directly in $(folder) ${pickedFriendlyPath}`,
 								},
 								pickedUri,
 							),
@@ -535,9 +535,9 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 								state.flags,
 								['-b', '--direct'],
 								{
-									label: '创建新分支和工作树（直接在文件夹中）',
+									label: 'Create New Branch and Worktree (directly in folder)',
 									description: ` from ${GitReference.toString(state.reference)}`,
-									detail: `将直接在 $(folder) ${pickedFriendlyPath} 创建工作树`,
+									detail: `Will create worktree directly in $(folder) ${pickedFriendlyPath}`,
 								},
 								pickedUri,
 							),
@@ -567,7 +567,7 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 					filter: wt => wt.main || !wt.opened, // Can't delete the main or opened worktree
 					includeStatus: true,
 					picked: state.uris?.map(uri => uri.toString()),
-					placeholder: '选择要删除的工作树',
+					placeholder: 'Choose worktrees to delete',
 				});
 				// Always break on the first step (so we will go back)
 				if (result === StepResult.Break) break;
@@ -595,10 +595,10 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 							const worktree = context.worktrees.find(wt => wt.uri.toString() === uri.toString());
 							const status = await worktree?.getStatus();
 							if (status?.hasChanges ?? false) {
-								const confirm: MessageItem = { title: '强制删除' };
-								const cancel: MessageItem = { title: '取消', isCloseAffordance: true };
+								const confirm: MessageItem = { title: 'Force Delete' };
+								const cancel: MessageItem = { title: 'Cancel', isCloseAffordance: true };
 								const result = await window.showWarningMessage(
-									`'${uri.fsPath}' 中的工作树有未提交的更改。\n\n删除后这些更改将永久丢失。\n此操作不可逆！\n\n确定要继续删除吗？`,
+									`The worktree in '${uri.fsPath}' has uncommitted changes.\n\nDeleting it will cause those changes to be FOREVER LOST.\nThis is IRREVERSIBLE!\n\nAre you sure you still want to delete it?`,
 									{ modal: true },
 									confirm,
 									cancel,
@@ -612,14 +612,14 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 					} catch (ex) {
 						if (WorktreeDeleteError.is(ex)) {
 							if (ex.reason === WorktreeDeleteErrorReason.MainWorkingTree) {
-								void window.showErrorMessage('无法删除主工作树');
+								void window.showErrorMessage('Unable to delete the main worktree');
 							} else if (!force) {
-								const confirm: MessageItem = { title: '强制删除' };
-								const cancel: MessageItem = { title: '取消', isCloseAffordance: true };
+								const confirm: MessageItem = { title: 'Force Delete' };
+								const cancel: MessageItem = { title: 'Cancel', isCloseAffordance: true };
 								const result = await window.showErrorMessage(
 									ex.reason === WorktreeDeleteErrorReason.HasChanges
-										? `无法删除工作树，因为 '${uri.fsPath}' 中有未提交的更改。\n\n强制删除将导致这些更改永久丢失。\n此操作不可逆！\n\n您要强制删除吗？`
-										: `无法删除 '${uri.fsPath}' 中的工作树。\n\n您要尝试强制删除吗？`,
+										? `Unable to delete worktree because there are UNCOMMITTED changes in '${uri.fsPath}'.\n\nForcibly deleting it will cause those changes to be FOREVER LOST.\nThis is IRREVERSIBLE!\n\nWould you like to forcibly delete it?`
+										: `Unable to delete worktree in '${uri.fsPath}'.\n\nWould you like to try to forcibly delete it?`,
 									{ modal: true },
 									confirm,
 									cancel,
@@ -631,7 +631,7 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 								}
 							}
 						} else {
-							void Messages.showGenericErrorMessage(`无法删除 '${uri.fsPath}' 中的工作树。`);
+							void Messages.showGenericErrorMessage(`Unable to delete worktree in '${uri.fsPath}.`);
 						}
 					}
 				} while (retry);
@@ -645,17 +645,17 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 			[
 				FlagsQuickPickItem.create<DeleteFlags>(state.flags, [], {
 					label: context.title,
-					detail: `将删除 ${pluralize('worktree', state.uris.length, {
+					detail: `Will delete ${pluralize('worktree', state.uris.length, {
 						only: state.uris.length === 1,
-					})}${state.uris.length === 1 ? ` 在 $(folder) ${GitWorktree.getFriendlyPath(state.uris[0])}` : ''}`,
+					})}${state.uris.length === 1 ? ` in $(folder) ${GitWorktree.getFriendlyPath(state.uris[0])}` : ''}`,
 				}),
 				FlagsQuickPickItem.create<DeleteFlags>(state.flags, ['--force'], {
-					label: `强制 ${context.title}`,
-					description: '包括所有未提交的更改',
-					detail: `将强制删除 ${pluralize('worktree', state.uris.length, {
+					label: `Force ${context.title}`,
+					description: 'including ANY UNCOMMITTED changes',
+					detail: `Will forcibly delete ${pluralize('worktree', state.uris.length, {
 						only: state.uris.length === 1,
 					})} ${
-						state.uris.length === 1 ? ` 在 $(folder) ${GitWorktree.getFriendlyPath(state.uris[0])}` : ''
+						state.uris.length === 1 ? ` in $(folder) ${GitWorktree.getFriendlyPath(state.uris[0])}` : ''
 					}`,
 				}),
 			],
@@ -680,7 +680,7 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 				const result = yield* pickWorktreeStep(state, context, {
 					includeStatus: true,
 					picked: state.uri?.toString(),
-					placeholder: '选择要打开的工作树',
+					placeholder: 'Choose worktree to open',
 				});
 				// Always break on the first step (so we will go back)
 				if (result === StepResult.Break) break;
@@ -716,21 +716,21 @@ export class WorktreeGitCommand extends QuickCommand<State> {
 			[
 				FlagsQuickPickItem.create<OpenFlags>(state.flags, [], {
 					label: context.title,
-					detail: `将在当前窗口打开 $(folder) ${GitWorktree.getFriendlyPath(
+					detail: `Will open, in the current window, the worktree in $(folder) ${GitWorktree.getFriendlyPath(
 						state.uri,
-					)} 中的工作树`,
+					)}`,
 				}),
 				FlagsQuickPickItem.create<OpenFlags>(state.flags, ['--new-window'], {
-					label: `${context.title} 在新窗口中`,
-					detail: `将在新窗口中打开 $(folder) ${GitWorktree.getFriendlyPath(
+					label: `${context.title} in a New Window`,
+					detail: `Will open, in a new window, the worktree in $(folder) ${GitWorktree.getFriendlyPath(
 						state.uri,
-					)} 中的工作树`,
+					)}`,
 				}),
 				FlagsQuickPickItem.create<OpenFlags>(state.flags, ['--reveal-explorer'], {
-					label: `在文件资源管理器中显示`,
-					detail: `将在文件资源管理器中打开 $(folder) ${GitWorktree.getFriendlyPath(
+					label: `Reveal in File Explorer`,
+					detail: `Will open, in the File Explorer, the worktree in $(folder) ${GitWorktree.getFriendlyPath(
 						state.uri,
-					)} 中的工作树`,
+					)}`,
 				}),
 			],
 			context,

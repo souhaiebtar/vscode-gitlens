@@ -1,7 +1,7 @@
 <section id="heatmap" class="section--settings section--collapsible">
 	<div class="section__header">
 		<h2>
-			%{settings.heatmap.title}%
+			Gutter Heatmap
 			<a class="link__learn-more" title="Learn more"
 				href="https://github.com/gitkraken/vscode-gitlens/#gutter-heatmap-">
 				<i class="icon icon__info"></i>
@@ -9,15 +9,15 @@
 		</h2>
 
 		<p class="section__header-hint">
-			%{settings.heatmap.hint}%
+			Adds on-demand heatmap (age) indicator to the edge of the gutter to show how recently lines were changed
 		</p>
 		<div class="section__header-info">
 			<i class="icon icon--md icon__bulb"></i>
 			<div>
 				<p>
-					%{settings.heatmap.info.toggle}%
+					Use the <a class="command hidden" title="Run command" href="command:gitlens.toggleFileHeatmap" data-visibility="heatmap.toggleMode =window">GitLens: Toggle File Heatmap Annotations</a> command to turn the annotations on or off
 				</p>
-				<p>%{settings.blame.info.esc}%</p>
+				<p>Press <kbd>Esc</kbd> to turn off the annotations</p>
 			</div>
 		</div>
 	</div>
@@ -26,16 +26,16 @@
 		<div class="section__group">
 			<div class="section__content">
 				<p class="setting__hint">
-					<i class="icon icon__info"></i> %{settings.blame.heatmap.hint}%
+					<i class="icon icon__info"></i> Indicator color reflects the age of the most recent change (hot or cold), while indicator brightness ranges from bright (newer) to dim (older) based on the relative age
 				</p>
 
 				<div class="setting">
 					<div class="setting__input">
-						<label for="heatmap.toggleMode">%{settings.blame.toggleMode.label}% </label>
+						<label for="heatmap.toggleMode">Toggle annotations </label>
 						<div class="select-container">
 							<select id="heatmap.toggleMode" name="heatmap.toggleMode" data-setting>
-								<option value="file">%{settings.toggleMode.file}%</option>
-								<option value="window">%{settings.toggleMode.window}%</option>
+								<option value="file">individually for each file</option>
+								<option value="window">for all files</option>
 							</select>
 						</div>
 					</div>
@@ -46,7 +46,7 @@
 						<div class="setting__input">
 							<input id="heatmap.locations" name="heatmap.locations" type="checkbox" value="gutter"
 								data-setting data-setting-type="array" />
-							<label for="heatmap.locations">%{settings.changes.locations.gutter}%</label>
+							<label for="heatmap.locations">Add gutter indicator</label>
 						</div>
 					</div>
 
@@ -54,14 +54,14 @@
 						<div class="setting__input">
 							<input id="heatmap.locations-1" name="heatmap.locations" type="checkbox" value="overview"
 								data-setting data-setting-type="array" />
-							<label for="heatmap.locations-1">%{settings.changes.locations.overview}%</label>
+							<label for="heatmap.locations-1">Add scroll bar indicator</label>
 						</div>
 					</div>
 				</div>
 
 				<div class="setting">
 					<div class="setting__input">
-						<label for="heatmap.ageThreshold">%{settings.heatmap.ageThreshold.label}% </label>
+						<label for="heatmap.ageThreshold">Hot/cold threshold </label>
 						<input id="heatmap.ageThreshold" name="heatmap.ageThreshold" type="number" placeholder="90"
 							data-setting data-default-value="90" />
 						<label for="heatmap.ageThreshold"> days</label>
@@ -80,10 +80,10 @@
 
 		<div class="section__group">
 			<p class="section__hint">
-				<i class="icon icon__info"></i> %{settings.common.moreOptions.open}%
+				<i class="icon icon__info"></i> For more options, open
 				<a class="command" title="Open Settings"
-					href="command:workbench.action.openSettings?%22gitlens.heatmap%22">%{settings.common.settings}%</a>
-				%{settings.common.moreOptions.search}% <b><i>gitlens.heatmap</i></b>
+					href="command:workbench.action.openSettings?%22gitlens.heatmap%22">Settings</a>
+				and search for <b><i>gitlens.heatmap</i></b>
 			</p>
 		</div>
 	</div>

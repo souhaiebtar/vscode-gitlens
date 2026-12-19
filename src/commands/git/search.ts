@@ -44,17 +44,17 @@ export interface SearchGitCommandArgs {
 }
 
 const searchOperatorToTitleMap = new Map<SearchOperators, string>([
-	['', '按信息搜索'],
-	['=:', '按信息搜索'],
-	['message:', '按信息搜索'],
-	['@:', '按作者搜索'],
-	['author:', '按作者搜索'],
-	['#:', '按提交 SHA 搜索'],
-	['commit:', '按提交 SHA 搜索'],
-	['?:', '按文件搜索'],
-	['file:', '按文件搜索'],
-	['~:', '按更改搜索'],
-	['change:', '按更改搜索'],
+	['', 'Search by Message'],
+	['=:', 'Search by Message'],
+	['message:', 'Search by Message'],
+	['@:', 'Search by Author'],
+	['author:', 'Search by Author'],
+	['#:', 'Search by Commit SHA'],
+	['commit:', 'Search by Commit SHA'],
+	['?:', 'Search by File'],
+	['file:', 'Search by File'],
+	['~:', 'Search by Changes'],
+	['change:', 'Search by Changes'],
 ]);
 
 type SearchStepState<T extends State = State> = ExcludeSome<StepState<T>, 'repo', string>;
@@ -62,7 +62,7 @@ type SearchStepState<T extends State = State> = ExcludeSome<StepState<T>, 'repo'
 export class SearchGitCommand extends QuickCommand<State> {
 	constructor(container: Container, args?: SearchGitCommandArgs) {
 		super(container, 'search', 'search', 'Commit Search', {
-			description: '即 grep，搜索提交',
+			description: 'aka grep, searches for commits',
 		});
 
 		let counter = 0;
@@ -193,13 +193,13 @@ export class SearchGitCommand extends QuickCommand<State> {
 					onDidLoadMore: log => (context.resultsPromise = Promise.resolve(log)),
 					placeholder: (context, log) =>
 						log == null
-							? `未找到 ${state.pattern} 的结果`
+							? `No results for ${state.pattern}`
 							: `${pluralize('result', log.count, {
 									format: c => (log.hasMore ? `${c}+` : undefined),
 							  })} for ${state.pattern}`,
 					picked: context.commit?.ref,
 					showInSideBarCommand: new ActionQuickPickItem(
-						'$(link-external)  在侧边栏中显示结果',
+						'$(link-external)  Show Results in Side Bar',
 						() =>
 							void this.container.searchAndCompareView.search(
 								repoPath,
@@ -265,7 +265,7 @@ export class SearchGitCommand extends QuickCommand<State> {
 		const items: QuickPickItemOfT<SearchOperators>[] = [
 			{
 				label: searchOperatorToTitleMap.get('')!,
-				description: `pattern 或 message: pattern 或 =: pattern ${GlyphChars.Dash} 使用引号搜索短语`,
+				description: `pattern or message: pattern or =: pattern ${GlyphChars.Dash} use quotes to search for phrases`,
 				item: 'message:' as const,
 			},
 			{
@@ -300,7 +300,7 @@ export class SearchGitCommand extends QuickCommand<State> {
 
 		const step = QuickCommand.createPickStep<QuickPickItemOfT<SearchOperators>>({
 			title: appendReposToTitle(context.title, state, context),
-			placeholder: '例如 "更新依赖" author:eamodio',
+			placeholder: 'e.g. "Updates dependencies" author:eamodio',
 			matchOnDescription: true,
 			matchOnDetail: true,
 			additionalButtons: [matchCaseButton, matchAllButton, matchRegexButton],
@@ -343,7 +343,7 @@ export class SearchGitCommand extends QuickCommand<State> {
 				quickpick.title = appendReposToTitle(
 					operations.size === 0 || operations.size > 1
 						? context.title
-						: `提交 ${searchOperatorToTitleMap.get(operations.keys().next().value)!}`,
+						: `Commit ${searchOperatorToTitleMap.get(operations.keys().next().value)!}`,
 					state,
 					context,
 				);
@@ -357,7 +357,7 @@ export class SearchGitCommand extends QuickCommand<State> {
 
 					quickpick.items = [
 						{
-							label: '搜索',
+							label: 'Search for',
 							description: quickpick.value,
 							item: quickpick.value as SearchOperators,
 						},
