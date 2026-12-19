@@ -1,0 +1,33 @@
+name: Publish to Open VSX
+
+on:
+    push:
+        tags:
+            - 'v*'
+    workflow_dispatch:
+
+jobs:
+    build:
+        name: Build and Publish to Open VSX
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: '20'
+                  cache: npm
+            - name: Install dependencies
+              run: npm ci
+            - name: Setup Environment
+              run: node -e "console.log('PACKAGE_VERSION=' + require('./package.json').version + '\nPACKAGE_NAME=' + require('./package.json').name + '-' + require('./package.json').version)" >> $GITHUB_ENV
+            - name: Package extension
+              run: npm run package
+            - name: Publish extension to Open VSX
+              run: npx --yes ovsx@latest publish ./${{ env.PACKAGE_NAME }}.vsix -p ${{ secrets.OVSX_PAT }}
+            - name: Upload VSIX artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: ${{ env.PACKAGE_NAME }}.vsix
+                  path: ./${{ env.PACKAGE_NAME }}.vsix

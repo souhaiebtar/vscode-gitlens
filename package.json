@@ -11076,7 +11076,8 @@
 		"update-emoji": "node ./scripts/generateEmojiShortcodeMap.js",
 		"update-licenses": "node ./scripts/generateLicenses.mjs",
 		"-pretest": "npm run build:tests",
-		"vscode:prepublish": "npm run bundle"
+		"vscode:prepublish": "npm run bundle",
+		"publish:ovsx": "npx --yes ovsx@latest publish"
 	},
 	"dependencies": {
 		"@octokit/core": "3.5.1",
