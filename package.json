@@ -11055,7 +11055,7 @@
 		"clean": "npx rimraf dist out .vscode-test .vscode-test-web .eslintcache* tsconfig*.tsbuildinfo",
 		"copy:images": "webpack --config webpack.config.images.js",
 		"lint": "eslint src/**/*.ts --fix",
-		"package": "npx @vscode/vsce package --no-yarn --allow-package-all-secrets",
+		"package": "vsce package --no-yarn",
 		"package-insiders": "npm run patch-insiders && npm run package",
 		"patch-insiders": "node ./scripts/applyPatchForInsiders.js",
 		"pretty": "prettier --config .prettierrc --loglevel warn --write .",
