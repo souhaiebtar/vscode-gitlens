@@ -1190,12 +1190,12 @@ npm run bundle        # build the extension and webviews (production mode)
 npm run package       # build + package into a .vsix
 ```
 
-`npm run package` (which also runs the bundle step via `vscode:prepublish`) writes the VSIX to the repository root, named `<name>-<version>.vsix` from `package.json` — currently `gitlens-12.2.0.vsix`.
+`npm run package` (which also runs the bundle step via `vscode:prepublish`) writes the VSIX to the repository root, named `<name>-<version>.vsix` from `package.json` — currently `gitlens-12.2.1.vsix`.
 
 To install it locally in VS Code:
 
 ```bash
-code --install-extension ./gitlens-12.2.0.vsix
+code --install-extension ./gitlens-12.2.1.vsix
 ```
 
 ## Publish to Open VSX (open-vsx.org)
@@ -1212,26 +1212,28 @@ This repository publishes to [Open VSX](https://open-vsx.org) under the publishe
 
 The workflow `.github/workflows/cd-openvsx.yml` builds the VSIX on a runner and publishes it with `ovsx` using `secrets.OVSX_PAT`.
 
-- **On release**: push a tag matching `v<version>` (for example `git tag v12.2.0 && git push origin v12.2.0`).
+- **On release**: push a tag matching `v<version>` (for example `git tag v12.2.1 && git push origin v12.2.1`).
 - **Manually**: GitHub → Actions → *Publish to Open VSX* → *Run workflow*.
 
-The workflow also uploads the built VSIX as a workflow artifact (`gitlens-12.2.0.vsix`).
+The workflow also uploads the built VSIX as a workflow artifact (`gitlens-12.2.1.vsix`).
 
 ### Option B — Publish from your machine
 
 ```bash
 npm run bundle
 npm run package
-OVSX_PAT=<your-open-vsx-token> npm run publish:ovsx -- ./gitlens-12.2.0.vsix
+OVSX_PAT=<your-open-vsx-token> npm run publish:ovsx -- ./gitlens-12.2.1.vsix
 ```
 
 or directly with the `ovsx` CLI:
 
 ```bash
-npx ovsx publish ./gitlens-12.2.0.vsix -p <your-open-vsx-token>
+npx ovsx publish ./gitlens-12.2.1.vsix -p <your-open-vsx-token>
 ```
 
 Bump `"version"` in `package.json` before publishing a new release; Open VSX rejects a version that already exists.
+
+> **Already published and removed?** Open VSX versions are immutable: an unpublished (removed) version keeps its identity reserved and cannot be republished with the same version number. Resolve it by bumping `"version"` in `package.json` (for example to `12.2.1`), rebuilding, and publishing that new version. Purging the old version requires an Open VSX administrator (see the [Open VSX publishing docs](https://github.com/eclipse/openvsx/wiki/Publishing-Extensions)).
 
 # License
 
