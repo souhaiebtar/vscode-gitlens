@@ -22,7 +22,6 @@ patches/**
 scripts/**
 src/**
 test/**
-walkthroughs/**
 **/*.fig
 **/*.pdn
 **/*.js.LICENSE.txt
